@@ -963,6 +963,7 @@ export const compactLawnMowerCardStyles = css`
     align-items: flex-start;
   }
 
+  /* Same look and behaviour as the view toggle buttons, only smaller */
   .map-control-button {
     width: 26px;
     height: 26px;
@@ -970,24 +971,39 @@ export const compactLawnMowerCardStyles = css`
     backdrop-filter: blur(10px) saturate(180%);
     border: none;
     border-radius: var(--ha-card-features-border-radius, var(--ha-border-radius-lg));
-    color: var(--primary-text-color);
-    cursor: pointer;
+    box-shadow: var(--badge-box-shadow);
     display: flex;
     align-items: center;
     justify-content: center;
+    cursor: pointer;
     transition:
-      background 0.2s,
-      transform 0.1s;
-    box-shadow: var(--badge-box-shadow);
+      background-color 0.2s ease-out,
+      transform 0.15s ease-out,
+      box-shadow 0.2s ease-out;
+    pointer-events: auto;
+    color: var(--primary-text-color);
     --mdc-icon-size: 16px;
+    will-change: background-color, box-shadow;
   }
 
-  .map-control-button:hover {
-    background: rgba(255, 255, 255, 0.8);
+  /* Touch screens keep :hover on the last tapped element, so the hover look is for mice only */
+  @media (hover: hover) {
+    .map-control-button:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: translateY(-1px) scale(1.02);
+      box-shadow:
+        0 12px 40px rgba(0, 0, 0, 0.15),
+        0 4px 12px rgba(0, 0, 0, 0.08);
+    }
   }
 
   .map-control-button:active {
-    transform: scale(0.9);
+    transform: scale(0.95);
+  }
+
+  .map-control-button ha-icon {
+    transition: transform 0.15s ease-out;
+    will-change: transform;
   }
 
   .map-zoom-control {
@@ -2023,6 +2039,7 @@ export const compactLawnMowerCardStyles = css`
   .mower-svg,
   .status-icon,
   .view-toggle-button,
+  .map-control-button,
   .sleep-z,
   .loader,
   .camera-overlay,
