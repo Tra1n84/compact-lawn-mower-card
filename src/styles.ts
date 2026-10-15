@@ -1406,11 +1406,6 @@ export const compactLawnMowerCardStyles = css`
     transform: scale(0.95);
   }
 
-  .map-control-button ha-icon {
-    transition: transform 0.15s ease-out;
-    will-change: transform;
-  }
-
   .view-toggle-button,
   .map-control-button {
     -webkit-tap-highlight-color: transparent;
