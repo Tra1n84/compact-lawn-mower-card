@@ -48,10 +48,8 @@ export const VECTOR_MAP_BASE_TTL = 30 * 60 * 1000;
 export const REPORT_STREAM_KEEPALIVE = 90 * 1000;
 /** Requests closer together than this are skipped, so several cards for one mower ask only once */
 export const REPORT_REQUEST_MIN_GAP = 3000;
-/** How often a visible card checks whether the report stream needs renewing */
-export const LIVE_UPDATES_CHECK_INTERVAL = 10000;
-/** After a command the card asks for a report again at these delays, until the mower has switched */
-export const LIVE_UPDATES_FOLLOW_UP = [5000, 15000, 30000, 60000];
+/** After a zone start the map asks for a report again at these delays, until the mower has switched */
+export const ZONE_START_FOLLOW_UP = [5000, 15000, 30000, 60000];
 /** Space in px covered by the badges and buttons, kept free when the map is fitted */
 export const VECTOR_MAP_INSETS = { top: 56, right: 8, bottom: 64, left: 8 };
 /** Positions closer than this in metres count as standing still (heading, "not moving" note) */
