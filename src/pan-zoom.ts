@@ -1,4 +1,4 @@
-import { ReactiveController, ReactiveControllerHost } from 'lit';
+import { ReactiveController, ReactiveControllerHost, TemplateResult, html, nothing } from 'lit';
 import { IMG_ZOOM_MAX, IMG_ZOOM_MIN, IMG_ZOOM_STEP_BUTTON, IMG_ZOOM_STEP_WHEEL } from './constants';
 
 export interface PanZoomOptions {
@@ -192,3 +192,40 @@ export class PanZoomController implements ReactiveController {
     this.y = Math.max(-(h * this.scale - h * 0.2), Math.min(h * 0.8, this.y));
   }
 }
+
+const stopPropagation = (e: Event): void => e.stopPropagation();
+
+export const renderZoomControls = (
+  view: PanZoomController,
+  onReset: (e: Event) => void,
+  extra: TemplateResult | typeof nothing = nothing
+): TemplateResult => {
+  const zoom = (direction: 'in' | 'out') => (e: Event) => {
+    e.stopPropagation();
+    view.zoomStep(direction);
+  };
+  return html`<div class="map-controls-wrapper">
+    <div class="map-controls">
+      <button
+        class="map-control-button"
+        @pointerdown=${stopPropagation}
+        @dblclick=${stopPropagation}
+        @click=${zoom('in')}
+      >
+        <ha-icon icon="mdi:plus"></ha-icon>
+      </button>
+      <button
+        class="map-control-button"
+        @pointerdown=${stopPropagation}
+        @dblclick=${stopPropagation}
+        @click=${zoom('out')}
+      >
+        <ha-icon icon="mdi:minus"></ha-icon>
+      </button>
+      <button class="map-control-button" @pointerdown=${stopPropagation} @dblclick=${stopPropagation} @click=${onReset}>
+        <ha-icon icon="mdi:fit-to-screen-outline"></ha-icon>
+      </button>
+      ${extra}
+    </div>
+  </div>`;
+};

@@ -933,6 +933,10 @@ export const compactLawnMowerCardStyles = css`
   }
 
   /* Vector map (Mammotion GeoJSON) */
+  clm-vector-map {
+    display: contents;
+  }
+
   .map-container.pannable.vector {
     background-color: var(--clm-vm-bg, var(--secondary-background-color, #e7e9e4));
   }
