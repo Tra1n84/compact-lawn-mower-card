@@ -47,7 +47,7 @@ import {
 } from './types';
 import { compactLawnMowerCardStyles } from './styles';
 import { PanZoomController, renderZoomControls } from './pan-zoom';
-import './vector-map-view';
+import './mammotion/map-view';
 
 interface HassWithEntities extends HomeAssistant {
   entities: Record<string, { platform?: string; translation_key?: string }>;

@@ -7,7 +7,7 @@ import { getAvailableMowerModels } from './graphics';
 import { localize } from './localize';
 import { buildImageUrl, cacheMapBackground, detectEdgeColorFromUrl, readCachedMapBackground } from './map-bg';
 import { editorStyles } from './styles';
-import { isMammotionEntity } from './vector-map';
+import { isMammotionEntity } from './mammotion/map-model';
 import type {
   CompactLawnMowerCardConfig,
   CustomAction,
