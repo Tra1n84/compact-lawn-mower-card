@@ -29,8 +29,7 @@ import {
   IMG_ZOOM_STEP_BUTTON,
   IMG_ZOOM_STEP_WHEEL,
   CARD_TRANSLATED_STATES,
-  LIVE_UPDATES_CHECK_INTERVAL,
-  LIVE_UPDATES_FOLLOW_UP,
+  ZONE_START_FOLLOW_UP,
   JOB_STATES,
   REPORT_REQUEST_MIN_GAP,
   REPORT_STREAM_KEEPALIVE,
@@ -168,7 +167,6 @@ export class CompactLawnMowerCard extends LitElement implements LovelaceCard {
   private _vectorModel?: VectorMapModel;
   private _vectorTimer?: number;
   private _vectorBaseBusy = false;
-  private _liveTimer?: number;
   private _followUpTimers: number[] = [];
   private _trailBusy = false;
   private _trailRefreshedAt = 0;
@@ -193,7 +191,6 @@ export class CompactLawnMowerCard extends LitElement implements LovelaceCard {
     });
     this._visibilityObserver.observe(this);
     document.addEventListener('visibilitychange', this._handleDocumentVisibility);
-    this._startLiveUpdates();
     this._viewMode = this.config?.default_view ?? 'mower';
     this._restoreImgTransform();
     this._restoreMapBackground();
@@ -251,7 +248,6 @@ export class CompactLawnMowerCard extends LitElement implements LovelaceCard {
 
   disconnectedCallback() {
     super.disconnectedCallback();
-    this._stopLiveUpdates();
     this._clearAllTimers();
     this._mainResizeObserver?.disconnect();
     this._mowerResizeObserver?.disconnect();
@@ -697,17 +693,6 @@ export class CompactLawnMowerCard extends LitElement implements LovelaceCard {
     super.updated(changedProperties);
     this._syncCameraSnapshots();
 
-    if (changedProperties.has('hass')) {
-      const oldState = (changedProperties.get('hass') as HomeAssistant | undefined)?.states[this.config.entity]?.state;
-      // A job started elsewhere (schedule, app, automation): its stream is started at once
-      if (oldState && oldState !== this.mowerState && this._hasLiveUpdates) {
-        const resolved = this._resolveStateBehavior(this.mowerState);
-        if (resolved === 'mowing' || resolved === 'returning') {
-          this._keepReportStream(this.config.entity, REPORT_REQUEST_MIN_GAP);
-        }
-      }
-    }
-
     if ((changedProperties as any).has('_viewMode') && this._viewMode === 'mower') {
       this._updateMowerPosition();
       this._setupMowerResizeObserver();
@@ -1058,7 +1043,6 @@ export class CompactLawnMowerCard extends LitElement implements LovelaceCard {
 
       this._pendingActionName = null;
       this._actionFeedback = { name: customAction.name, status: feedbackStatus };
-      if (feedbackStatus === 'success') this._followUpCommand();
       this._feedbackTimeout = setTimeout(
         () => {
           this._actionFeedback = null;
@@ -2034,6 +2018,7 @@ export class CompactLawnMowerCard extends LitElement implements LovelaceCard {
       clearInterval(this._vectorTimer);
       this._vectorTimer = undefined;
     }
+    this._clearFollowUps();
   }
 
   private async _fetchVectorBase(): Promise<void> {
@@ -2058,9 +2043,8 @@ export class CompactLawnMowerCard extends LitElement implements LovelaceCard {
 
   /**
    * The integration reports status and position every few seconds only while its report stream is
-   * running, and `get_geojson` is the service that starts it (for five minutes). Without it a change
-   * of state shows up late, unless the Mammotion app happens to be open. It answers with the zones,
-   * which are cached for the map view.
+   * running, and `get_geojson` is the service that starts it (for five minutes). It answers with the
+   * zones, which are cached for the map view.
    */
   private async _requestReport(entityId: string): Promise<GeoJsonCollection | null> {
     reportStreamStartedAt.set(entityId, Date.now());
@@ -2075,47 +2059,21 @@ export class CompactLawnMowerCard extends LitElement implements LovelaceCard {
     this._requestReport(entityId).catch(() => undefined);
   }
 
-  /** Keeps the report stream running while the card is visible, in every view and mower state. */
-  private _startLiveUpdates(): void {
-    this._stopLiveUpdates();
-    this._liveTimer = window.setInterval(this._liveTick, LIVE_UPDATES_CHECK_INTERVAL);
-    document.addEventListener('visibilitychange', this._liveTick);
-    this.updateComplete.then(this._liveTick);
-  }
-
-  private _stopLiveUpdates(): void {
-    if (this._liveTimer) {
-      clearInterval(this._liveTimer);
-      this._liveTimer = undefined;
-    }
-    document.removeEventListener('visibilitychange', this._liveTick);
-    this._followUpTimers.forEach(timer => clearTimeout(timer));
-    this._followUpTimers = [];
-  }
-
-  private get _hasLiveUpdates(): boolean {
-    const entityId = this.config?.entity;
-    return (
-      !!entityId && this.config.live_updates !== false && (this._isVectorMap || isMammotionEntity(this.hass, entityId))
-    );
-  }
-
-  private _liveTick = (): void => {
-    if (!this._hasLiveUpdates || !this.isConnected || document.visibilityState !== 'visible') return;
-    this._keepReportStream(this.config.entity);
-  };
-
   /**
    * Away from mowing the integration answers get_geojson with a single report instead of a stream,
-   * so after a command the card asks again until the mower has switched and its stream runs.
+   * so after a zone start the map asks again until the mower has switched and its stream runs.
    */
   private _followUpCommand(): void {
-    if (!this._hasLiveUpdates) return;
     const entityId = this.config.entity;
-    this._followUpTimers.forEach(timer => clearTimeout(timer));
-    this._followUpTimers = LIVE_UPDATES_FOLLOW_UP.map(delay =>
+    this._clearFollowUps();
+    this._followUpTimers = ZONE_START_FOLLOW_UP.map(delay =>
       window.setTimeout(() => this._keepReportStream(entityId, REPORT_REQUEST_MIN_GAP), delay)
     );
+  }
+
+  private _clearFollowUps(): void {
+    this._followUpTimers.forEach(timer => clearTimeout(timer));
+    this._followUpTimers = [];
   }
 
   private _trailLayer(trail: MowTrail): VectorMapLayers['trail'] {
@@ -2160,7 +2118,7 @@ export class CompactLawnMowerCard extends LitElement implements LovelaceCard {
         }
       }
 
-      // The open map keeps the stream running during a job even with live_updates off, for dense lanes
+      // The open map keeps the stream running during a job, otherwise the lanes have gaps
       this._keepReportStream(entityId);
       const trackerId = this._vectorTrackerEntity();
       const [head, extended] = await Promise.all([
