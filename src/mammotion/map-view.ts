@@ -15,11 +15,11 @@ import {
   VECTOR_MAP_TRAIL_INTERVAL,
   VECTOR_MAP_TRAIL_MIN_INTERVAL,
   ZONE_START_FOLLOW_UP,
-} from './constants';
-import { localize } from './localize';
+} from '../constants';
+import { localize } from '../localize';
 import { LonLat, MowTrail, distanceMeters, findJobStart, getTrail, offsetMeters, setTrail } from './mow-trail';
-import { PanZoomController, renderZoomControls } from './pan-zoom';
-import type { CompactLawnMowerCardConfig } from './types';
+import { PanZoomController, renderZoomControls } from '../pan-zoom';
+import type { CompactLawnMowerCardConfig } from '../types';
 import {
   GeoJsonCollection,
   MAMMOTION_DOMAIN,
@@ -34,7 +34,7 @@ import {
   isMammotionEntity,
   setCachedBase,
   siblingEntities,
-} from './vector-map';
+} from './map-model';
 
 type MowerAlert = { level: 'error' | 'warning'; text: string };
 type MowerView = Pick<

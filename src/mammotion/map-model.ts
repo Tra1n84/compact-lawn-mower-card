@@ -1,6 +1,6 @@
 import { HomeAssistant } from 'custom-card-helpers';
 import { svg, SVGTemplateResult, nothing } from 'lit';
-import { METERS_PER_DEG_LAT, METERS_PER_DEG_LON } from './constants';
+import { METERS_PER_DEG_LAT, METERS_PER_DEG_LON } from '../constants';
 
 // Coordinates are projected into a local metric plane (metres, y pointing south),
 // so the map can be drawn as plain SVG without any tile provider
