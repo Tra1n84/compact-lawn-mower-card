@@ -24,10 +24,6 @@ import {
   MAP_UPDATE_INTERVAL,
   CAMERA_LOADING_DELAY,
   CAMERA_SNAPSHOT_INTERVAL,
-  IMG_ZOOM_MIN,
-  IMG_ZOOM_MAX,
-  IMG_ZOOM_STEP_BUTTON,
-  IMG_ZOOM_STEP_WHEEL,
   CARD_TRANSLATED_STATES,
   ZONE_START_FOLLOW_UP,
   JOB_STATES,
@@ -63,6 +59,7 @@ import {
   MoreInfoActionConfig,
 } from './types';
 import { compactLawnMowerCardStyles } from './styles';
+import { PanZoomController } from './pan-zoom';
 import {
   GeoJsonCollection,
   MAMMOTION_DOMAIN,
@@ -115,10 +112,11 @@ export class CompactLawnMowerCard extends LitElement implements LovelaceCard {
   @state() private _isMapImageLoading = false;
   @state() private _mapImageError = false;
   @state() private _mapImageBgColor: string | null = null;
-  private _imgScale = 1;
-  private _imgTranslateX = 0;
-  private _imgTranslateY = 0;
-  private _imgContainer?: HTMLElement;
+  private _imgPanZoom = new PanZoomController(this, {
+    layer: () => this.shadowRoot?.querySelector<HTMLElement>('.map-image-transform-layer'),
+    container: () => this.shadowRoot?.querySelector<HTMLElement>('.map-container'),
+    storageKey: () => this._imgTransformKey,
+  });
   private _lastMapLat?: number;
   private _lastMapLon?: number;
   @state() private _areActionsExpanded = false;
@@ -146,19 +144,6 @@ export class CompactLawnMowerCard extends LitElement implements LovelaceCard {
   private _mowerResizeObserver?: ResizeObserver;
   private _hadValidMower = false;
   @state() private _mapCardElement?: HTMLElement;
-  private _imgIsDragging = false;
-  private _imgIsPinching = false;
-  private _imgDragStartX = 0;
-  private _imgDragStartY = 0;
-  private _imgDragStartTranslateX = 0;
-  private _imgDragStartTranslateY = 0;
-  private _imgPinchStartDistance = 0;
-  private _imgPinchStartScale = 1;
-  private _imgPinchMidX = 0;
-  private _imgPinchMidY = 0;
-  private _imgPinchStartTranslateX = 0;
-  private _imgPinchStartTranslateY = 0;
-  private _imgActivePointers: Map<number, PointerEvent> = new Map();
   private _haMapShadowObserver?: MutationObserver;
   private _mapBgDetectedFor?: string;
   private _drawnMower?: LonLat & { docked: boolean };
@@ -192,7 +177,7 @@ export class CompactLawnMowerCard extends LitElement implements LovelaceCard {
     this._visibilityObserver.observe(this);
     document.addEventListener('visibilitychange', this._handleDocumentVisibility);
     this._viewMode = this.config?.default_view ?? 'mower';
-    this._restoreImgTransform();
+    this._imgPanZoom.restore();
     this._restoreMapBackground();
     const useImage =
       this.config.map_source === 'image' ||
@@ -260,9 +245,6 @@ export class CompactLawnMowerCard extends LitElement implements LovelaceCard {
     document.removeEventListener('visibilitychange', this._handleDocumentVisibility);
     this._vectorResizeObserver?.disconnect();
     this._vectorObserved = undefined;
-    this._imgActivePointers.clear();
-    this._imgIsDragging = false;
-    this._imgIsPinching = false;
   }
 
   private _clearAllTimers(): void {
@@ -548,10 +530,7 @@ export class CompactLawnMowerCard extends LitElement implements LovelaceCard {
         if (this.config.map_image_entity !== oldConfig.map_image_entity) {
           this._isMapImageLoading = true;
           this._mapImageError = false;
-          this._imgScale = 1;
-          this._imgTranslateX = 0;
-          this._imgTranslateY = 0;
-          this._restoreImgTransform();
+          this._imgPanZoom.restore();
           this._mapBgDetectedFor = undefined;
           this._restoreMapBackground();
         }
@@ -565,10 +544,7 @@ export class CompactLawnMowerCard extends LitElement implements LovelaceCard {
           this.config.map_source !== oldConfig.map_source &&
           (this._isVectorMap || oldConfig.map_source === 'mammotion')
         ) {
-          this._imgScale = 1;
-          this._imgTranslateX = 0;
-          this._imgTranslateY = 0;
-          this._restoreImgTransform();
+          this._imgPanZoom.restore();
           if (!this._isVectorMap) {
             this._stopVectorMap();
           }
@@ -730,8 +706,8 @@ export class CompactLawnMowerCard extends LitElement implements LovelaceCard {
     if (!model || !container) return;
     const rect = container.getBoundingClientRect();
     const px: [number, number] = [
-      (e.clientX - rect.left - this._imgTranslateX) / this._imgScale,
-      (e.clientY - rect.top - this._imgTranslateY) / this._imgScale,
+      (e.clientX - rect.left - this._imgPanZoom.x) / this._imgPanZoom.scale,
+      (e.clientY - rect.top - this._imgPanZoom.y) / this._imgPanZoom.scale,
     ];
     const { width, height } = this._vectorViewSize();
     const zone = model.zoneAt(model.fromScreen(px, width, height, VECTOR_MAP_INSETS));
@@ -862,21 +838,21 @@ export class CompactLawnMowerCard extends LitElement implements LovelaceCard {
 
   /** Keeps the mower in the middle of the free map area while "follow" is on. */
   private _followMower(model: VectorMapModel | undefined, mower: LonLat | null, docked: boolean): void {
-    if (!this._vectorFollow || !model || this._imgIsDragging || this._imgIsPinching) return;
+    const view = this._imgPanZoom;
+    if (!this._vectorFollow || !model || view.isDragging || view.isPinching) return;
     const point = model.mowerPoint(mower, docked);
     const { width, height } = this._vectorViewSize();
     if (!point || !width || !height) return;
     const [x, y] = model.toScreen(point, width, height, VECTOR_MAP_INSETS);
     const centerY = (VECTOR_MAP_INSETS.top + height - VECTOR_MAP_INSETS.bottom) / 2;
-    this._imgTranslateX = width / 2 - this._imgScale * x;
-    this._imgTranslateY = centerY - this._imgScale * y;
+    view.set(view.scale, width / 2 - view.scale * x, centerY - view.scale * y);
   }
 
   private _toggleFollow(e: Event): void {
     e.stopPropagation();
     this._vectorFollow = !this._vectorFollow;
-    if (this._vectorFollow && this._imgScale < 2) {
-      this._imgScale = 2.5;
+    if (this._vectorFollow && this._imgPanZoom.scale < 2) {
+      this._imgPanZoom.scale = 2.5;
     }
   }
 
@@ -1583,110 +1559,10 @@ export class CompactLawnMowerCard extends LitElement implements LovelaceCard {
     this._mapZoom = Math.max(MIN_MAP_ZOOM, Math.min(MAX_MAP_ZOOM, this._mapZoom + delta));
   }
 
-  private _getDistance(p1: PointerEvent, p2: PointerEvent): number {
-    const dx = p1.clientX - p2.clientX;
-    const dy = p1.clientY - p2.clientY;
-    return Math.sqrt(dx * dx + dy * dy);
-  }
-
-  private _applyImgTransformDirect(): void {
-    const layer = this.shadowRoot?.querySelector('.map-image-transform-layer') as HTMLElement | null;
-    if (layer) {
-      layer.style.transform = `translate(${this._imgTranslateX}px, ${this._imgTranslateY}px) scale(${this._imgScale})`;
-      layer.style.setProperty('--clm-zoom', String(this._imgScale));
-    }
-  }
-
-  private _constrainPan(): void {
-    const container = this._imgContainer ?? (this.shadowRoot?.querySelector('.map-container') as HTMLElement | null);
-    if (!container) return;
-    const cW = container.clientWidth;
-    const cH = container.clientHeight;
-    const minX = -(cW * this._imgScale - cW * 0.2);
-    const maxX = cW * 0.8;
-    const minY = -(cH * this._imgScale - cH * 0.2);
-    const maxY = cH * 0.8;
-    this._imgTranslateX = Math.max(minX, Math.min(maxX, this._imgTranslateX));
-    this._imgTranslateY = Math.max(minY, Math.min(maxY, this._imgTranslateY));
-  }
-
-  private _applyZoom(factor: number, originX: number, originY: number): void {
-    const rawScale = this._imgScale * factor;
-    const newScale = Math.max(IMG_ZOOM_MIN, Math.min(IMG_ZOOM_MAX, rawScale));
-    const actualFactor = newScale / this._imgScale;
-    this._imgTranslateX = originX - actualFactor * (originX - this._imgTranslateX);
-    this._imgTranslateY = originY - actualFactor * (originY - this._imgTranslateY);
-    this._imgScale = newScale;
-    this._constrainPan();
-  }
-
-  private _handleImgWheel(e: WheelEvent): void {
-    if (!e.ctrlKey) return;
-    e.preventDefault();
-    e.stopPropagation();
-    this._imgContainer = e.currentTarget as HTMLElement;
-    const rect = this._imgContainer.getBoundingClientRect();
-    const factor = 1 + (e.deltaY < 0 ? 1 : -1) * IMG_ZOOM_STEP_WHEEL;
-    this._applyZoom(factor, e.clientX - rect.left, e.clientY - rect.top);
-    this._applyImgTransformDirect();
-    this._saveImgTransform();
-  }
-
   private _handleImgPointerDown(e: PointerEvent): void {
     this._vectorFollow = false;
-    this._tapStart = this._imgActivePointers.size === 0 ? { x: e.clientX, y: e.clientY, t: Date.now() } : undefined;
-    const container = e.currentTarget as HTMLElement;
-    this._imgContainer = container;
-    container.setPointerCapture(e.pointerId);
-    this._imgActivePointers.set(e.pointerId, e);
-
-    if (this._imgActivePointers.size === 1) {
-      this._imgIsDragging = true;
-      this._imgIsPinching = false;
-      this._imgDragStartX = e.clientX;
-      this._imgDragStartY = e.clientY;
-      this._imgDragStartTranslateX = this._imgTranslateX;
-      this._imgDragStartTranslateY = this._imgTranslateY;
-    } else if (this._imgActivePointers.size === 2) {
-      this._imgIsDragging = false;
-      this._imgIsPinching = true;
-      const [p1, p2] = [...this._imgActivePointers.values()];
-      this._imgPinchStartDistance = this._getDistance(p1, p2);
-      this._imgPinchStartScale = this._imgScale;
-      const rect = container.getBoundingClientRect();
-      this._imgPinchMidX = (p1.clientX + p2.clientX) / 2 - rect.left;
-      this._imgPinchMidY = (p1.clientY + p2.clientY) / 2 - rect.top;
-      this._imgPinchStartTranslateX = this._imgTranslateX;
-      this._imgPinchStartTranslateY = this._imgTranslateY;
-    }
-  }
-
-  private _handleImgPointerMove(e: PointerEvent): void {
-    if (!this._imgActivePointers.has(e.pointerId)) return;
-    this._imgActivePointers.set(e.pointerId, e);
-
-    if (this._imgIsPinching && this._imgActivePointers.size === 2) {
-      const [p1, p2] = [...this._imgActivePointers.values()];
-      const dist = this._getDistance(p1, p2);
-      const rawScale = this._imgPinchStartScale * (dist / this._imgPinchStartDistance);
-      const newScale = Math.max(IMG_ZOOM_MIN, Math.min(IMG_ZOOM_MAX, rawScale));
-      const scaleDelta = newScale / this._imgPinchStartScale;
-      this._imgTranslateX = this._imgPinchMidX - scaleDelta * (this._imgPinchMidX - this._imgPinchStartTranslateX);
-      this._imgTranslateY = this._imgPinchMidY - scaleDelta * (this._imgPinchMidY - this._imgPinchStartTranslateY);
-      this._imgScale = newScale;
-      this._constrainPan();
-      this._applyImgTransformDirect();
-      return;
-    }
-
-    if (this._imgIsDragging) {
-      const dx = e.clientX - this._imgDragStartX;
-      const dy = e.clientY - this._imgDragStartY;
-      this._imgTranslateX = this._imgDragStartTranslateX + dx;
-      this._imgTranslateY = this._imgDragStartTranslateY + dy;
-      this._constrainPan();
-      this._applyImgTransformDirect();
-    }
+    this._tapStart = this._imgPanZoom.activePointers === 0 ? { x: e.clientX, y: e.clientY, t: Date.now() } : undefined;
+    this._imgPanZoom.onPointerDown(e);
   }
 
   private _handleImgPointerUp(e: PointerEvent): void {
@@ -1701,79 +1577,20 @@ export class CompactLawnMowerCard extends LitElement implements LovelaceCard {
     ) {
       this._handleZoneTap(e);
     }
-    this._imgActivePointers.delete(e.pointerId);
-    if (this._imgActivePointers.size === 0) {
-      this._imgIsDragging = false;
-      this._imgIsPinching = false;
-      this._saveImgTransform();
-    } else if (this._imgActivePointers.size === 1) {
-      this._imgIsPinching = false;
-    }
-  }
-
-  private _handleImgZoomButton(e: Event, direction: 'in' | 'out'): void {
-    e.stopPropagation();
-    const container = this.shadowRoot?.querySelector('.map-container') as HTMLElement | null;
-    if (!container) return;
-    this._imgContainer = container;
-    this._applyZoom(
-      direction === 'in' ? 1 + IMG_ZOOM_STEP_BUTTON : 1 - IMG_ZOOM_STEP_BUTTON,
-      container.clientWidth / 2,
-      container.clientHeight / 2
-    );
-    this._applyImgTransformDirect();
-    this._saveImgTransform();
+    this._imgPanZoom.onPointerUp(e);
   }
 
   private _handleImgReset(e: Event): void {
     e.stopPropagation();
     this._vectorFollow = false;
-    this._imgScale = 1;
-    this._imgTranslateX = 0;
-    this._imgTranslateY = 0;
-    this._applyImgTransformDirect();
-    this._saveImgTransform();
-  }
-
-  private _handleImgDblClick(e: MouseEvent): void {
-    e.stopPropagation();
-    this._imgScale = 1;
-    this._imgTranslateX = 0;
-    this._imgTranslateY = 0;
-    this._applyImgTransformDirect();
-    this._saveImgTransform();
+    this._imgPanZoom.reset();
   }
 
   private get _imgTransformKey(): string | undefined {
     if (this._isVectorMap) {
-      return this.config?.entity ? `clm_vec_${this.config.entity}` : undefined;
+      return this.config?.entity && this.config.map_keep_view !== false ? `clm_vec_${this.config.entity}` : undefined;
     }
     return this.config?.map_image_entity ? `clm_img_${this.config.map_image_entity}` : undefined;
-  }
-
-  private _saveImgTransform(): void {
-    const key = this._imgTransformKey;
-    if (!key || (this._isVectorMap && this.config.map_keep_view === false)) return;
-    try {
-      localStorage.setItem(
-        key,
-        JSON.stringify({ scale: this._imgScale, x: this._imgTranslateX, y: this._imgTranslateY })
-      );
-    } catch {}
-  }
-
-  private _restoreImgTransform(): void {
-    const key = this._imgTransformKey;
-    if (!key || (this._isVectorMap && this.config.map_keep_view === false)) return;
-    try {
-      const stored = localStorage.getItem(key);
-      if (stored) {
-        const { scale, x, y } = JSON.parse(stored);
-        if (typeof scale === 'number') this._imgScale = Math.max(IMG_ZOOM_MIN, Math.min(IMG_ZOOM_MAX, scale));
-        if (typeof x === 'number') this._imgTranslateX = x;
-        if (typeof y === 'number') this._imgTranslateY = y;
-      }
-    } catch {}
   }
 
   private _restoreMapBackground(): void {
@@ -1880,20 +1697,15 @@ export class CompactLawnMowerCard extends LitElement implements LovelaceCard {
       <div
         class="map-container pannable ${this._isMapImageLoading ? 'is-loading' : ''}"
         style="touch-action: none;${backgroundColor ? ` --clm-map-bg: ${backgroundColor};` : ''}"
-        @wheel=${this._handleImgWheel}
+        @wheel=${this._imgPanZoom.onWheel}
         @pointerdown=${this._handleImgPointerDown}
-        @pointermove=${this._handleImgPointerMove}
+        @pointermove=${this._imgPanZoom.onPointerMove}
         @pointerup=${this._handleImgPointerUp}
         @pointercancel=${this._handleImgPointerUp}
-        @dblclick=${this._handleImgDblClick}
+        @dblclick=${this._handleImgReset}
       >
         ${this._isMapImageLoading ? html`<div class="loading-indicator"><div class="loader"></div></div>` : ''}
-        <div
-          class="map-image-transform-layer"
-          style="transform: translate(${this._imgTranslateX}px, ${this._imgTranslateY}px) scale(${
-            this._imgScale
-          }); transform-origin: 0 0;"
-        >
+        <div class="map-image-transform-layer" style=${this._imgPanZoom.transformStyle}>
           <img
             class="map-image map-image-entity"
             src="${cacheBustedUrl}"
@@ -1923,7 +1735,10 @@ export class CompactLawnMowerCard extends LitElement implements LovelaceCard {
           class="map-control-button"
           @pointerdown=${(e: PointerEvent) => e.stopPropagation()}
           @dblclick=${(e: MouseEvent) => e.stopPropagation()}
-          @click=${(e: Event) => this._handleImgZoomButton(e, 'in')}
+          @click=${(e: Event) => {
+            e.stopPropagation();
+            this._imgPanZoom.zoomStep('in');
+          }}
         >
           <ha-icon icon="mdi:plus"></ha-icon>
         </button>
@@ -1931,7 +1746,10 @@ export class CompactLawnMowerCard extends LitElement implements LovelaceCard {
           class="map-control-button"
           @pointerdown=${(e: PointerEvent) => e.stopPropagation()}
           @dblclick=${(e: MouseEvent) => e.stopPropagation()}
-          @click=${(e: Event) => this._handleImgZoomButton(e, 'out')}
+          @click=${(e: Event) => {
+            e.stopPropagation();
+            this._imgPanZoom.zoomStep('out');
+          }}
         >
           <ha-icon icon="mdi:minus"></ha-icon>
         </button>
@@ -2231,22 +2049,17 @@ export class CompactLawnMowerCard extends LitElement implements LovelaceCard {
       <div
         class="map-container pannable vector ${isLoading ? 'is-loading' : ''}"
         style="touch-action: none;"
-        @wheel=${this._handleImgWheel}
+        @wheel=${this._imgPanZoom.onWheel}
         @pointerdown=${this._handleImgPointerDown}
-        @pointermove=${this._handleImgPointerMove}
+        @pointermove=${this._imgPanZoom.onPointerMove}
         @pointerup=${this._handleImgPointerUp}
         @pointercancel=${this._handleImgPointerUp}
-        @dblclick=${this._handleImgDblClick}
+        @dblclick=${this._handleImgReset}
       >
         ${isLoading ? html`<div class="loading-indicator"><div class="loader"></div></div>` : nothing}
         ${
           model
-            ? html`<div
-                  class="map-image-transform-layer"
-                  style="transform: translate(${this._imgTranslateX}px, ${this._imgTranslateY}px) scale(${
-                    this._imgScale
-                  }); transform-origin: 0 0; --clm-zoom: ${this._imgScale};"
-                >
+            ? html`<div class="map-image-transform-layer" style=${this._imgPanZoom.transformStyle}>
                   ${model.render({
                     ...this._vectorViewSize(),
                     showLabels: this.config.map_show_labels !== false,
