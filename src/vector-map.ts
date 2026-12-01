@@ -2,17 +2,8 @@ import { HomeAssistant } from 'custom-card-helpers';
 import { svg, SVGTemplateResult, nothing } from 'lit';
 import { METERS_PER_DEG_LAT, METERS_PER_DEG_LON } from './constants';
 
-/**
- * Vector map for mower integrations that expose their map as GeoJSON.
- *
- * Currently implemented for the Mammotion integration (mikey0000/Mammotion-HA):
- *   - mammotion.get_geojson               zones, obstacles, virtual walls, channels, dock, RTK
- *   - mammotion.get_mow_progress_geojson  the mower's own recent line while it works
- * The mown lanes themselves come from the position history, see mow-trail.ts.
- *
- * Coordinates are projected into a local metric plane (metres, y pointing south)
- * so the map can be drawn as plain SVG without any tile provider.
- */
+// Coordinates are projected into a local metric plane (metres, y pointing south),
+// so the map can be drawn as plain SVG without any tile provider
 
 export interface GeoJsonGeometry {
   type: string;
@@ -31,7 +22,6 @@ export interface GeoJsonCollection {
   features: GeoJsonFeature[];
 }
 
-/** Driven path of the running job as [lon, lat] polylines, plus the mower's own recent line */
 export interface TrailLayer {
   lines: number[][][];
   head: number[][];
@@ -44,7 +34,7 @@ export interface VectorMapLayers {
 
 type XY = [number, number];
 
-/** Screen space in px covered by badges and buttons, kept free when the map is fitted */
+// Screen space in px covered by badges and buttons, kept free when the map is fitted
 export interface Insets {
   top: number;
   right: number;
@@ -93,18 +83,15 @@ export interface VectorMapRenderOptions {
   mower?: { lat: number; lon: number } | null;
   mowerActive: boolean;
   mowerDocked: boolean;
-  /** Position jumped too far for the smooth movement, draw it at once */
   mowerJump?: boolean;
-  /** Error or no movement while mowing: the mower is highlighted and a short note is shown */
   mowerAlert?: { level: 'error' | 'warning'; text: string } | null;
-  /** Zone the mower is working on and the job progress, shown in that zone's label */
   activeZone?: string | null;
   activeProgress?: number | null;
-  /** Localized word for the default zone names ("Area 1" → "Bereich 1") */
+  // Localized word for the integration's default zone names ("Area 1" → "Bereich 1")
   areaWord?: string;
-  /** Direction of travel in degrees, clockwise from north */
+  // Degrees clockwise from north
   mowerHeading?: number | null;
-  /** Width of the mown lanes in metres (the mower's cutting width) */
+  // Metres, the mower's cutting width
   pathWidth?: number;
   showRtk: boolean;
   insets?: Insets;
@@ -119,13 +106,9 @@ const VIEW_PADDING_MIN = 0.4;
 
 const OBSTACLE_TYPES = new Set(['obstacle', 'visual_obstacle_zone', 'visual_safety_zone']);
 
-// ---------------------------------------------------------------------------
-// Data access
-// ---------------------------------------------------------------------------
-
 export const MAMMOTION_DOMAIN = 'mammotion';
 
-/** Base map per mower, kept while the card is alive so switching views does not reload it */
+// Kept while the card is alive, so switching views does not reload the map
 const baseCache = new Map<string, { base: GeoJsonCollection | null; at: number }>();
 
 export const getCachedBase = (entityId: string) => baseCache.get(entityId);
@@ -146,7 +129,6 @@ const normalizeCollection = (value: unknown): GeoJsonCollection | null => {
   return null;
 };
 
-/** Calls one of the Mammotion GeoJSON services for the mower. */
 export const fetchGeoJson = async (
   hass: HomeAssistant,
   service: string,
@@ -174,7 +156,6 @@ const entityRegistry = (hass: HomeAssistant): Record<string, RegistryEntry> | un
 // The registry object is replaced when it changes, so results are kept per registry object
 const siblingCache = new WeakMap<object, Map<string, [string, RegistryEntry][]>>();
 
-/** Entities of `domain` that belong to the same device as the mower entity, with their registry entries. */
 export const siblingEntities = (hass: HomeAssistant, entityId: string, domain: string): [string, RegistryEntry][] => {
   const registry = entityRegistry(hass);
   const deviceId = registry?.[entityId]?.device_id;
@@ -195,17 +176,11 @@ export const siblingEntities = (hass: HomeAssistant, entityId: string, domain: s
 export const isMammotionEntity = (hass: HomeAssistant | undefined, entityId: string | undefined): boolean =>
   !!hass && !!entityId && entityRegistry(hass)?.[entityId]?.platform === MAMMOTION_DOMAIN;
 
-/** Finds a sensor of the mower's device by its translation key, e.g. `left_time`. */
 export const findSiblingSensor = (hass: HomeAssistant, entityId: string, key: string): string | undefined =>
   siblingEntities(hass, entityId, 'sensor').find(([, entry]) => entry.translation_key === key)?.[0];
 
-/** Finds the device_tracker belonging to the same device as the mower entity. */
 export const findSiblingTracker = (hass: HomeAssistant, entityId: string): string | undefined =>
   siblingEntities(hass, entityId, 'device_tracker')[0]?.[0];
-
-// ---------------------------------------------------------------------------
-// Geometry
-// ---------------------------------------------------------------------------
 
 const fmt = (n: number): string => (Math.round(n * 100) / 100).toString();
 
@@ -218,7 +193,6 @@ const toPath = (points: XY[], closed: boolean): string => {
   return closed ? `${d}Z` : d;
 };
 
-/** Default zone names of the integration ("Area 1") in the user's language. */
 export const displayZoneName = (name: string, areaWord?: string): string => {
   const match = areaWord ? /^area\s*(\d+)$/i.exec(name.trim()) : null;
   return match ? `${areaWord} ${match[1]}` : name;
@@ -261,7 +235,7 @@ const pointInRing = (p: XY, ring: XY[]): boolean => {
   return inside;
 };
 
-/** Label anchor inside the polygon: centroid, or the middle of the widest horizontal span through it. */
+// The centroid of a concave zone can lie outside it, then the middle of the widest span through it is used
 const labelPoint = (ring: XY[]): XY => {
   const c = ringCentroid(ring);
   if (pointInRing(c, ring)) return c;
@@ -298,7 +272,6 @@ const extendBounds = (b: Bounds | null, p: XY): Bounds => {
   };
 };
 
-/** Splits a geometry into rings/lines/points, including Multi- and Collection geometries. */
 const explode = (
   geometry: GeoJsonGeometry | null,
   out: { polygons: number[][][][]; lines: number[][][]; points: number[][] } = { polygons: [], lines: [], points: [] }
@@ -335,9 +308,7 @@ const featureType = (f: GeoJsonFeature): string => String(f.properties?.type_nam
 const featureTitle = (f: GeoJsonFeature): string =>
   String(f.properties?.Name ?? f.properties?.title ?? f.properties?.name ?? '');
 
-// ---------------------------------------------------------------------------
-// Model: projects the GeoJSON once, rendering only places it in the view
-// ---------------------------------------------------------------------------
+// Projects the GeoJSON once, rendering only places it in the view
 
 export class VectorMapModel {
   readonly areas: Shape[] = [];
@@ -351,7 +322,6 @@ export class VectorMapModel {
   readonly walls: string[] = [];
   readonly labels: Label[] = [];
   readonly markers: Marker[] = [];
-  /** Mown lanes and the mower's own recent line, as SVG path data */
   trail = '';
   trailHead = '';
   bounds: Bounds | null = null;
@@ -379,7 +349,7 @@ export class VectorMapModel {
     this._addTrail(layers.trail);
   }
 
-  /** [lon, lat] → local metres, x east / y south, rotated clockwise by `rotation`. */
+  // x east / y south, rotated clockwise by `rotation`
   project(lon: number, lat: number): XY {
     const x = (lon - this._lon0) * this._kx;
     const y = -(lat - this._lat0) * METERS_PER_DEG_LAT;
@@ -484,7 +454,6 @@ export class VectorMapModel {
     this.trailHead = trail.head.length >= 2 ? toLine(trail.head) : '';
   }
 
-  /** Visible area in local metres, padded and stretched to the container aspect ratio. */
   viewBox(
     width: number,
     height: number,
@@ -520,25 +489,22 @@ export class VectorMapModel {
     };
   }
 
-  /** Mower position in map units; while docked it is drawn on the dock. */
   mowerPoint(mower: { lat: number; lon: number } | null | undefined, docked: boolean): XY | null {
     const dock = docked ? this.markers.find(m => m.kind === 'dock') : undefined;
     if (dock) return [dock.x, dock.y];
     return mower ? this.project(mower.lon, mower.lat) : null;
   }
 
-  /** Zone under a point in map units, holes excluded. */
   zoneAt(point: XY): Zone | undefined {
     return this.zones.find(z => pointInRing(point, z.rings[0]) && !z.rings.slice(1).some(r => pointInRing(point, r)));
   }
 
-  /** Pixels in the unzoomed view → map units. */
+  // Pixels in the unzoomed view, the pan/zoom transform is applied on top
   fromScreen(px: XY, width: number, height: number, insets?: Insets): XY {
     const vb = this.viewBox(width, height, insets);
     return [vb.x + (px[0] / width) * vb.w, vb.y + (px[1] / height) * vb.h];
   }
 
-  /** Map units → pixels in the unzoomed view. */
   toScreen(point: XY, width: number, height: number, insets?: Insets): XY {
     const vb = this.viewBox(width, height, insets);
     return [((point[0] - vb.x) / vb.w) * width, ((point[1] - vb.y) / vb.h) * height];

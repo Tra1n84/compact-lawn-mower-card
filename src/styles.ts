@@ -1128,7 +1128,6 @@ export const compactLawnMowerCardStyles = css`
     opacity: 0.9;
   }
 
-  /* The zone being mown */
   .vm-label rect.vm-label-pill {
     fill: rgba(255, 255, 255, 0.95);
     filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.25));
