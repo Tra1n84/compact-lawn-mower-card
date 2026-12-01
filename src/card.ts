@@ -761,12 +761,11 @@ export class CompactLawnMowerCard extends LitElement implements LovelaceCard {
    */
   private _zoneSwitch(zone: { name: string; hash: number | null }): string | undefined {
     if (!this.hass) return undefined;
-    // Configured switches first, then the ones on the mower's device, and without a usable
-    // entity registry every area switch in HA
+    // Only switches that surely belong to this mower, a wrong match would start another mower
     const configured = this.config.zone_switches?.filter(Boolean) ?? [];
-    let ids = configured;
-    if (!ids.length) ids = siblingEntities(this.hass, this.config.entity, 'switch').map(([id]) => id);
-    if (!ids.length) ids = Object.keys(this.hass.states).filter(id => id.startsWith('switch.'));
+    const ids = configured.length
+      ? configured
+      : siblingEntities(this.hass, this.config.entity, 'switch').map(([id]) => id);
     const candidates = ids
       .map(id => ({ id, state: this.hass.states[id] }))
       .filter(c => c.state && c.state.attributes?.hash !== undefined);
