@@ -335,94 +335,6 @@ export const compactLawnMowerCardStyles = css`
     box-sizing: border-box;
   }
 
-  /* Progress: ring and a soft fill behind the badge, coloured from amber to green */
-  .progress-badge {
-    position: relative;
-    isolation: isolate;
-    --progress-color: hsl(var(--progress-hue, 90) 62% 45%);
-  }
-
-  .progress-fill {
-    position: absolute;
-    inset: 0;
-    width: var(--progress, 0%);
-    z-index: -1;
-    background: linear-gradient(
-      90deg,
-      hsl(var(--progress-hue, 90) 70% 55% / 0.1),
-      hsl(var(--progress-hue, 90) 70% 50% / 0.35)
-    );
-    transition:
-      width 0.8s ease,
-      background 0.8s ease;
-  }
-
-  .progress-badge.is-mowing .progress-fill {
-    background-image:
-      repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.18) 0 6px, transparent 6px 12px),
-      linear-gradient(90deg, hsl(var(--progress-hue, 90) 70% 55% / 0.1), hsl(var(--progress-hue, 90) 70% 50% / 0.35));
-    background-size:
-      17px 17px,
-      100% 100%;
-    animation: progress-stripes 1.2s linear infinite;
-  }
-
-  @keyframes progress-stripes {
-    from {
-      background-position:
-        0 0,
-        0 0;
-    }
-    to {
-      background-position:
-        17px 0,
-        0 0;
-    }
-  }
-
-  .progress-ring {
-    width: 22px;
-    height: 22px;
-    transform: rotate(-90deg);
-    flex: none;
-  }
-
-  .progress-ring circle {
-    fill: none;
-    stroke-width: 3;
-  }
-
-  .progress-ring-track {
-    stroke: rgba(0, 0, 0, 0.12);
-  }
-
-  .progress-ring-value {
-    stroke: var(--progress-color);
-    stroke-linecap: round;
-    transition:
-      stroke-dashoffset 0.8s ease,
-      stroke 0.8s ease;
-  }
-
-  .progress-ring-check {
-    fill: none;
-    stroke: var(--progress-color);
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    transform: rotate(90deg);
-    transform-origin: 11px 11px;
-  }
-
-  .progress-detail {
-    font-weight: 500;
-    opacity: 0.8;
-  }
-
-  .progress-badge.is-done .progress-text {
-    color: var(--progress-color);
-  }
-
   .status-ring {
     flex: 0 1 auto;
     --status-ring-padding-x: 10px;
@@ -1383,45 +1295,39 @@ export const compactLawnMowerCardStyles = css`
     align-items: flex-start;
   }
 
-  /*
-   * Same look and behaviour as the view toggle buttons, only smaller and without the backdrop blur.
-   * Over the moving map the blur would be redrawn every frame; mobile WebKit either skips that inside
-   * the clipped map (the blur goes stale) or slows down every button on the card.
-   */
   .map-control-button {
     width: 26px;
     height: 26px;
     background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(10px) saturate(180%);
     border: none;
     border-radius: var(--ha-card-features-border-radius, var(--ha-border-radius-lg));
-    box-shadow: var(--badge-box-shadow);
+    color: var(--primary-text-color);
+    cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    cursor: pointer;
     transition:
-      background-color 0.2s ease-out,
-      transform 0.15s ease-out,
-      box-shadow 0.2s ease-out;
-    pointer-events: auto;
-    color: var(--primary-text-color);
+      background 0.2s,
+      transform 0.1s;
+    box-shadow: var(--badge-box-shadow);
     --mdc-icon-size: 16px;
-    will-change: background-color, box-shadow;
   }
 
-  /* Touch screens keep :hover on the last tapped element, so the hover look is for mice only */
-  @media (hover: hover) {
-    .map-control-button:hover {
-      background: rgba(255, 255, 255, 0.25);
-      transform: translateY(-1px) scale(1.02);
-      box-shadow:
-        0 12px 40px rgba(0, 0, 0, 0.15),
-        0 4px 12px rgba(0, 0, 0, 0.08);
-    }
+  .map-control-button:hover {
+    background: rgba(255, 255, 255, 0.8);
   }
 
   .map-control-button:active {
-    transform: scale(0.95);
+    transform: scale(0.9);
+  }
+
+  /*
+   * Over the moving vector map the blur would be redrawn every frame; mobile WebKit either skips that
+   * inside the clipped map (the blur goes stale) or slows down every button on the card.
+   */
+  .map-container.vector .map-control-button {
+    backdrop-filter: none;
   }
 
   .map-control-button.active {
@@ -2510,7 +2416,6 @@ export const compactLawnMowerCardStyles = css`
   .mower-svg,
   .status-icon,
   .view-toggle-button,
-  .map-control-button,
   .sleep-z,
   .loader,
   .camera-overlay,

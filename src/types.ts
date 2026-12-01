@@ -114,8 +114,6 @@ export interface CompactLawnMowerCardConfig extends LovelaceCardConfig {
   camera_entity?: string;
   progress_entity?: string;
   /** Optional sensors for the job info; found on the mower's device when left empty (Mammotion) */
-  task_area_entity?: string;
-  remaining_time_entity?: string;
   work_zone_entity?: string;
   error_entity?: string;
   /** Area switches the map may start a zone with; found on the mower's device when left empty (Mammotion) */

@@ -1,4 +1,4 @@
-import { LitElement, html, svg, nothing, PropertyValues, TemplateResult } from 'lit';
+import { LitElement, html, nothing, PropertyValues, TemplateResult } from 'lit';
 import { customElement, property, query, state } from 'lit/decorators.js';
 import { HomeAssistant, LovelaceCard, fireEvent, forwardHaptic, navigate, toggleEntity } from 'custom-card-helpers';
 import type { HassEntity } from 'home-assistant-js-websocket';
@@ -994,7 +994,9 @@ export class CompactLawnMowerCard extends LitElement implements LovelaceCard {
   }
 
   get progressLevel(): number | string {
-    return this._parsePercentage(this._mowerSensor('progress'));
+    const progressEntity = this.config.progress_entity ? this.hass?.states[this.config.progress_entity] : undefined;
+    const rawValue = progressEntity?.state;
+    return this._parsePercentage(rawValue);
   }
 
   get chargingStatus(): boolean {
@@ -1231,7 +1233,7 @@ export class CompactLawnMowerCard extends LitElement implements LovelaceCard {
     const available = row.clientWidth - this._badgeRowFixedWidth(row);
     if (available <= 0) return;
 
-    const candidates = this._getStatusLabelCandidates(this.mowerState);
+    const candidates = this._getStatusLabelCandidates(this._getDisplayStatus(this.mowerState));
     const iconOnlyWidth = this._statusRingChromeWidth(ring);
     if (iconOnlyWidth <= 0) return;
 
@@ -1252,11 +1254,9 @@ export class CompactLawnMowerCard extends LitElement implements LovelaceCard {
    * Job sensors: the configured entity, otherwise the Mammotion sensor of the mower's device
    * with that translation key.
    */
-  private _mowerSensor(key: 'area' | 'left_time' | 'work_area' | 'error_1_message' | 'progress'): string | undefined {
+  private _mowerSensor(key: 'work_area' | 'error_1_message' | 'progress'): string | undefined {
     if (!this.hass) return undefined;
     const configured = {
-      area: this.config.task_area_entity,
-      left_time: this.config.remaining_time_entity,
       work_area: this.config.work_zone_entity,
       error_1_message: this.config.error_entity,
       progress: this.config.progress_entity,
@@ -1268,58 +1268,6 @@ export class CompactLawnMowerCard extends LitElement implements LovelaceCard {
         : undefined);
     const value = entityId ? this.hass.states[entityId]?.state : undefined;
     return value === undefined || value === 'unknown' || value === 'unavailable' ? undefined : value;
-  }
-
-  /** "55 / 103 m² · 1 h 2 min" while a job is running: mown and total area of the job, time left. */
-  private _jobDetail(): string {
-    if (!this._isMowerWorking) return '';
-    const parts: string[] = [];
-    // The integration's area sensor is the total area of the job, the mown part follows from the progress
-    const total = Number(this._mowerSensor('area'));
-    const progress = Number(this.progressLevel);
-    if (total > 0) {
-      parts.push(
-        Number.isFinite(progress)
-          ? `${Math.round((total * progress) / 100)} / ${Math.round(total)} m²`
-          : `${Math.round(total)} m²`
-      );
-    }
-    const left = Number(this._mowerSensor('left_time'));
-    if (left > 0) parts.push(left >= 60 ? `${Math.floor(left / 60)} h ${left % 60} min` : `${left} min`);
-    return parts.join(' · ');
-  }
-
-  private _renderProgressBadge(progress: number, detail = ''): TemplateResult {
-    const value = Math.max(0, Math.min(100, progress));
-    const radius = 8;
-    const circumference = 2 * Math.PI * radius;
-    const mowing = this._resolveStateBehavior(this.mowerState) === 'mowing';
-    // Hue runs from amber at the start to lawn green when the job is done
-    const hue = Math.round(35 + (value / 100) * 85);
-
-    return html`
-      <div
-        class="progress-badge ${mowing ? 'is-mowing' : ''} ${value >= 100 ? 'is-done' : ''}"
-        style="--progress: ${value}%; --progress-hue: ${hue};"
-      >
-        <div class="progress-fill"></div>
-        <svg class="badge-icon progress-ring" viewBox="0 0 22 22" aria-hidden="true">
-          <circle class="progress-ring-track" cx="11" cy="11" r=${radius}></circle>
-          <circle
-            class="progress-ring-value"
-            cx="11"
-            cy="11"
-            r=${radius}
-            stroke-dasharray=${circumference}
-            stroke-dashoffset=${circumference * (1 - value / 100)}
-          ></circle>
-          ${value >= 100 ? svg`<path class="progress-ring-check" d="M7.2 11.3l2.5 2.5 5-5.2"></path>` : nothing}
-        </svg>
-        <span class="progress-text"
-          >${value}%${detail ? html`<span class="progress-detail"> · ${detail}</span>` : nothing}</span
-        >
-      </div>
-    `;
   }
 
   private _badgeRowFixedWidth(row: HTMLElement): number {
@@ -1377,7 +1325,7 @@ export class CompactLawnMowerCard extends LitElement implements LovelaceCard {
   }
 
   private _getStatusIcon(state: string): string {
-    if (this.chargingStatus) return this._chargingIcon();
+    if (this.chargingStatus) return 'mdi:lightning-bolt';
     const resolved = this._resolveStateBehavior(state);
     if (resolved === 'mowing') return 'mdi:robot-mower';
     if (resolved === 'returning') return 'mdi:home-import-outline';
@@ -1385,13 +1333,6 @@ export class CompactLawnMowerCard extends LitElement implements LovelaceCard {
     if (resolved === 'paused') return 'mdi:pause-circle';
     if (resolved === 'docked') return 'mdi:home-circle';
     return 'mdi:robot';
-  }
-
-  /** Charging battery filled to the current level, in steps of ten as MDI has them. */
-  private _chargingIcon(): string {
-    const level = Number(this.batteryLevel);
-    if (!Number.isFinite(level) || level < 5) return 'mdi:battery-charging-outline';
-    return `mdi:battery-charging-${Math.min(100, Math.max(10, Math.round(level / 10) * 10))}`;
   }
 
   private _getLEDColor(state: string): string {
@@ -2295,7 +2236,9 @@ export class CompactLawnMowerCard extends LitElement implements LovelaceCard {
                     pathWidth: Number(this.config.map_path_width) > 0 ? Number(this.config.map_path_width) : undefined,
                     activeZone: this._workZone() ?? null,
                     activeProgress:
-                      this._isMowerWorking && this.progressLevel !== '-' ? Number(this.progressLevel) : null,
+                      this._isMowerWorking && this._mowerSensor('progress') !== undefined
+                        ? Number(this._parsePercentage(this._mowerSensor('progress')))
+                        : null,
                     insets: VECTOR_MAP_INSETS,
                   })}
                 </div>
@@ -2795,17 +2738,22 @@ export class CompactLawnMowerCard extends LitElement implements LovelaceCard {
             <div class="badge-row">
               ${
                 this.progressLevel !== '-'
-                  ? this._renderProgressBadge(Number(this.progressLevel), this._jobDetail())
+                  ? html`
+                      <div class="progress-badge">
+                        <ha-icon class="badge-icon" icon="mdi:progress-helper"></ha-icon>
+                        <span class="progress-text">${this.progressLevel}%</span>
+                      </div>
+                    `
                   : html`<div class="badge-spacer"></div>`
               }
               ${(() => {
-                // The badge names the mower's state; charging only shows in the icon
-                const statusClass = this._statusClass(this.mowerState);
-                const label = this._getStatusLabel(this.mowerState);
+                const displayStatus = this._getDisplayStatus(this.mowerState);
+                const statusClass = this._statusClass(displayStatus);
+                const label = this._getStatusLabel(displayStatus);
                 return html`<div
                   class="status-ring ${isCharging ? 'charging' : ''} ${statusClass} ${label ? '' : 'icon-only'}"
                 >
-                  <div class="badge-icon status-icon ${isCharging ? 'charging' : statusClass}">
+                  <div class="badge-icon status-icon ${statusClass}">
                     <ha-icon icon="${this._getStatusIcon(this.mowerState)}"></ha-icon>
                   </div>
                   ${label ? html`<span class="status-text">${label}</span>` : nothing}

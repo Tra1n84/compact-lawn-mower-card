@@ -40,8 +40,6 @@
       "battery_entity": "Batterieentität (Optional)",
       "charging_entity": "Ladestatus Entität (Optional, Binärsensor: An/Aus)",
       "progress_entity": "Fortschritt Entität (Optional)",
-      "task_area_entity": "Auftragsfläche (Optional, sonst automatisch)",
-      "remaining_time_entity": "Restzeit in Minuten (Optional, sonst automatisch)",
       "work_zone_entity": "Aktueller Bereich (Optional, sonst automatisch)",
       "error_entity": "Fehlermeldung (Optional, sonst automatisch)"
     },
