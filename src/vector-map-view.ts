@@ -193,7 +193,6 @@ export class VectorMapView extends LitElement {
     return this.charging || this._behavior === 'docked';
   }
 
-  // A job is running or interrupted: not docked, not idle after a finished job, not charging
   private get _isWorking(): boolean {
     return !this.charging && JOB_STATES.has(this._behavior);
   }
@@ -202,7 +201,6 @@ export class VectorMapView extends LitElement {
     return this.config.map_entity || findSiblingTracker(this.hass, this.config.entity);
   }
 
-  // The configured entity, otherwise the Mammotion sensor of the mower's device with that translation key
   private _mowerSensor(key: 'work_area' | 'error_1_message' | 'progress'): string | undefined {
     const configured = {
       work_area: this.config.work_zone_entity,
@@ -274,11 +272,8 @@ export class VectorMapView extends LitElement {
     }
   }
 
-  /**
-   * The integration reports status and position every few seconds only while its report stream is
-   * running, and `get_geojson` is the service that starts it (for five minutes). It answers with the
-   * zones, which are cached for the map view.
-   */
+  // The integration reports status and position every few seconds only while its report stream runs.
+  // `get_geojson` starts it for five minutes and answers with the zones, which are cached.
   private async _requestReport(entityId: string): Promise<GeoJsonCollection | null> {
     reportStreamStartedAt.set(entityId, Date.now());
     const base = await fetchGeoJson(this.hass, 'get_geojson', entityId);
@@ -291,10 +286,8 @@ export class VectorMapView extends LitElement {
     this._requestReport(entityId).catch(() => undefined);
   }
 
-  /**
-   * Away from mowing the integration answers get_geojson with a single report instead of a stream,
-   * so after a zone start the map asks again until the mower has switched and its stream runs.
-   */
+  // Away from mowing get_geojson brings a single report instead of a stream,
+  // so after a zone start the map asks again until the mower has switched
   private _followUpZoneStart(): void {
     const entityId = this.config.entity;
     this._clearFollowUps();
@@ -321,7 +314,6 @@ export class VectorMapView extends LitElement {
     }
   }
 
-  // Positions from the recorder history since the job started, the mower's own recent line on top
   private async _refreshMowTrail(verifyStart = false): Promise<void> {
     const entityId = this.config.entity;
     if (this._trailBusy || this.config.map_show_path === false) return;
@@ -462,7 +454,6 @@ export class VectorMapView extends LitElement {
     return new VectorMapModel(this._layers, rotation);
   }
 
-  // Keeps the mower in the middle of the free map area while "follow" is on
   private _followMower(): void {
     const view = this._view;
     const { width, height } = this._size;
@@ -526,7 +517,6 @@ export class VectorMapView extends LitElement {
     }
   };
 
-  // A tap on a zone offers to mow just that zone, unless the mower is working on it right now
   private _onZoneTap(e: PointerEvent): void {
     const model = this._model;
     const container = this.querySelector('.map-container.vector');
@@ -542,11 +532,8 @@ export class VectorMapView extends LitElement {
       zone && !this._isZoneInWork(zone.name) ? { name: zone.name, hash: zone.hash, area: zone.area } : undefined;
   }
 
-  /**
-   * The integration starts a job for selected zones via their area switches. They carry the zone's
-   * hash as an attribute; when that does not match (hashes above 2^53 lose precision on the way to
-   * the browser) the switch named after the zone is taken.
-   */
+  // Zones are started via the integration's area switches, matched by the zone hash. Hashes above
+  // 2^53 lose precision on the way to the browser, then the switch named after the zone is taken.
   private _zoneSwitch(zone: { name: string; hash: number | null }): string | undefined {
     // Only switches that surely belong to this mower, a wrong match would start another mower
     const configured = this.config.zone_switches?.filter(Boolean) ?? [];

@@ -1,19 +1,8 @@
 import { HomeAssistant } from 'custom-card-helpers';
 import { METERS_PER_DEG_LAT, METERS_PER_DEG_LON } from './constants';
 
-/**
- * The path a mower has actually driven during the running job.
- *
- * Home Assistant records every position the integration reports for the mower's
- * device_tracker. While the integration's report stream is running the mower sends a
- * position every few seconds, which is dense enough to draw the mown lanes. Outside the
- * stream positions can be minutes apart; those are never connected, so the trail only
- * shows what is known.
- *
- * The trail is built once from the recorder history of the job and then extended with
- * every new position the card sees, so it does not depend on the map being open from the
- * start of the job. Nothing is stored in the browser.
- */
+// While the integration's report stream runs, the recorded positions are seconds apart and dense
+// enough to draw the mown lanes. Outside of it they can be minutes apart and are never connected.
 
 export interface LonLat {
   lon: number;
@@ -21,33 +10,32 @@ export interface LonLat {
 }
 
 export interface TrailPoint extends LonLat {
-  /** Time the position was reported, ms since epoch (server time) */
+  // ms, server time
   t: number;
 }
 
-/** Positions closer than this are the same spot (GPS jitter while standing) */
+// GPS jitter while standing
 const MIN_STEP = 0.05;
-/** Two positions further apart in time than this are not connected, the mower could have driven anywhere in between */
+// Further apart in time the mower could have driven anywhere in between
 const MAX_GAP_SECONDS = 20;
-/** Sanity limit for one segment, nothing drives faster than this between two reports */
+// Nothing drives faster than this between two reports
 const MAX_SEGMENT_METERS = 10;
-/** How far back the start of the job is searched */
 const MAX_JOB_AGE = 12 * 60 * 60 * 1000;
-/** Overlap when fetching new history entries, so none is missed at the boundary */
+// Overlap when fetching new history entries, so none is missed at the boundary
 const FETCH_OVERLAP = 5000;
-/** Same report seen twice (live and from the history) when the times are this close */
+// Same report seen twice (live and from the history) when the times are this close
 const SAME_REPORT_MS = 500;
 
 interface CompressedState {
   s: string;
   a?: Record<string, unknown>;
-  /** last_changed, seconds */
+  // last_changed, seconds
   lc?: number;
-  /** last_updated, seconds; only present when it differs from lc */
+  // last_updated, seconds; only present when it differs from lc
   lu?: number;
 }
 
-/** Offset from `a` to `b` in metres, x east and y north */
+// Metres, x east and y north
 export const offsetMeters = (a: LonLat, b: LonLat): [number, number] => [
   (b.lon - a.lon) * METERS_PER_DEG_LON * Math.cos((b.lat * Math.PI) / 180),
   (b.lat - a.lat) * METERS_PER_DEG_LAT,
@@ -77,10 +65,7 @@ const historyDuring = async (
   return result?.[entityId] ?? [];
 };
 
-/**
- * Start of the running job: the first state after the mower was last not on a job (docked or idle).
- * `unavailable` and `unknown` are skipped, a restart of the integration does not end a job.
- */
+// `unavailable` and `unknown` are skipped, a restart of the integration does not end a job
 export const findJobStart = async (
   hass: HomeAssistant,
   mowerEntity: string,
@@ -100,13 +85,12 @@ export const findJobStart = async (
 
 export class MowTrail {
   readonly points: TrailPoint[] = [];
-  /** The mower's own recent line from the integration, [lon, lat] pairs, drawn on top of the trail */
+  // The integration's own recent line, it often has positions the history does not have yet
   head: number[][] = [];
   private _fetchedUntil = 0;
 
   constructor(readonly jobStart: number) {}
 
-  /** Loads all positions of the job recorded so far, or only the ones since the last call. Returns true when the trail changed. */
   async extend(hass: HomeAssistant, trackerEntity: string): Promise<boolean> {
     const from = this._fetchedUntil ? this._fetchedUntil - FETCH_OVERLAP : this.jobStart;
     const states = await historyDuring(hass, trackerEntity, from, true);
@@ -124,14 +108,13 @@ export class MowTrail {
     return changed;
   }
 
-  /** Adds the position the card just saw in `hass`, so the trail follows the mower between history fetches. */
+  // The trail follows the mower between two history fetches
   pushLive(lon: number, lat: number, lastUpdated: string): boolean {
     const t = Date.parse(lastUpdated);
     if (!Number.isFinite(t) || (lat === 0 && lon === 0)) return false;
     return this._push({ lon, lat, t });
   }
 
-  /** Replaces the mower's own recent line. Returns true when it differs from the one before. */
   setHead(line: number[][]): boolean {
     const same =
       line.length === this.head.length && line.every((p, i) => p[0] === this.head[i][0] && p[1] === this.head[i][1]);
@@ -140,10 +123,7 @@ export class MowTrail {
     return true;
   }
 
-  /**
-   * The trail as polylines of [lon, lat]: consecutive positions are joined when they are close in
-   * time and distance, a position without a neighbour becomes a single-point line (drawn as a dot).
-   */
+  // A position without a close neighbour becomes a single-point line, drawn as a dot
   lines(): number[][][] {
     const out: number[][][] = [];
     let current: number[][] = [];
@@ -161,7 +141,6 @@ export class MowTrail {
     return out;
   }
 
-  /** Inserts in time order, ignores duplicates and jitter. Returns true when the trail changed. */
   private _push(p: TrailPoint): boolean {
     // Points arrive almost sorted (live pushes, history fetches with a small overlap), so search from the end
     let index = this.points.length;
@@ -177,7 +156,7 @@ export class MowTrail {
   }
 }
 
-/** One trail per mower, kept while the card is alive so switching views does not start over. */
+// Kept while the card is alive, so switching views does not start over
 const trails = new Map<string, MowTrail>();
 
 export const getTrail = (entityId: string): MowTrail | undefined => trails.get(entityId);
