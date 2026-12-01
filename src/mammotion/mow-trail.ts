@@ -1,5 +1,5 @@
 import { HomeAssistant } from 'custom-card-helpers';
-import { METERS_PER_DEG_LAT, METERS_PER_DEG_LON } from './constants';
+import { METERS_PER_DEG_LAT, METERS_PER_DEG_LON } from '../constants';
 
 // While the integration's report stream runs, the recorded positions are seconds apart and dense
 // enough to draw the mown lanes. Outside of it they can be minutes apart and are never connected.

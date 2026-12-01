@@ -47,7 +47,7 @@ import {
 } from './types';
 import { compactLawnMowerCardStyles } from './styles';
 import { PanZoomController, renderZoomControls } from './pan-zoom';
-import './vector-map-view';
+import './mammotion/map-view';
 
 // MapLibre only adds the zoom buttons as a ctrl-group; attribution and scale use their own classes
 const HA_MAP_ZOOM_CONTROL_SELECTOR = '.maplibregl-ctrl-group, .leaflet-control-zoom';
