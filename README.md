@@ -247,7 +247,19 @@ map_rotation: 0
 
 The zones are loaded when the map view is opened (cached for 30 minutes). Position offsets set in the integration (`Map offset latitude / longitude`) apply to all layers. The map must be synced once in the Mammotion app.
 
-The mown lanes are the mower's recorded positions joined into lines, as wide as the cutting width (`map_path_width`). Two positions are only joined when they are a few seconds apart, so nothing is drawn where the mower was not seen. The integration reports a position every few seconds only while its report stream is running, so the lanes come out complete while the card is watched. To get dense positions while no dashboard is open too, let an automation call `mammotion.get_geojson` for the mower every 4 minutes while it is mowing.
+The mown lanes are the mower's recorded positions joined into lines, as wide as the cutting width (`map_path_width`). Two positions are only joined when they are a few seconds apart, so nothing is drawn where the mower was not seen. The integration reports a position every few seconds only while its report stream is running, so the lanes come out complete while the map view is open. To get dense positions while no dashboard is open too, let an automation call `mammotion.get_geojson` for the mower every 4 minutes while it is mowing.
+
+The colors of the map can be changed with these CSS variables, e.g. in your Home Assistant theme:
+
+| Variable             | Default                          | Used for                          |
+|----------------------|----------------------------------|-----------------------------------|
+| `--clm-vm-bg`        | `--secondary-background-color`   | Background around the zones       |
+| `--clm-vm-area`      | `#46be62`                        | Mowing zones                      |
+| `--clm-vm-area-edge` | `#2e8b3e`                        | Zone and obstacle borders         |
+| `--clm-vm-obstacle`  | `--card-background-color`        | Obstacles / no-go zones           |
+| `--clm-vm-wall`      | `#f59f00`                        | Virtual walls                     |
+| `--clm-vm-channel`   | `#a8cf92`                        | Channels between zones            |
+| `--clm-vm-mown`      | `#8fe07f`                        | Mown lanes                        |
 
 #### Custom Action Structure
 
