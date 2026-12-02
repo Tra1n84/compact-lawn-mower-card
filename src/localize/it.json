@@ -44,7 +44,9 @@
     "power": {
       "battery_entity": "Entità batteria (Opzionale)",
       "charging_entity": "Entità ricarica (Opzionale, Sensore binario: On/Off)",
-      "progress_entity": "Entità progresso (Opzionale)"
+      "progress_entity": "Entità progresso (Opzionale)",
+      "work_zone_entity": "Zona attuale (Opzionale, rilevata se vuoto)",
+      "error_entity": "Messaggio di errore (Opzionale, rilevato se vuoto)"
     },
     "options": {
       "default_view": "Vista predefinita",
@@ -54,7 +56,8 @@
       "map_source": "Sorgente mappa",
       "map_source_label": {
         "gps": "GPS / Mappa (Device Tracker)",
-        "image": "Immagine mappa (Entità Immagine o Telecamera)"
+        "image": "Immagine mappa (Entità Immagine o Telecamera)",
+        "mammotion": "Mappa Mammotion (Zone, ostacoli e strisce tagliate)"
       },
       "map_type": "Tipo di mappa",
       "map_type_label": {
@@ -65,6 +68,13 @@
       "default_map_zoom": "Livello di zoom predefinito della mappa",
       "map_image_bg_auto": "Rileva automaticamente lo sfondo della mappa",
       "map_image_bg_color": "Colore di sfondo della mappa",
+      "map_show_labels": "Mostra nomi delle zone",
+      "map_show_path": "Mostra strisce tagliate",
+      "map_rotation": "Rotazione mappa",
+      "map_path_width": "Larghezza delle strisce tagliate (m)",
+      "zone_switches": "Interruttori di zona per l'avvio (Opzionale, rilevati se vuoto)",
+      "map_show_rtk": "Mostra stazione base RTK",
+      "map_keep_view": "Ricorda zoom e posizione",
       "map_options_title": "Mappa",
       "color_options_title": "Colore",
       "model_options_title": "Modello",
@@ -166,7 +176,15 @@
     "no_gps_coordinates": "Nessun dato GPS",
     "image_not_available": "Immagine mappa non disponibile",
     "image_unavailable": "Immagine mappa non disponibile",
-    "image_load_error": "Impossibile caricare l'immagine della mappa"
+    "image_load_error": "Impossibile caricare l'immagine della mappa",
+    "vector_load_error": "Impossibile caricare la mappa del tagliaerba",
+    "area": "Zona",
+    "vector_empty": "Nessun dato mappa – sincronizza la mappa nell'app Mammotion",
+    "follow": "Segui il tagliaerba",
+    "mow_zone": "Taglia",
+    "cancel": "Annulla",
+    "zone_not_found": "Interruttore di zona non trovato",
+    "not_moving": "Fermo da {n} min"
   },
   "view": {
     "mower": "Tagliaerba",

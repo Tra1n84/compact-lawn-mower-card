@@ -44,7 +44,9 @@
     "power": {
       "battery_entity": "Entidad de batería (Opcional)",
       "charging_entity": "Entidad de carga (Opcional, Sensor binario: On/Off)",
-      "progress_entity": "Entidad de progreso (Opcional)"
+      "progress_entity": "Entidad de progreso (Opcional)",
+      "work_zone_entity": "Zona actual (Opcional, se detecta si está vacío)",
+      "error_entity": "Mensaje de error (Opcional, se detecta si está vacío)"
     },
     "options": {
       "default_view": "Vista predeterminada",
@@ -54,7 +56,8 @@
       "map_source": "Fuente del mapa",
       "map_source_label": {
         "gps": "GPS / Mapa (Device Tracker)",
-        "image": "Imagen del mapa (Entidad Imagen o Cámara)"
+        "image": "Imagen del mapa (Entidad Imagen o Cámara)",
+        "mammotion": "Mapa de Mammotion (Zonas, obstáculos y franjas cortadas)"
       },
       "map_type": "Tipo de mapa",
       "map_type_label": {
@@ -65,6 +68,13 @@
       "default_map_zoom": "Nivel de zoom predeterminado del mapa",
       "map_image_bg_auto": "Detectar automáticamente el fondo del mapa",
       "map_image_bg_color": "Color de fondo del mapa",
+      "map_show_labels": "Mostrar nombres de zonas",
+      "map_show_path": "Mostrar franjas cortadas",
+      "map_rotation": "Rotación del mapa",
+      "map_path_width": "Ancho de las franjas cortadas (m)",
+      "zone_switches": "Interruptores de zona para iniciar (Opcional, se detectan si está vacío)",
+      "map_show_rtk": "Mostrar estación base RTK",
+      "map_keep_view": "Recordar zoom y posición",
       "map_options_title": "Mapa",
       "color_options_title": "Color",
       "model_options_title": "Modelo",
@@ -166,7 +176,15 @@
     "no_gps_coordinates": "Sin datos GPS",
     "image_not_available": "Imagen del mapa no disponible",
     "image_unavailable": "Imagen del mapa no disponible",
-    "image_load_error": "Error al cargar la imagen del mapa"
+    "image_load_error": "Error al cargar la imagen del mapa",
+    "vector_load_error": "No se pudo cargar el mapa del cortacésped",
+    "area": "Zona",
+    "vector_empty": "Sin datos de mapa – sincroniza el mapa en la app de Mammotion",
+    "follow": "Seguir al cortacésped",
+    "mow_zone": "Cortar",
+    "cancel": "Cancelar",
+    "zone_not_found": "Interruptor de zona no encontrado",
+    "not_moving": "Detenido desde hace {n} min"
   },
   "view": {
     "mower": "Cortacésped",

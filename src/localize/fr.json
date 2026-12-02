@@ -44,7 +44,9 @@
     "power": {
       "battery_entity": "Entité Batterie (Optionel)",
       "charging_entity": "Entité Chargement (Optionnel, Capteur Binaire: On/Off)",
-      "progress_entity": "Entité Progression (Optional)"
+      "progress_entity": "Entité Progression (Optional)",
+      "work_zone_entity": "Zone actuelle (Optionnel, détectée si vide)",
+      "error_entity": "Message d'erreur (Optionnel, détecté si vide)"
     },
     "options": {
       "default_view": "Vue par défaut",
@@ -54,7 +56,8 @@
       "map_source": "Source de la carte",
       "map_source_label": {
         "gps": "GPS / Carte (Device Tracker)",
-        "image": "Image de carte (Entité Image ou Caméra)"
+        "image": "Image de carte (Entité Image ou Caméra)",
+        "mammotion": "Carte Mammotion (Zones, obstacles et bandes tondues)"
       },
       "map_type": "Type de carte",
       "map_type_label": {
@@ -65,6 +68,13 @@
       "default_map_zoom": "Niveau de zoom par défaut de la carte",
       "map_image_bg_auto": "Détecter automatiquement le fond de la carte",
       "map_image_bg_color": "Couleur de fond de la carte",
+      "map_show_labels": "Afficher les noms des zones",
+      "map_show_path": "Afficher les bandes tondues",
+      "map_rotation": "Rotation de la carte",
+      "map_path_width": "Largeur des bandes tondues (m)",
+      "zone_switches": "Interrupteurs de zone pour démarrer (Optionnel, détectés si vide)",
+      "map_show_rtk": "Afficher la station de base RTK",
+      "map_keep_view": "Mémoriser le zoom et la position",
       "map_options_title": "Carte",
       "color_options_title": "Couleur",
       "model_options_title": "Modèle",
@@ -166,7 +176,15 @@
     "no_gps_coordinates": "Pas de données GPS",
     "image_not_available": "Image de carte non disponible",
     "image_unavailable": "Image de carte indisponible",
-    "image_load_error": "Échec du chargement de l'image de carte"
+    "image_load_error": "Échec du chargement de l'image de carte",
+    "vector_load_error": "Impossible de charger la carte de la tondeuse",
+    "area": "Zone",
+    "vector_empty": "Aucune donnée de carte – synchronisez la carte dans l'app Mammotion",
+    "follow": "Suivre la tondeuse",
+    "mow_zone": "Tondre",
+    "cancel": "Annuler",
+    "zone_not_found": "Interrupteur de zone introuvable",
+    "not_moving": "Immobile depuis {n} min"
   },
   "view": {
     "mower": "Tondeuse",

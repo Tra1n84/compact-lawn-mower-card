@@ -44,7 +44,9 @@
     "power": {
       "battery_entity": "Encja baterii (Opcjonalne)",
       "charging_entity": "Encja ładowania (Opcjonalne, Czujnik binarny: Wł/Wył)",
-      "progress_entity": "Encja postępu (Opcjonalne)"
+      "progress_entity": "Encja postępu (Opcjonalne)",
+      "work_zone_entity": "Bieżąca strefa (Opcjonalne, wykrywana automatycznie)",
+      "error_entity": "Komunikat błędu (Opcjonalne, wykrywany automatycznie)"
     },
     "options": {
       "default_view": "Widok domyślny",
@@ -54,7 +56,8 @@
       "map_source": "Źródło mapy",
       "map_source_label": {
         "gps": "GPS / Mapa (Device Tracker)",
-        "image": "Obraz mapy (Encja Obrazu lub Kamery)"
+        "image": "Obraz mapy (Encja Obrazu lub Kamery)",
+        "mammotion": "Mapa Mammotion (Strefy, przeszkody i skoszone pasy)"
       },
       "map_type": "Typ mapy",
       "map_type_label": {
@@ -65,6 +68,13 @@
       "default_map_zoom": "Domyślny poziom powiększenia mapy",
       "map_image_bg_auto": "Automatyczne wykrywanie tła mapy",
       "map_image_bg_color": "Kolor tła mapy",
+      "map_show_labels": "Pokaż nazwy stref",
+      "map_show_path": "Pokaż skoszone pasy",
+      "map_rotation": "Obrót mapy",
+      "map_path_width": "Szerokość skoszonych pasów (m)",
+      "zone_switches": "Przełączniki stref do uruchamiania (Opcjonalne, wykrywane automatycznie)",
+      "map_show_rtk": "Pokaż stację bazową RTK",
+      "map_keep_view": "Zapamiętaj powiększenie i pozycję",
       "map_options_title": "Mapa",
       "color_options_title": "Kolor",
       "model_options_title": "Model",
@@ -166,7 +176,15 @@
     "no_gps_coordinates": "Brak danych GPS",
     "image_not_available": "Obraz mapy niedostępny",
     "image_unavailable": "Obraz mapy niedostępny",
-    "image_load_error": "Nie udało się załadować obrazu mapy"
+    "image_load_error": "Nie udało się załadować obrazu mapy",
+    "vector_load_error": "Nie udało się załadować mapy kosiarki",
+    "area": "Strefa",
+    "vector_empty": "Brak danych mapy – zsynchronizuj mapę w aplikacji Mammotion",
+    "follow": "Śledź kosiarkę",
+    "mow_zone": "Koś",
+    "cancel": "Anuluj",
+    "zone_not_found": "Nie znaleziono przełącznika strefy",
+    "not_moving": "Stoi od {n} min"
   },
   "view": {
     "mower": "Kosiarka",
