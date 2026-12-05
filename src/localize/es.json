@@ -28,6 +28,11 @@
       "cover": "Cubrir (llenar espacio, puede recortar)",
       "contain": "Contener (ajustar dentro, puede mostrar barras)"
     },
+    "camera_view": "Vista de cámara en la tarjeta",
+    "camera_view_label": {
+      "auto": "Imagen fija cada 10 segundos",
+      "live": "Transmisión en vivo"
+    },
     "section": {
       "main": "Cortacésped y cámara",
       "main_description": "Cortacésped y cámara opcional",

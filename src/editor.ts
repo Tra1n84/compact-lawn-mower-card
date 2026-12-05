@@ -1143,6 +1143,20 @@ export class CompactLawnMowerCardEditor extends LitElement implements LovelaceCa
         },
         disabled: !this.config.camera_entity,
       },
+      {
+        name: 'camera_view',
+        selector: {
+          select: {
+            mode: 'dropdown',
+            options: [
+              { value: 'auto', label: localize('editor.camera_view_label.auto', { hass: this.hass }) },
+              { value: 'live', label: localize('editor.camera_view_label.live', { hass: this.hass }) },
+            ],
+            custom_value: false,
+          },
+        },
+        disabled: !this.config.camera_entity,
+      },
       { name: 'map_entity', selector: { entity: { domain: 'device_tracker' } }, required: false },
       { name: 'map_image_entity', selector: { entity: { domain: ['image', 'camera'] } }, required: false },
     ];
@@ -1340,6 +1354,7 @@ export class CompactLawnMowerCardEditor extends LitElement implements LovelaceCa
       entity: this.config.entity || '',
       camera_entity: this.config.camera_entity || '',
       camera_fit_mode: this.config.camera_fit_mode || 'cover',
+      camera_view: this.config.camera_view || 'auto',
       map_entity: this.config.map_entity || '',
       map_image_entity: this.config.map_image_entity || '',
     };

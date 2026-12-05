@@ -28,6 +28,11 @@
       "cover": "Füllen (Zuschneiden)",
       "contain": "Anpassen (mit Rändern)"
     },
+    "camera_view": "Kameraansicht auf der Karte",
+    "camera_view_label": {
+      "auto": "Standbild alle 10 Sekunden",
+      "live": "Livestream"
+    },
     "section": {
       "main": "Mähroboter & Kamera",
       "main_description": "Mähroboter und optionale Kamera",

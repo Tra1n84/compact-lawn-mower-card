@@ -124,6 +124,7 @@ export interface CompactLawnMowerCardConfig extends LovelaceCardConfig {
   default_view?: 'mower' | 'camera' | 'map';
   enable_map?: boolean;
   camera_fit_mode?: 'cover' | 'contain';
+  camera_view?: 'auto' | 'live';
   custom_actions?: CustomAction[];
   map_type?: 'roadmap' | 'satellite' | 'hybrid';
   default_map_zoom?: number;

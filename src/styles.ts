@@ -1,115 +1,31 @@
 import { css } from 'lit';
 
 /* =================== */
-/*    Popup Styles     */
+/*    Camera Dialog    */
 /* =================== */
-export const cameraPopupStyles = css`
-  :host {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    z-index: 999999;
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    background: rgba(0, 0, 0, 0.5);
-    backdrop-filter: blur(2px);
-    animation: fadeIn 0.3s ease;
-    padding-top: 5vh;
+export const cameraDialogStyles = css`
+  ha-adaptive-dialog {
+    --dialog-content-padding: 0;
+    /* Dialog margin, safe area and header, like HA's own camera more-info */
+    --video-max-height: calc(100vh - var(--ha-space-20, 80px) - var(--safe-area-inset-y, 0px) - 68px);
   }
 
-  @keyframes fadeIn {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
-  }
-
-  @keyframes slideIn {
-    from {
-      opacity: 0;
-      transform: translateY(-20px) scale(0.95);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-  }
-
-  .popup-wrapper {
+  .stream-container {
     position: relative;
-    animation: slideIn 0.3s ease;
-    will-change: transform, opacity;
-  }
-
-  .popup-content {
-    background: #fff;
-    border-radius: 16px;
-    max-width: 90vw;
-    max-height: 90vh;
-    overflow: hidden;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
     display: flex;
     flex-direction: column;
-    min-width: 40vw;
-    margin-top: 60px;
-  }
-
-  .popup-close {
-    position: absolute;
-    top: 0;
-    right: 0;
-    background: #fff;
-    border: none;
-    cursor: pointer;
-    color: var(--primary-text-color);
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
     justify-content: center;
-    transition: all 0.2s ease;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-    z-index: 1;
-  }
-
-  .popup-close ha-icon {
-    --mdc-icon-size: 24px;
-    color: var(--primary-text-color);
-  }
-
-  .popup-close:hover {
-    background: #f5f5f5;
-    transform: scale(1.05);
-  }
-
-  .popup-close:active {
-    transform: scale(0.95);
-  }
-
-  .popup-stream-container {
-    width: 100%;
-    height: auto;
-    max-height: calc(90vh - 60px);
-    display: flex;
     min-height: 30vh;
-    box-sizing: border-box;
-    position: relative;
+    background: #000;
   }
 
-  .popup-stream-container.camera-error {
-    flex-direction: column;
+  .stream-container.camera-error {
     align-items: center;
-    justify-content: center;
+    background: none;
     color: var(--secondary-text-color);
   }
 
-  .popup-stream-container.camera-error ha-icon {
+  .stream-container.camera-error ha-icon {
     --mdc-icon-size: 48px;
     margin-bottom: 16px;
     opacity: 0.5;
@@ -117,23 +33,20 @@ export const cameraPopupStyles = css`
 
   ha-camera-stream {
     width: 100%;
-    height: 100%;
-    object-fit: contain;
-    background: #000;
+    transition: opacity 0.3s ease;
+  }
+
+  ha-camera-stream.is-loading {
+    opacity: 0;
   }
 
   .loading-indicator {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: transparent;
+    inset: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    z-index: 5;
-    transition: all 0.3s ease;
+    z-index: 1;
   }
 
   .loader {
@@ -886,6 +799,13 @@ export const compactLawnMowerCardStyles = css`
 
   .camera-container ha-camera-stream.fit-mode-cover {
     align-items: stretch;
+  }
+
+  .camera-container .camera-snapshot {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: calc(var(--ha-card-border-radius, var(--ha-border-radius-lg)) - 8px);
   }
 
   .camera-error {
