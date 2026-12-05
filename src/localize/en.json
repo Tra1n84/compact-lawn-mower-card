@@ -28,6 +28,11 @@
       "cover": "Cover (fill space, may crop)",
       "contain": "Contain (fit inside, may show bars)"
     },
+    "camera_view": "Camera View on the Card",
+    "camera_view_label": {
+      "auto": "Snapshot every 10 seconds",
+      "live": "Live stream"
+    },
     "section": {
       "main": "Lawn Mower & Camera",
       "main_description": "Lawn Mower and optional camera",

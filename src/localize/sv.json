@@ -28,6 +28,11 @@
       "cover": "Täck (fyller utrymme, kan beskära)",
       "contain": "Innehåll (passar inuti, kan visa staplar)"
     },
+    "camera_view": "Kameravy på kortet",
+    "camera_view_label": {
+      "auto": "Stillbild var 10:e sekund",
+      "live": "Livestream"
+    },
     "section": {
       "main": "Gräsklippare och kamera",
       "main_description": "Gräsklippare och valfri kamera",

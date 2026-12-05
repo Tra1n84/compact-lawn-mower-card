@@ -28,6 +28,11 @@
       "cover": "Couverture (remplir l'espace, peut recadrer)",
       "contain": "Contient (s'adapte à l'intérieur, peut montrer des barres)"
     },
+    "camera_view": "Vue caméra sur la carte",
+    "camera_view_label": {
+      "auto": "Image fixe toutes les 10 secondes",
+      "live": "Flux en direct"
+    },
     "section": {
       "main": "Tondeuse & Caméra",
       "main_description": "Tondeuse & Caméra optionnelle",

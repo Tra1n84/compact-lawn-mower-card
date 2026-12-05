@@ -19,6 +19,8 @@ export const MAX_SKY_PERCENTAGE = 62;
 export const CAMERA_RETRY_INTERVAL = 5000;
 export const MAP_UPDATE_INTERVAL = 10000;
 export const CAMERA_LOADING_DELAY = 1000;
+// Same refresh as HA's own picture cards
+export const CAMERA_SNAPSHOT_INTERVAL = 10000;
 
 export const CARD_TRANSLATED_STATES = new Set([
   'mowing',

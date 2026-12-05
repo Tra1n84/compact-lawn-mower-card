@@ -28,6 +28,11 @@
       "cover": "Coprire (riempie lo spazio, può ritagliare)",
       "contain": "Contenere (adatta all'interno, può mostrare barre)"
     },
+    "camera_view": "Vista telecamera sulla scheda",
+    "camera_view_label": {
+      "auto": "Immagine fissa ogni 10 secondi",
+      "live": "Streaming dal vivo"
+    },
     "section": {
       "main": "Tagliaerba e telecamera",
       "main_description": "Tagliaerba e telecamera opzionale",
