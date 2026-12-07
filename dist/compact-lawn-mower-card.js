@@ -3196,6 +3196,11 @@ const compactLawnMowerCardStyles = i$3 `
     will-change: transform;
   }
 
+  .view-toggle-button,
+  .map-control-button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
   .map-zoom-control {
     display: flex;
     flex-direction: column;

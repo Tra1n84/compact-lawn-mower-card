@@ -1013,6 +1013,11 @@ export const compactLawnMowerCardStyles = css`
     will-change: transform;
   }
 
+  .view-toggle-button,
+  .map-control-button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
   .map-zoom-control {
     display: flex;
     flex-direction: column;
