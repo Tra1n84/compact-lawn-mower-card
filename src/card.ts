@@ -113,6 +113,7 @@ export class CompactLawnMowerCard extends LitElement implements LovelaceCard {
   private _hadValidMower = false;
   @state() private _mapCardElement?: HTMLElement;
   private _haMapShadowObserver?: MutationObserver;
+  private static _redrawPatchedMaps = new WeakSet<object>();
   private _mapBgDetectedFor?: string;
 
   connectedCallback() {
@@ -593,6 +594,7 @@ export class CompactLawnMowerCard extends LitElement implements LovelaceCard {
 
     if (this._viewMode === 'map') {
       this._positionHaMapAttribution();
+      this._patchHaMapResizeRedraw();
     }
 
     this._setupBadgeResizeObserver();
@@ -1856,9 +1858,11 @@ export class CompactLawnMowerCard extends LitElement implements LovelaceCard {
     }
 
     this._applyHaMapStyles(haMap.shadowRoot);
+    this._patchHaMapResizeRedraw();
 
     if (!this._haMapShadowObserver) {
       this._haMapShadowObserver = new MutationObserver(() => {
+        this._patchHaMapResizeRedraw();
         const sr = haMap.shadowRoot;
         if (!sr) return;
         if (!sr.querySelector('#clm-leaflet-style')) {
@@ -1883,6 +1887,26 @@ export class CompactLawnMowerCard extends LitElement implements LovelaceCard {
       `.maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib-button { left: 0 !important; right: auto !important; }`;
     shadowRoot.appendChild(style);
     this._hideHaMapZoomControl(shadowRoot);
+  }
+
+  // A MapLibre resize leaves the canvas blank until the next frame, so ha-map's white glow flashes through
+  private _patchHaMapResizeRedraw(): void {
+    const haMap = this._mapCardElement?.shadowRoot?.querySelector('ha-map') as any;
+    const map = haMap?._engine?._map;
+    if (!map || typeof map.resize !== 'function' || typeof map.redraw !== 'function') return;
+    if (CompactLawnMowerCard._redrawPatchedMaps.has(map)) return;
+    CompactLawnMowerCard._redrawPatchedMaps.add(map);
+
+    const resize = map.resize;
+    map.resize = function (this: any, ...args: unknown[]) {
+      const result = resize.apply(this, args);
+      try {
+        this.redraw();
+      } catch {
+        // The style may not be loaded yet; MapLibre then draws on its next frame as before
+      }
+      return result;
+    };
   }
 
   private _positionHaMapAttribution(): void {
