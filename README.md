@@ -107,6 +107,7 @@ type: custom:compact-lawn-mower-card
 entity: lawn_mower.my_mower
 camera_entity: camera.my_mower_camera
 camera_fit_mode: contain
+camera_view: live
 map_entity: device_tracker.my_mower
 map_image_entity: image.my_mower_map
 map_source: gps
