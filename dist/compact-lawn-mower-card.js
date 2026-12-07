@@ -7200,7 +7200,7 @@ let CompactLawnMowerCard = CompactLawnMowerCard_1 = class CompactLawnMowerCard e
     }
     _getStatusIcon(state) {
         if (this.chargingStatus)
-            return 'mdi:lightning-bolt';
+            return this._chargingIcon();
         const resolved = this._resolveStateBehavior(state);
         if (resolved === 'mowing')
             return 'mdi:robot-mower';
@@ -7213,6 +7213,13 @@ let CompactLawnMowerCard = CompactLawnMowerCard_1 = class CompactLawnMowerCard e
         if (resolved === 'docked')
             return 'mdi:home-circle';
         return 'mdi:robot';
+    }
+    // MDI has charging batteries in steps of ten, below that only the empty outline
+    _chargingIcon() {
+        const level = Number(this.batteryLevel);
+        if (!Number.isFinite(level) || level < 5)
+            return 'mdi:battery-charging-outline';
+        return `mdi:battery-charging-${Math.min(100, Math.max(10, Math.round(level / 10) * 10))}`;
     }
     _getLEDColor(state) {
         if (this.chargingStatus)

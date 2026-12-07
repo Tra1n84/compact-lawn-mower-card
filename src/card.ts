@@ -1005,7 +1005,7 @@ export class CompactLawnMowerCard extends LitElement implements LovelaceCard {
   }
 
   private _getStatusIcon(state: string): string {
-    if (this.chargingStatus) return 'mdi:lightning-bolt';
+    if (this.chargingStatus) return this._chargingIcon();
     const resolved = this._resolveStateBehavior(state);
     if (resolved === 'mowing') return 'mdi:robot-mower';
     if (resolved === 'returning') return 'mdi:home-import-outline';
@@ -1013,6 +1013,13 @@ export class CompactLawnMowerCard extends LitElement implements LovelaceCard {
     if (resolved === 'paused') return 'mdi:pause-circle';
     if (resolved === 'docked') return 'mdi:home-circle';
     return 'mdi:robot';
+  }
+
+  // MDI has charging batteries in steps of ten, below that only the empty outline
+  private _chargingIcon(): string {
+    const level = Number(this.batteryLevel);
+    if (!Number.isFinite(level) || level < 5) return 'mdi:battery-charging-outline';
+    return `mdi:battery-charging-${Math.min(100, Math.max(10, Math.round(level / 10) * 10))}`;
   }
 
   private _getLEDColor(state: string): string {
