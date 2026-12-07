@@ -28,6 +28,11 @@
       "cover": "Wypełnij (wypełnia przestrzeń, może przycinać)",
       "contain": "Dopasuj (mieści się wewnątrz, może pokazywać paski)"
     },
+    "camera_view": "Widok kamery na karcie",
+    "camera_view_label": {
+      "auto": "Zdjęcie co 10 sekund",
+      "live": "Transmisja na żywo"
+    },
     "section": {
       "main": "Kosiarka i kamera",
       "main_description": "Kosiarka i opcjonalna kamera",

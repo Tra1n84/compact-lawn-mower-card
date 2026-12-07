@@ -254,6 +254,8 @@ const MAX_SKY_PERCENTAGE = 62;
 const CAMERA_RETRY_INTERVAL = 5000;
 const MAP_UPDATE_INTERVAL = 10000;
 const CAMERA_LOADING_DELAY = 1000;
+// Same refresh as HA's own picture cards
+const CAMERA_SNAPSHOT_INTERVAL = 10000;
 const CARD_TRANSLATED_STATES = new Set([
     'mowing',
     'docked',
@@ -297,6 +299,11 @@ var editor$7 = {
 	camera_fit_mode_label: {
 		cover: "Cover (fill space, may crop)",
 		contain: "Contain (fit inside, may show bars)"
+	},
+	camera_view: "Camera View on the Card",
+	camera_view_label: {
+		auto: "Snapshot every 10 seconds",
+		live: "Live stream"
 	},
 	section: {
 		main: "Lawn Mower & Camera",
@@ -483,6 +490,11 @@ var editor$6 = {
 		cover: "Füllen (Zuschneiden)",
 		contain: "Anpassen (mit Rändern)"
 	},
+	camera_view: "Kameraansicht auf der Karte",
+	camera_view_label: {
+		auto: "Standbild alle 10 Sekunden",
+		live: "Livestream"
+	},
 	section: {
 		main: "Mähroboter & Kamera",
 		main_description: "Mähroboter und optionale Kamera",
@@ -667,6 +679,11 @@ var editor$5 = {
 	camera_fit_mode_label: {
 		cover: "Couverture (remplir l'espace, peut recadrer)",
 		contain: "Contient (s'adapte à l'intérieur, peut montrer des barres)"
+	},
+	camera_view: "Vue caméra sur la carte",
+	camera_view_label: {
+		auto: "Image fixe toutes les 10 secondes",
+		live: "Flux en direct"
 	},
 	section: {
 		main: "Tondeuse & Caméra",
@@ -853,6 +870,11 @@ var editor$4 = {
 		cover: "Cubrir (llenar espacio, puede recortar)",
 		contain: "Contener (ajustar dentro, puede mostrar barras)"
 	},
+	camera_view: "Vista de cámara en la tarjeta",
+	camera_view_label: {
+		auto: "Imagen fija cada 10 segundos",
+		live: "Transmisión en vivo"
+	},
 	section: {
 		main: "Cortacésped y cámara",
 		main_description: "Cortacésped y cámara opcional",
@@ -1037,6 +1059,11 @@ var editor$3 = {
 	camera_fit_mode_label: {
 		cover: "Coprire (riempie lo spazio, può ritagliare)",
 		contain: "Contenere (adatta all'interno, può mostrare barre)"
+	},
+	camera_view: "Vista telecamera sulla scheda",
+	camera_view_label: {
+		auto: "Immagine fissa ogni 10 secondi",
+		live: "Streaming dal vivo"
 	},
 	section: {
 		main: "Tagliaerba e telecamera",
@@ -1223,6 +1250,11 @@ var editor$2 = {
 		cover: "Bedekken (ruimte vullen, kan bijsnijden)",
 		contain: "Bevatten (binnen passen, kan balken tonen)"
 	},
+	camera_view: "Cameraweergave op de kaart",
+	camera_view_label: {
+		auto: "Stilstaand beeld elke 10 seconden",
+		live: "Livestream"
+	},
 	section: {
 		main: "Grasmaaier en camera",
 		main_description: "Grasmaaier en optionele camera",
@@ -1408,6 +1440,11 @@ var editor$1 = {
 		cover: "Wypełnij (wypełnia przestrzeń, może przycinać)",
 		contain: "Dopasuj (mieści się wewnątrz, może pokazywać paski)"
 	},
+	camera_view: "Widok kamery na karcie",
+	camera_view_label: {
+		auto: "Zdjęcie co 10 sekund",
+		live: "Transmisja na żywo"
+	},
 	section: {
 		main: "Kosiarka i kamera",
 		main_description: "Kosiarka i opcjonalna kamera",
@@ -1592,6 +1629,11 @@ var editor = {
 	camera_fit_mode_label: {
 		cover: "Täck (fyller utrymme, kan beskära)",
 		contain: "Innehåll (passar inuti, kan visa staplar)"
+	},
+	camera_view: "Kameravy på kortet",
+	camera_view_label: {
+		auto: "Stillbild var 10:e sekund",
+		live: "Livestream"
 	},
 	section: {
 		main: "Gräsklippare och kamera",
@@ -2143,115 +2185,31 @@ const detectEdgeColorFromUrl = (url) => new Promise(resolve => {
 });
 
 /* =================== */
-/*    Popup Styles     */
+/*    Camera Dialog    */
 /* =================== */
-const cameraPopupStyles = i$3 `
-  :host {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    z-index: 999999;
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    background: rgba(0, 0, 0, 0.5);
-    backdrop-filter: blur(2px);
-    animation: fadeIn 0.3s ease;
-    padding-top: 5vh;
+const cameraDialogStyles = i$3 `
+  ha-adaptive-dialog {
+    --dialog-content-padding: 0;
+    /* Dialog margin, safe area and header, like HA's own camera more-info */
+    --video-max-height: calc(100vh - var(--ha-space-20, 80px) - var(--safe-area-inset-y, 0px) - 68px);
   }
 
-  @keyframes fadeIn {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
-  }
-
-  @keyframes slideIn {
-    from {
-      opacity: 0;
-      transform: translateY(-20px) scale(0.95);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-  }
-
-  .popup-wrapper {
+  .stream-container {
     position: relative;
-    animation: slideIn 0.3s ease;
-    will-change: transform, opacity;
-  }
-
-  .popup-content {
-    background: #fff;
-    border-radius: 16px;
-    max-width: 90vw;
-    max-height: 90vh;
-    overflow: hidden;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
     display: flex;
     flex-direction: column;
-    min-width: 40vw;
-    margin-top: 60px;
-  }
-
-  .popup-close {
-    position: absolute;
-    top: 0;
-    right: 0;
-    background: #fff;
-    border: none;
-    cursor: pointer;
-    color: var(--primary-text-color);
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
     justify-content: center;
-    transition: all 0.2s ease;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-    z-index: 1;
-  }
-
-  .popup-close ha-icon {
-    --mdc-icon-size: 24px;
-    color: var(--primary-text-color);
-  }
-
-  .popup-close:hover {
-    background: #f5f5f5;
-    transform: scale(1.05);
-  }
-
-  .popup-close:active {
-    transform: scale(0.95);
-  }
-
-  .popup-stream-container {
-    width: 100%;
-    height: auto;
-    max-height: calc(90vh - 60px);
-    display: flex;
     min-height: 30vh;
-    box-sizing: border-box;
-    position: relative;
+    background: #000;
   }
 
-  .popup-stream-container.camera-error {
-    flex-direction: column;
+  .stream-container.camera-error {
     align-items: center;
-    justify-content: center;
+    background: none;
     color: var(--secondary-text-color);
   }
 
-  .popup-stream-container.camera-error ha-icon {
+  .stream-container.camera-error ha-icon {
     --mdc-icon-size: 48px;
     margin-bottom: 16px;
     opacity: 0.5;
@@ -2259,23 +2217,20 @@ const cameraPopupStyles = i$3 `
 
   ha-camera-stream {
     width: 100%;
-    height: 100%;
-    object-fit: contain;
-    background: #000;
+    transition: opacity 0.3s ease;
+  }
+
+  ha-camera-stream.is-loading {
+    opacity: 0;
   }
 
   .loading-indicator {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: transparent;
+    inset: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    z-index: 5;
-    transition: all 0.3s ease;
+    z-index: 1;
   }
 
   .loader {
@@ -3027,6 +2982,13 @@ const compactLawnMowerCardStyles = i$3 `
 
   .camera-container ha-camera-stream.fit-mode-cover {
     align-items: stretch;
+  }
+
+  .camera-container .camera-snapshot {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: calc(var(--ha-card-border-radius, var(--ha-border-radius-lg)) - 8px);
   }
 
   .camera-error {
@@ -5836,6 +5798,20 @@ let CompactLawnMowerCardEditor = class CompactLawnMowerCardEditor extends i {
                 },
                 disabled: !this.config.camera_entity,
             },
+            {
+                name: 'camera_view',
+                selector: {
+                    select: {
+                        mode: 'dropdown',
+                        options: [
+                            { value: 'auto', label: localize('editor.camera_view_label.auto', { hass: this.hass }) },
+                            { value: 'live', label: localize('editor.camera_view_label.live', { hass: this.hass }) },
+                        ],
+                        custom_value: false,
+                    },
+                },
+                disabled: !this.config.camera_entity,
+            },
             { name: 'map_entity', selector: { entity: { domain: 'device_tracker' } }, required: false },
             { name: 'map_image_entity', selector: { entity: { domain: ['image', 'camera'] } }, required: false },
         ];
@@ -6002,6 +5978,7 @@ let CompactLawnMowerCardEditor = class CompactLawnMowerCardEditor extends i {
             entity: this.config.entity || '',
             camera_entity: this.config.camera_entity || '',
             camera_fit_mode: this.config.camera_fit_mode || 'cover',
+            camera_view: this.config.camera_view || 'auto',
             map_entity: this.config.map_entity || '',
             map_image_entity: this.config.map_image_entity || '',
         };
@@ -6241,119 +6218,163 @@ CompactLawnMowerCardEditor = __decorate([
     t('compact-lawn-mower-card-editor')
 ], CompactLawnMowerCardEditor);
 
-let CameraPopup = class CameraPopup extends i {
+const CAMERA_DIALOG_TAG = 'compact-lawn-mower-camera-dialog';
+// HA preloads its more-info dialog, which brings ha-adaptive-dialog, right after the first render
+const ADAPTIVE_DIALOG_TIMEOUT = 5000;
+// Time for HA to load its camera more-info chunk, which defines ha-camera-player
+const CAMERA_PLAYER_TIMEOUT = 3000;
+// ha-camera-player (HA 2026.12+) only comes with the camera more-info, older versions fall back to ha-camera-stream
+const loadCameraPlayer = async () => {
+    if (customElements.get('more-info-camera'))
+        return;
+    try {
+        const helpers = (await window.loadCardHelpers?.());
+        helpers?.importMoreInfoControl?.('camera');
+        await Promise.race([
+            customElements.whenDefined('more-info-camera'),
+            new Promise(resolve => setTimeout(resolve, CAMERA_PLAYER_TIMEOUT)),
+        ]);
+    }
+    catch { }
+};
+const showCameraDialog = async (element, params) => {
+    const [defined] = await Promise.all([
+        Promise.race([
+            customElements.whenDefined('ha-adaptive-dialog').then(() => true),
+            new Promise(resolve => setTimeout(() => resolve(false), ADAPTIVE_DIALOG_TIMEOUT)),
+        ]),
+        loadCameraPlayer(),
+    ]);
+    if (!defined) {
+        console.warn('Compact Lawn Mower Card: ha-adaptive-dialog is not available, cannot open the camera.');
+        return false;
+    }
+    fireEvent(element, 'show-dialog', {
+        dialogTag: CAMERA_DIALOG_TAG,
+        dialogImport: () => Promise.resolve(),
+        dialogParams: params,
+    });
+    return true;
+};
+let CameraDialog = class CameraDialog extends i {
     constructor() {
         super(...arguments);
-        this.title = '';
-        this.isReachable = true;
+        this._open = false;
         this._isLoading = true;
+        this._hasStreamStatus = false;
     }
-    connectedCallback() {
-        super.connectedCallback();
-        this._escHandler = (e) => {
-            if (e.key === 'Escape') {
-                this._close();
-            }
-        };
-        document.addEventListener('keydown', this._escHandler);
+    showDialog(params) {
+        this._params = params;
+        this._open = true;
+        this._isLoading = true;
+        this._hasStreamStatus = false;
+        this._clearLoadingTimeout();
+        // Fallback for HA versions whose ha-camera-stream does not report its status yet
         this._loadingTimeout = window.setTimeout(() => {
-            this._isLoading = false;
-        }, 1000);
+            if (!this._hasStreamStatus) {
+                this._isLoading = false;
+            }
+        }, CAMERA_LOADING_DELAY);
+    }
+    closeDialog() {
+        this._open = false;
+        return true;
     }
     disconnectedCallback() {
         super.disconnectedCallback();
-        if (this._escHandler) {
-            document.removeEventListener('keydown', this._escHandler);
-            this._escHandler = undefined;
-        }
+        this._clearLoadingTimeout();
+    }
+    _clearLoadingTimeout() {
         if (this._loadingTimeout) {
             clearTimeout(this._loadingTimeout);
             this._loadingTimeout = undefined;
         }
     }
-    _close() {
-        if (this.onClose) {
-            this.onClose();
-        }
-        this.dispatchEvent(new Event('close'));
+    _dialogClosed() {
+        this._clearLoadingTimeout();
+        const onClose = this._params?.onClose;
+        this._params = undefined;
+        fireEvent(this, 'dialog-closed', { dialog: this.localName });
+        onClose?.();
     }
-    render() {
-        if (!this.hass || !this.entityId) {
-            return E;
-        }
-        const stateObj = this.hass.states[this.entityId];
-        if (!stateObj) {
-            return E;
-        }
-        let content;
-        if (stateObj.state === 'unavailable') {
-            content = x `
-        <div class="popup-stream-container camera-error">
-          <ha-icon icon="mdi:camera-off"></ha-icon>
-          <span>${localize('camera.not_available', { hass: this.hass })}</span>
-        </div>
-      `;
-        }
-        else if (!this.isReachable) {
-            content = x `
-        <div class="popup-stream-container camera-error">
-          <ha-icon icon="mdi:lan-disconnect"></ha-icon>
-          <span>${localize('camera.not_reachable', { hass: this.hass })}</span>
-        </div>
-      `;
-        }
-        else {
-            content = x `
-        <div class="popup-stream-container">
-          ${this._isLoading
-                ? x `
-                  <div class="loading-indicator">
-                    <div class="loader"></div>
-                  </div>
-                `
-                : ''}
-          <ha-camera-stream
-            .hass=${this.hass}
-            .stateObj=${stateObj}
-            controls
-            muted
-            style="opacity: ${this._isLoading ? 0 : 1};"
-          ></ha-camera-stream>
-        </div>
-      `;
-        }
+    _streamStatusChanged(e) {
+        this._hasStreamStatus = true;
+        this._isLoading = e.detail.connecting;
+    }
+    _renderError(icon, key) {
         return x `
-      <div class="popup-wrapper" @click=${(e) => e.stopPropagation()}>
-        <button class="popup-close" @click=${() => this._close()}>
-          <ha-icon icon="mdi:close"></ha-icon>
-        </button>
-        <div class="popup-content">${content}</div>
+      <div class="stream-container camera-error">
+        <ha-icon icon=${icon}></ha-icon>
+        <span>${localize(key, { hass: this.hass })}</span>
       </div>
     `;
     }
+    _renderContent() {
+        const stateObj = this.hass?.states[this._params.entityId];
+        if (!stateObj) {
+            return E;
+        }
+        if (stateObj.state === 'unavailable') {
+            return this._renderError('mdi:camera-off', 'camera.not_available');
+        }
+        if (!this._params.isReachable()) {
+            return this._renderError('mdi:lan-disconnect', 'camera.not_reachable');
+        }
+        if (customElements.get('ha-camera-player')) {
+            return x `<ha-camera-player .stateObj=${stateObj} allow-exoplayer keep-awake></ha-camera-player>`;
+        }
+        return x `
+      <div class="stream-container">
+        ${this._isLoading
+            ? x `
+                <div class="loading-indicator">
+                  <div class="loader"></div>
+                </div>
+              `
+            : E}
+        <ha-camera-stream
+          .hass=${this.hass}
+          .stateObj=${stateObj}
+          controls
+          muted
+          class=${this._isLoading ? 'is-loading' : ''}
+          @camera-stream-status-changed=${this._streamStatusChanged}
+        ></ha-camera-stream>
+      </div>
+    `;
+    }
+    render() {
+        if (!this._params || !this.hass) {
+            return E;
+        }
+        return x `
+      <ha-adaptive-dialog
+        .open=${this._open}
+        width="large"
+        header-title=${localize('camera.camera_title', { hass: this.hass })}
+        @closed=${this._dialogClosed}
+      >
+        ${this._renderContent()}
+      </ha-adaptive-dialog>
+    `;
+    }
 };
-CameraPopup.styles = cameraPopupStyles;
+CameraDialog.styles = cameraDialogStyles;
 __decorate([
-    n()
-], CameraPopup.prototype, "title", void 0);
-__decorate([
-    n()
-], CameraPopup.prototype, "onClose", void 0);
-__decorate([
-    n()
-], CameraPopup.prototype, "hass", void 0);
-__decorate([
-    n()
-], CameraPopup.prototype, "entityId", void 0);
-__decorate([
-    n({ type: Boolean })
-], CameraPopup.prototype, "isReachable", void 0);
+    n({ attribute: false })
+], CameraDialog.prototype, "hass", void 0);
 __decorate([
     r()
-], CameraPopup.prototype, "_isLoading", void 0);
-CameraPopup = __decorate([
-    t('camera-popup')
-], CameraPopup);
+], CameraDialog.prototype, "_params", void 0);
+__decorate([
+    r()
+], CameraDialog.prototype, "_open", void 0);
+__decorate([
+    r()
+], CameraDialog.prototype, "_isLoading", void 0);
+CameraDialog = __decorate([
+    t(CAMERA_DIALOG_TAG)
+], CameraDialog);
 
 var CompactLawnMowerCard_1;
 // MapLibre only adds the zoom buttons as a ctrl-group; attribution and scale use their own classes
@@ -6385,6 +6406,8 @@ let CompactLawnMowerCard = CompactLawnMowerCard_1 = class CompactLawnMowerCard e
         this._mapWidth = 0;
         this._mapHeight = 0;
         this._mapZoom = DEFAULT_MAP_ZOOM;
+        this._cameraSnapshotTime = Date.now();
+        this._isCardVisible = false;
         this._hadValidMower = false;
         this._imgIsDragging = false;
         this._imgIsPinching = false;
@@ -6399,9 +6422,16 @@ let CompactLawnMowerCard = CompactLawnMowerCard_1 = class CompactLawnMowerCard e
         this._imgPinchStartTranslateX = 0;
         this._imgPinchStartTranslateY = 0;
         this._imgActivePointers = new Map();
+        this._handleDocumentVisibility = () => this._syncCameraSnapshots();
     }
     connectedCallback() {
         super.connectedCallback();
+        this._visibilityObserver = new IntersectionObserver(entries => {
+            this._isCardVisible = entries[0]?.isIntersecting ?? false;
+            this._syncCameraSnapshots();
+        });
+        this._visibilityObserver.observe(this);
+        document.addEventListener('visibilitychange', this._handleDocumentVisibility);
         this._viewMode = this.config?.default_view ?? 'mower';
         this._restoreImgTransform();
         this._restoreMapBackground();
@@ -6451,9 +6481,12 @@ let CompactLawnMowerCard = CompactLawnMowerCard_1 = class CompactLawnMowerCard e
         this._mainResizeObserver?.disconnect();
         this._mowerResizeObserver?.disconnect();
         this._badgeResizeObserver?.disconnect();
-        this._closePopup();
         this._haMapShadowObserver?.disconnect();
         this._haMapShadowObserver = undefined;
+        this._visibilityObserver?.disconnect();
+        this._visibilityObserver = undefined;
+        this._isCardVisible = false;
+        document.removeEventListener('visibilitychange', this._handleDocumentVisibility);
         this._imgActivePointers.clear();
         this._imgIsDragging = false;
         this._imgIsPinching = false;
@@ -6467,6 +6500,7 @@ let CompactLawnMowerCard = CompactLawnMowerCard_1 = class CompactLawnMowerCard e
             clearInterval(this._cameraUpdateInterval);
             this._cameraUpdateInterval = undefined;
         }
+        this._stopCameraSnapshots();
         if (this._animationTimeout) {
             clearTimeout(this._animationTimeout);
             this._animationTimeout = undefined;
@@ -6784,6 +6818,7 @@ let CompactLawnMowerCard = CompactLawnMowerCard_1 = class CompactLawnMowerCard e
     }
     updated(changedProperties) {
         super.updated(changedProperties);
+        this._syncCameraSnapshots();
         if (changedProperties.has('_viewMode') && this._viewMode === 'mower') {
             this._updateMowerPosition();
             this._setupMowerResizeObserver();
@@ -7262,6 +7297,8 @@ let CompactLawnMowerCard = CompactLawnMowerCard_1 = class CompactLawnMowerCard e
             return this._renderErrorView('camera-container', 'camera-error', 'mdi:lan-disconnect', localize('camera.not_reachable', { hass: this.hass }));
         }
         const fitMode = this.config.camera_fit_mode || 'cover';
+        // HA's MJPEG player only sizes its image by width, the tile's ratio lets cover fill the height
+        const aspectRatio = this._mapWidth > 0 && this._mapHeight > 0 ? this._mapWidth / this._mapHeight : undefined;
         return x `
       <div
         class="camera-container clickable ${this._isCameraLoading ? 'is-loading' : ''}"
@@ -7274,43 +7311,91 @@ let CompactLawnMowerCard = CompactLawnMowerCard_1 = class CompactLawnMowerCard e
                 </div>
               `
             : ''}
-        <ha-camera-stream
-          class="fit-mode-${fitMode}"
-          .hass=${this.hass}
-          .stateObj=${this.cameraEntity}
-          .fitMode=${fitMode}
-          muted
-          style="opacity: ${this._isCameraLoading ? 0.3 : 1};"
-        ></ha-camera-stream>
+        ${this._isCameraLive
+            ? x `
+                <ha-camera-stream
+                  class="fit-mode-${fitMode}"
+                  .hass=${this.hass}
+                  .stateObj=${this.cameraEntity}
+                  .fitMode=${fitMode}
+                  .aspectRatio=${aspectRatio}
+                  muted
+                  mjpeg-video
+                  style="opacity: ${this._isCameraLoading ? 0.3 : 1};"
+                ></ha-camera-stream>
+              `
+            : x `
+                <img
+                  class="camera-snapshot"
+                  src=${this._cameraSnapshotUrl()}
+                  alt=""
+                  draggable="false"
+                  style="object-fit: ${fitMode}; opacity: ${this._isCameraLoading ? 0.3 : 1};"
+                  @error=${() => this._updateCameraState(false)}
+                />
+              `}
         <div class="camera-overlay" style="opacity: ${this._isCameraLoading ? 0 : 1};"></div>
       </div>
     `;
     }
-    _openCameraPopup() {
-        if (!this.cameraEntity || this._currentPopup)
+    get _isCameraLive() {
+        return this.config.camera_view === 'live';
+    }
+    _cameraSnapshotUrl() {
+        const url = buildImageUrl(this.config.camera_entity, this.cameraEntity?.attributes.entity_picture);
+        return `${url}${url.includes('?') ? '&' : '?'}_t=${this._cameraSnapshotTime}`;
+    }
+    // Only refreshes while someone can see the snapshot, the dialog streams on its own
+    _syncCameraSnapshots() {
+        const shouldRun = this.isConnected &&
+            this._isCardVisible &&
+            document.visibilityState === 'visible' &&
+            this._viewMode === 'camera' &&
+            !this._isCameraLive &&
+            !this._isPopupOpen &&
+            !!this.cameraEntity &&
+            this.cameraEntity.state !== 'unavailable' &&
+            this._isCameraReachable;
+        if (!shouldRun) {
+            this._stopCameraSnapshots();
+            return;
+        }
+        if (this._cameraSnapshotInterval)
+            return;
+        this._cameraSnapshotTime = Date.now();
+        this._cameraSnapshotInterval = window.setInterval(() => {
+            this._cameraSnapshotTime = Date.now();
+        }, CAMERA_SNAPSHOT_INTERVAL);
+    }
+    _stopCameraSnapshots() {
+        if (this._cameraSnapshotInterval) {
+            clearInterval(this._cameraSnapshotInterval);
+            this._cameraSnapshotInterval = undefined;
+        }
+    }
+    async _openCameraPopup() {
+        if (!this.cameraEntity || !this.config.camera_entity || this._isPopupOpen)
             return;
         this._isPopupOpen = true;
-        const popup = document.createElement('camera-popup');
-        popup.hass = this.hass;
-        popup.entityId = this.config.camera_entity;
-        popup.title = localize('camera.camera_title', { hass: this.hass });
-        popup.onClose = () => this._closePopup();
-        popup.isReachable = this._isCameraReachable;
-        this._currentPopup = popup;
-        document.body.appendChild(popup);
-        popup.addEventListener('click', () => this._closePopup());
+        const shown = await showCameraDialog(this, {
+            entityId: this.config.camera_entity,
+            isReachable: () => this._isCameraReachable,
+            onClose: () => this._closePopup(),
+        });
+        if (!shown) {
+            this._isPopupOpen = false;
+        }
     }
     _closePopup() {
-        if (this._currentPopup && this._currentPopup.parentNode) {
-            document.body.removeChild(this._currentPopup);
-            this._currentPopup = undefined;
-            this._isPopupOpen = false;
-            this._forceCameraRefresh = true;
-            this.updateComplete.then(() => {
-                this._forceCameraRefresh = false;
-                this._updateCameraState(true);
-            });
-        }
+        this._isPopupOpen = false;
+        // HA also closes dialogs when navigating away, the card may already be gone then
+        if (!this.isConnected)
+            return;
+        this._forceCameraRefresh = true;
+        this.updateComplete.then(() => {
+            this._forceCameraRefresh = false;
+            this._updateCameraState(true);
+        });
     }
     _handleMapError() {
         console.error('Compact Lawn Mower Card: Failed to load map image.');
@@ -8161,6 +8246,9 @@ __decorate([
 __decorate([
     r()
 ], CompactLawnMowerCard.prototype, "_mapZoom", void 0);
+__decorate([
+    r()
+], CompactLawnMowerCard.prototype, "_cameraSnapshotTime", void 0);
 __decorate([
     r()
 ], CompactLawnMowerCard.prototype, "_mapCardElement", void 0);

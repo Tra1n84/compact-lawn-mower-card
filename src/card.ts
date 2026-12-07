@@ -2,8 +2,7 @@ import { LitElement, html, nothing, PropertyValues, TemplateResult } from 'lit';
 import { customElement, property, query, state } from 'lit/decorators.js';
 import { HomeAssistant, LovelaceCard, fireEvent, forwardHaptic, navigate, toggleEntity } from 'custom-card-helpers';
 import './editor';
-import './camera-popup';
-import { CameraPopup } from './camera-popup';
+import { showCameraDialog } from './camera-dialog';
 import { getDefaultActions } from './defaults';
 import {
   CARD_NAME,
@@ -23,6 +22,7 @@ import {
   CAMERA_RETRY_INTERVAL,
   MAP_UPDATE_INTERVAL,
   CAMERA_LOADING_DELAY,
+  CAMERA_SNAPSHOT_INTERVAL,
   IMG_ZOOM_MIN,
   IMG_ZOOM_MAX,
   IMG_ZOOM_STEP_BUTTON,
@@ -87,7 +87,6 @@ export class CompactLawnMowerCard extends LitElement implements LovelaceCard {
   @state() private _pendingActionName: string | null = null;
   @state() private _actionFeedback: { name: string; status: 'success' | 'error' } | null = null;
   private _feedbackTimeout: ReturnType<typeof setTimeout> | null = null;
-  private _currentPopup?: CameraPopup;
   @query('.main-display-area') private _mainDisplayArea?: HTMLElement;
   @query('.badge-row') private _badgeRow?: HTMLElement;
   @query('.status-ring') private _statusRing?: HTMLElement;
@@ -99,6 +98,10 @@ export class CompactLawnMowerCard extends LitElement implements LovelaceCard {
   @state() private _mapZoom = DEFAULT_MAP_ZOOM;
   private _mapUpdateInterval?: number;
   private _cameraUpdateInterval?: number;
+  private _cameraSnapshotInterval?: number;
+  @state() private _cameraSnapshotTime = Date.now();
+  private _isCardVisible = false;
+  private _visibilityObserver?: IntersectionObserver;
   private _animationTimeout?: number;
   private _mowerBodyAnimEndListener?: EventListener;
   private _mainResizeObserver?: ResizeObserver;
@@ -123,6 +126,12 @@ export class CompactLawnMowerCard extends LitElement implements LovelaceCard {
 
   connectedCallback() {
     super.connectedCallback();
+    this._visibilityObserver = new IntersectionObserver(entries => {
+      this._isCardVisible = entries[0]?.isIntersecting ?? false;
+      this._syncCameraSnapshots();
+    });
+    this._visibilityObserver.observe(this);
+    document.addEventListener('visibilitychange', this._handleDocumentVisibility);
     this._viewMode = this.config?.default_view ?? 'mower';
     this._restoreImgTransform();
     this._restoreMapBackground();
@@ -182,9 +191,12 @@ export class CompactLawnMowerCard extends LitElement implements LovelaceCard {
     this._mainResizeObserver?.disconnect();
     this._mowerResizeObserver?.disconnect();
     this._badgeResizeObserver?.disconnect();
-    this._closePopup();
     this._haMapShadowObserver?.disconnect();
     this._haMapShadowObserver = undefined;
+    this._visibilityObserver?.disconnect();
+    this._visibilityObserver = undefined;
+    this._isCardVisible = false;
+    document.removeEventListener('visibilitychange', this._handleDocumentVisibility);
     this._imgActivePointers.clear();
     this._imgIsDragging = false;
     this._imgIsPinching = false;
@@ -199,6 +211,7 @@ export class CompactLawnMowerCard extends LitElement implements LovelaceCard {
       clearInterval(this._cameraUpdateInterval);
       this._cameraUpdateInterval = undefined;
     }
+    this._stopCameraSnapshots();
     if (this._animationTimeout) {
       clearTimeout(this._animationTimeout);
       this._animationTimeout = undefined;
@@ -564,6 +577,7 @@ export class CompactLawnMowerCard extends LitElement implements LovelaceCard {
 
   updated(changedProperties: PropertyValues<this>) {
     super.updated(changedProperties);
+    this._syncCameraSnapshots();
 
     if ((changedProperties as any).has('_viewMode') && this._viewMode === 'mower') {
       this._updateMowerPosition();
@@ -1097,6 +1111,8 @@ export class CompactLawnMowerCard extends LitElement implements LovelaceCard {
     }
 
     const fitMode = this.config.camera_fit_mode || 'cover';
+    // HA's MJPEG player only sizes its image by width, the tile's ratio lets cover fill the height
+    const aspectRatio = this._mapWidth > 0 && this._mapHeight > 0 ? this._mapWidth / this._mapHeight : undefined;
 
     return html`
       <div
@@ -1112,50 +1128,100 @@ export class CompactLawnMowerCard extends LitElement implements LovelaceCard {
               `
             : ''
         }
-        <ha-camera-stream
-          class="fit-mode-${fitMode}"
-          .hass=${this.hass}
-          .stateObj=${this.cameraEntity}
-          .fitMode=${fitMode}
-          muted
-          style="opacity: ${this._isCameraLoading ? 0.3 : 1};"
-        ></ha-camera-stream>
+        ${
+          this._isCameraLive
+            ? html`
+                <ha-camera-stream
+                  class="fit-mode-${fitMode}"
+                  .hass=${this.hass}
+                  .stateObj=${this.cameraEntity}
+                  .fitMode=${fitMode}
+                  .aspectRatio=${aspectRatio}
+                  muted
+                  mjpeg-video
+                  style="opacity: ${this._isCameraLoading ? 0.3 : 1};"
+                ></ha-camera-stream>
+              `
+            : html`
+                <img
+                  class="camera-snapshot"
+                  src=${this._cameraSnapshotUrl()}
+                  alt=""
+                  draggable="false"
+                  style="object-fit: ${fitMode}; opacity: ${this._isCameraLoading ? 0.3 : 1};"
+                  @error=${() => this._updateCameraState(false)}
+                />
+              `
+        }
         <div class="camera-overlay" style="opacity: ${this._isCameraLoading ? 0 : 1};"></div>
       </div>
     `;
   }
 
-  private _openCameraPopup() {
-    if (!this.cameraEntity || this._currentPopup) return;
+  private get _isCameraLive(): boolean {
+    return this.config.camera_view === 'live';
+  }
+
+  private _cameraSnapshotUrl(): string {
+    const url = buildImageUrl(this.config.camera_entity!, this.cameraEntity?.attributes.entity_picture);
+    return `${url}${url.includes('?') ? '&' : '?'}_t=${this._cameraSnapshotTime}`;
+  }
+
+  private _handleDocumentVisibility = () => this._syncCameraSnapshots();
+
+  // Only refreshes while someone can see the snapshot, the dialog streams on its own
+  private _syncCameraSnapshots() {
+    const shouldRun =
+      this.isConnected &&
+      this._isCardVisible &&
+      document.visibilityState === 'visible' &&
+      this._viewMode === 'camera' &&
+      !this._isCameraLive &&
+      !this._isPopupOpen &&
+      !!this.cameraEntity &&
+      this.cameraEntity.state !== 'unavailable' &&
+      this._isCameraReachable;
+    if (!shouldRun) {
+      this._stopCameraSnapshots();
+      return;
+    }
+    if (this._cameraSnapshotInterval) return;
+    this._cameraSnapshotTime = Date.now();
+    this._cameraSnapshotInterval = window.setInterval(() => {
+      this._cameraSnapshotTime = Date.now();
+    }, CAMERA_SNAPSHOT_INTERVAL);
+  }
+
+  private _stopCameraSnapshots() {
+    if (this._cameraSnapshotInterval) {
+      clearInterval(this._cameraSnapshotInterval);
+      this._cameraSnapshotInterval = undefined;
+    }
+  }
+
+  private async _openCameraPopup() {
+    if (!this.cameraEntity || !this.config.camera_entity || this._isPopupOpen) return;
 
     this._isPopupOpen = true;
-    const popup = document.createElement('camera-popup') as CameraPopup;
-
-    popup.hass = this.hass;
-    popup.entityId = this.config.camera_entity;
-    popup.title = localize('camera.camera_title', { hass: this.hass });
-    popup.onClose = () => this._closePopup();
-    popup.isReachable = this._isCameraReachable;
-
-    this._currentPopup = popup;
-
-    document.body.appendChild(popup);
-
-    popup.addEventListener('click', () => this._closePopup());
+    const shown = await showCameraDialog(this, {
+      entityId: this.config.camera_entity,
+      isReachable: () => this._isCameraReachable,
+      onClose: () => this._closePopup(),
+    });
+    if (!shown) {
+      this._isPopupOpen = false;
+    }
   }
 
   private _closePopup() {
-    if (this._currentPopup && this._currentPopup.parentNode) {
-      document.body.removeChild(this._currentPopup);
-      this._currentPopup = undefined;
-      this._isPopupOpen = false;
-
-      this._forceCameraRefresh = true;
-      this.updateComplete.then(() => {
-        this._forceCameraRefresh = false;
-        this._updateCameraState(true);
-      });
-    }
+    this._isPopupOpen = false;
+    // HA also closes dialogs when navigating away, the card may already be gone then
+    if (!this.isConnected) return;
+    this._forceCameraRefresh = true;
+    this.updateComplete.then(() => {
+      this._forceCameraRefresh = false;
+      this._updateCameraState(true);
+    });
   }
 
   private _handleMapError(): void {

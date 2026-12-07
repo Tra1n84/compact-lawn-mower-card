@@ -28,6 +28,11 @@
       "cover": "Bedekken (ruimte vullen, kan bijsnijden)",
       "contain": "Bevatten (binnen passen, kan balken tonen)"
     },
+    "camera_view": "Cameraweergave op de kaart",
+    "camera_view_label": {
+      "auto": "Stilstaand beeld elke 10 seconden",
+      "live": "Livestream"
+    },
     "section": {
       "main": "Grasmaaier en camera",
       "main_description": "Grasmaaier en optionele camera",

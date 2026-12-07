@@ -201,6 +201,7 @@ custom_actions:
 | `entity`             | string   | Yes          | The main entity of your lawn mower                                                           |
 | `camera_entity`      | string   | No           | Camera entity for the camera view                                                            |
 | `camera_fit_mode`    | string   | No           | How to fit the camera image: `cover` or `contain`                                            |
+| `camera_view`        | string   | No           | Camera on the card: `auto` (snapshot every 10 s) or `live` (Default: `auto`)                 |
 | `map_entity`         | string   | No           | Device tracker entity for the GPS map view                                                   |
 | `map_image_entity`   | string   | No           | Image or camera entity to display as a static map (supports zoom & pan)                      |
 | `map_source`         | string   | No           | Active map source when both `map_entity` and `map_image_entity` are set: `gps` or `image`    |
