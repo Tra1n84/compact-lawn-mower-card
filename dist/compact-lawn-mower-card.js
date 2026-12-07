@@ -8959,6 +8959,9 @@ let CompactLawnMowerCard = CompactLawnMowerCard_1 = class CompactLawnMowerCard e
                 this._detectMapBackground(img);
             }
         }
+        if (this._viewMode === 'map') {
+            this._positionHaMapAttribution();
+        }
         this._setupBadgeResizeObserver();
         this._measureBadgeStep();
     }
@@ -10065,12 +10068,32 @@ let CompactLawnMowerCard = CompactLawnMowerCard_1 = class CompactLawnMowerCard e
         style.id = 'clm-leaflet-style';
         style.textContent =
             `${HA_MAP_ZOOM_CONTROL_SELECTOR} { display: none !important; }` +
-                `.maplibregl-ctrl-bottom-right, .leaflet-bottom.leaflet-right { left: 42px !important; right: auto !important; bottom: 8px !important; }` +
+                `.maplibregl-ctrl-bottom-right, .leaflet-bottom.leaflet-right { left: var(--clm-attrib-left, 42px) !important; right: auto !important; bottom: var(--clm-attrib-bottom, 8px) !important; max-width: calc(100% - var(--clm-attrib-left, 42px) - 8px); }` +
                 `.maplibregl-ctrl-bottom-right .maplibregl-ctrl, .leaflet-bottom.leaflet-right .leaflet-control { margin: 0 !important; }` +
                 `.maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib.maplibregl-compact-show { padding: 2px 8px 2px 28px !important; }` +
                 `.maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib-button { left: 0 !important; right: auto !important; }`;
         shadowRoot.appendChild(style);
         this._hideHaMapZoomControl(shadowRoot);
+    }
+    _positionHaMapAttribution() {
+        const container = this._mapCardElement?.parentElement;
+        const controls = container?.querySelector(':scope > .map-controls-wrapper');
+        if (!container || !controls)
+            return;
+        const box = container.getBoundingClientRect();
+        const ctrl = controls.getBoundingClientRect();
+        if (box.width === 0)
+            return;
+        const gap = 8;
+        // Size of MapLibre's collapsed attribution button
+        const attribSize = 24;
+        const besideLeft = ctrl.right - box.left + gap;
+        const firstToggle = this.shadowRoot?.querySelector('.view-toggle-button');
+        const fitsBeside = !firstToggle || firstToggle.getBoundingClientRect().left - box.left - (besideLeft + attribSize) >= gap;
+        const left = fitsBeside ? besideLeft : ctrl.left - box.left;
+        const bottom = fitsBeside ? box.bottom - ctrl.bottom : box.bottom - ctrl.top + 4;
+        container.style.setProperty('--clm-attrib-left', `${Math.round(left)}px`);
+        container.style.setProperty('--clm-attrib-bottom', `${Math.round(bottom)}px`);
     }
     _hideHaMapZoomControl(shadowRoot) {
         shadowRoot.querySelectorAll(HA_MAP_ZOOM_CONTROL_SELECTOR).forEach(el => {
