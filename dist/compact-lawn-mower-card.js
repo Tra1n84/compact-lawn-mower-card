@@ -8961,6 +8961,7 @@ let CompactLawnMowerCard = CompactLawnMowerCard_1 = class CompactLawnMowerCard e
         }
         if (this._viewMode === 'map') {
             this._positionHaMapAttribution();
+            this._patchHaMapResizeRedraw();
         }
         this._setupBadgeResizeObserver();
         this._measureBadgeStep();
@@ -10048,8 +10049,10 @@ let CompactLawnMowerCard = CompactLawnMowerCard_1 = class CompactLawnMowerCard e
             return;
         }
         this._applyHaMapStyles(haMap.shadowRoot);
+        this._patchHaMapResizeRedraw();
         if (!this._haMapShadowObserver) {
             this._haMapShadowObserver = new MutationObserver(() => {
+                this._patchHaMapResizeRedraw();
                 const sr = haMap.shadowRoot;
                 if (!sr)
                     return;
@@ -10074,6 +10077,27 @@ let CompactLawnMowerCard = CompactLawnMowerCard_1 = class CompactLawnMowerCard e
                 `.maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib-button { left: 0 !important; right: auto !important; }`;
         shadowRoot.appendChild(style);
         this._hideHaMapZoomControl(shadowRoot);
+    }
+    // A MapLibre resize leaves the canvas blank until the next frame, so ha-map's white glow flashes through
+    _patchHaMapResizeRedraw() {
+        const haMap = this._mapCardElement?.shadowRoot?.querySelector('ha-map');
+        const map = haMap?._engine?._map;
+        if (!map || typeof map.resize !== 'function' || typeof map.redraw !== 'function')
+            return;
+        if (CompactLawnMowerCard_1._redrawPatchedMaps.has(map))
+            return;
+        CompactLawnMowerCard_1._redrawPatchedMaps.add(map);
+        const resize = map.resize;
+        map.resize = function (...args) {
+            const result = resize.apply(this, args);
+            try {
+                this.redraw();
+            }
+            catch {
+                // The style may not be loaded yet; MapLibre then draws on its next frame as before
+            }
+            return result;
+        };
     }
     _positionHaMapAttribution() {
         const container = this._mapCardElement?.parentElement;
@@ -10249,6 +10273,7 @@ let CompactLawnMowerCard = CompactLawnMowerCard_1 = class CompactLawnMowerCard e
         };
     }
 };
+CompactLawnMowerCard._redrawPatchedMaps = new WeakSet();
 CompactLawnMowerCard.styles = compactLawnMowerCardStyles;
 __decorate([
     n({ attribute: false })
