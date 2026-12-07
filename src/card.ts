@@ -51,10 +51,6 @@ import {
 } from './types';
 import { compactLawnMowerCardStyles } from './styles';
 
-interface HassWithEntities extends HomeAssistant {
-  entities: Record<string, { platform?: string; translation_key?: string }>;
-}
-
 // MapLibre only adds the zoom buttons as a ctrl-group; attribution and scale use their own classes
 const HA_MAP_ZOOM_CONTROL_SELECTOR = '.maplibregl-ctrl-group, .leaflet-control-zoom';
 
@@ -881,7 +877,7 @@ export class CompactLawnMowerCard extends LitElement implements LovelaceCard {
     }
 
     if (this.hass && this.config?.entity) {
-      const entityEntry = (this.hass as HassWithEntities).entities?.[this.config.entity];
+      const entityEntry = this.hass.entities?.[this.config.entity];
       if (entityEntry) {
         const platform = entityEntry.platform;
         const translationKey = entityEntry.translation_key ?? 'mower';
