@@ -2495,12 +2495,15 @@ const compactLawnMowerCardStyles = i$3 `
     will-change: background-color, box-shadow;
   }
 
-  .view-toggle-button:hover {
-    background: rgba(255, 255, 255, 0.25);
-    transform: translateY(-1px) scale(1.02);
-    box-shadow:
-      0 12px 40px rgba(0, 0, 0, 0.15),
-      0 4px 12px rgba(0, 0, 0, 0.08);
+  /* Touch screens keep :hover on the last tapped element, so the hover look is for mice only */
+  @media (hover: hover) {
+    .view-toggle-button:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: translateY(-1px) scale(1.02);
+      box-shadow:
+        0 12px 40px rgba(0, 0, 0, 0.15),
+        0 4px 12px rgba(0, 0, 0, 0.08);
+    }
   }
 
   .view-toggle-button:active {
@@ -3147,7 +3150,8 @@ const compactLawnMowerCardStyles = i$3 `
   }
 
   /*
-   * Same look and behaviour as the view toggle buttons, only smaller and without the backdrop blur.
+   * Same look and behaviour as the view toggle buttons, only smaller, without the backdrop blur and
+   * more opaque on hover, as a lighter button would get lost on a busy map image.
    * Over the moving map the blur would be redrawn every frame; mobile WebKit either skips that inside
    * the clipped map (the blur goes stale) or slows down every button on the card.
    */
@@ -3175,7 +3179,7 @@ const compactLawnMowerCardStyles = i$3 `
   /* Touch screens keep :hover on the last tapped element, so the hover look is for mice only */
   @media (hover: hover) {
     .map-control-button:hover {
-      background: rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.8);
       transform: translateY(-1px) scale(1.02);
       box-shadow:
         0 12px 40px rgba(0, 0, 0, 0.15),
