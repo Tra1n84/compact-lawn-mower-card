@@ -2565,6 +2565,11 @@ const compactLawnMowerCardStyles = i$3 `
     color: var(--success-color, #4caf50);
   }
 
+  /* The solid battery glyph fills its box more than the other status icons and looks larger */
+  .status-icon.charging ha-icon {
+    transform: scale(0.85);
+  }
+
   .status-icon.mowing {
     color: #e8930f;
   }
