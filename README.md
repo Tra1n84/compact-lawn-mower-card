@@ -48,14 +48,6 @@ Ideas for future development - no guarantee, but candidates for upcoming feature
 
 ---
 
-## 🐞 Known Issues / Bugs
-
-There are known issues / bugs that haven't been resolved yet
-
-* In Map View, when using HA Map with more than 6 columns (Grid), the lawn mower marker is not centered correctly. (Google Maps works as expected.) Possibly caused by aspect ratio issues
-
----
-
 ## 🚀 Installation
 
 The recommended installation method is via the **Home Assistant Community Store (HACS)**. This card is **officially available in the HACS store**, so you can easily find and install it directly from there. Alternatively, you can install the card manually.  
