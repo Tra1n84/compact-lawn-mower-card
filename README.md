@@ -209,8 +209,6 @@ custom_actions:
 | `battery_entity`     | string   | No           | Optional sensor for battery level                                                            |
 | `progress_entity`    | string   | No           | Optional sensor for mowing progress                                                          |
 | `charging_entity`    | string   | No           | Optional binary sensor or sensor for charging status                                         |
-| `task_area_entity`   | string   | No           | Sensor with the total area of the running job (m²); the progress badge shows the mown part of it; found on a Mammotion mower's device when empty |
-| `remaining_time_entity` | string | No          | Sensor with the remaining job time in minutes, shown in the progress badge; found on a Mammotion mower's device when empty |
 | `work_zone_entity`   | string   | No           | Sensor with the name of the zone being mown, used for the zone label and the tap-to-mow lock; found on a Mammotion mower's device when empty |
 | `error_entity`       | string   | No           | Sensor with the mower's error message, shown on the Mammotion map; found on a Mammotion mower's device when empty |
 | `zone_switches`      | list     | No           | Mammotion map: area switches the map may start a zone with; the switches on the mower's device when empty |
@@ -239,7 +237,7 @@ With the [Mammotion integration](https://github.com/mikey0000/Mammotion-HA) the 
 * the live mower position (the mower's `device_tracker` is detected automatically, or set `map_entity`)
 * the mown lanes of the running job, drawn from the positions Home Assistant recorded since the job started
 
-Tapping a zone offers to mow just that zone (through the integration's area switches), the crosshair button keeps the map centred on the mower, and the mower is flagged on the map when it reports an error or has not moved for a few minutes during a job. The progress badge shows the mown and total area of the job and the remaining time from the integration's sensors.
+Tapping a zone offers to mow just that zone (through the integration's area switches), the crosshair button keeps the map centred on the mower, and the mower is flagged on the map when it reports an error or has not moved for a few minutes during a job.
 
 ```yaml
 type: custom:compact-lawn-mower-card

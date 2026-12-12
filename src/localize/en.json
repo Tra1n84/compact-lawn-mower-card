@@ -45,8 +45,6 @@
       "battery_entity": "Battery Entity (Optional)",
       "charging_entity": "Charging Entity (Optional, Binary Sensor: On/Off)",
       "progress_entity": "Progress Entity (Optional)",
-      "task_area_entity": "Job Area (Optional, detected if empty)",
-      "remaining_time_entity": "Remaining Time in Minutes (Optional, detected if empty)",
       "work_zone_entity": "Current Zone (Optional, detected if empty)",
       "error_entity": "Error Message (Optional, detected if empty)"
     },
