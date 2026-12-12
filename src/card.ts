@@ -926,14 +926,15 @@ export class CompactLawnMowerCard extends LitElement implements LovelaceCard {
     return !this.chargingStatus && JOB_STATES.has(this._resolveStateBehavior(this.mowerState));
   }
 
-  // The integration's area sensor is the total area of the job, the mown part follows from the progress
+  // Mammotion reports the total area of the job, the mown part follows from the progress.
+  // TerraMow reports the mown area and keeps the total in a total_area attribute.
   private _jobArea(): string {
-    const total = Number(this._jobSensor('area')?.state);
+    const sensor = this._jobSensor('area');
+    const totalAttribute = Number(sensor?.attributes.total_area);
+    const total = totalAttribute > 0 ? totalAttribute : Number(sensor?.state);
     if (!(total > 0)) return '';
-    const progress = Number(this.progressLevel);
-    return Number.isFinite(progress)
-      ? `${Math.round((total * progress) / 100)} / ${Math.round(total)} m²`
-      : `${Math.round(total)} m²`;
+    const mown = totalAttribute > 0 ? Number(sensor?.state) : (total * Number(this.progressLevel)) / 100;
+    return Number.isFinite(mown) ? `${Math.round(mown)} / ${Math.round(total)} m²` : `${Math.round(total)} m²`;
   }
 
   private _jobTimeLeft(): string {

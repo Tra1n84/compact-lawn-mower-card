@@ -45,8 +45,11 @@
       "battery_entity": "Batterij-entiteit (Optioneel)",
       "charging_entity": "Oplaad-entiteit (Optioneel, Binaire sensor: Aan/Uit)",
       "progress_entity": "Voortgang-entiteit (Optioneel)",
-      "task_area_entity": "Oppervlakte van de taak (Optioneel, automatisch indien leeg)",
-      "remaining_time_entity": "Resterende tijd (Optioneel, automatisch indien leeg)"
+      "progress_entity_detected": "Voortgang-entiteit (Optioneel, automatisch indien leeg)",
+      "task_area_entity": "Oppervlakte van de taak (Optioneel)",
+      "task_area_entity_detected": "Oppervlakte van de taak (Optioneel, automatisch indien leeg)",
+      "remaining_time_entity": "Resterende tijd (Optioneel)",
+      "remaining_time_entity_detected": "Resterende tijd (Optioneel, automatisch indien leeg)"
     },
     "options": {
       "default_view": "Standaardweergave",

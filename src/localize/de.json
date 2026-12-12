@@ -45,8 +45,11 @@
       "battery_entity": "Batterieentität (Optional)",
       "charging_entity": "Ladestatus Entität (Optional, Binärsensor: An/Aus)",
       "progress_entity": "Fortschritt Entität (Optional)",
-      "task_area_entity": "Auftragsfläche (Optional, sonst automatisch)",
-      "remaining_time_entity": "Restzeit (Optional, sonst automatisch)"
+      "progress_entity_detected": "Fortschritt Entität (Optional, sonst automatisch)",
+      "task_area_entity": "Auftragsfläche (Optional)",
+      "task_area_entity_detected": "Auftragsfläche (Optional, sonst automatisch)",
+      "remaining_time_entity": "Restzeit (Optional)",
+      "remaining_time_entity_detected": "Restzeit (Optional, sonst automatisch)"
     },
     "options": {
       "default_view": "Standardansicht",

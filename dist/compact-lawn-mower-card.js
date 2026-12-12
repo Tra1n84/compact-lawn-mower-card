@@ -344,8 +344,11 @@ var editor$7 = {
 		battery_entity: "Battery Entity (Optional)",
 		charging_entity: "Charging Entity (Optional, Binary Sensor: On/Off)",
 		progress_entity: "Progress Entity (Optional)",
-		task_area_entity: "Job Area (Optional, detected if empty)",
-		remaining_time_entity: "Remaining Time (Optional, detected if empty)"
+		progress_entity_detected: "Progress Entity (Optional, detected if empty)",
+		task_area_entity: "Job Area (Optional)",
+		task_area_entity_detected: "Job Area (Optional, detected if empty)",
+		remaining_time_entity: "Remaining Time (Optional)",
+		remaining_time_entity_detected: "Remaining Time (Optional, detected if empty)"
 	},
 	options: {
 		default_view: "Default View",
@@ -554,8 +557,11 @@ var editor$6 = {
 		battery_entity: "Batterieentität (Optional)",
 		charging_entity: "Ladestatus Entität (Optional, Binärsensor: An/Aus)",
 		progress_entity: "Fortschritt Entität (Optional)",
-		task_area_entity: "Auftragsfläche (Optional, sonst automatisch)",
-		remaining_time_entity: "Restzeit (Optional, sonst automatisch)"
+		progress_entity_detected: "Fortschritt Entität (Optional, sonst automatisch)",
+		task_area_entity: "Auftragsfläche (Optional)",
+		task_area_entity_detected: "Auftragsfläche (Optional, sonst automatisch)",
+		remaining_time_entity: "Restzeit (Optional)",
+		remaining_time_entity_detected: "Restzeit (Optional, sonst automatisch)"
 	},
 	options: {
 		default_view: "Standardansicht",
@@ -764,8 +770,11 @@ var editor$5 = {
 		battery_entity: "Entité Batterie (Optionel)",
 		charging_entity: "Entité Chargement (Optionnel, Capteur Binaire: On/Off)",
 		progress_entity: "Entité Progression (Optional)",
-		task_area_entity: "Surface de la tâche (Optionnel, détectée si vide)",
-		remaining_time_entity: "Temps restant (Optionnel, détecté si vide)"
+		progress_entity_detected: "Entité Progression (Optionnel, détectée si vide)",
+		task_area_entity: "Surface de la tâche (Optionnel)",
+		task_area_entity_detected: "Surface de la tâche (Optionnel, détectée si vide)",
+		remaining_time_entity: "Temps restant (Optionnel)",
+		remaining_time_entity_detected: "Temps restant (Optionnel, détecté si vide)"
 	},
 	options: {
 		default_view: "Vue par défaut",
@@ -974,8 +983,11 @@ var editor$4 = {
 		battery_entity: "Entidad de batería (Opcional)",
 		charging_entity: "Entidad de carga (Opcional, Sensor binario: On/Off)",
 		progress_entity: "Entidad de progreso (Opcional)",
-		task_area_entity: "Área del trabajo (Opcional, se detecta si está vacío)",
-		remaining_time_entity: "Tiempo restante (Opcional, se detecta si está vacío)"
+		progress_entity_detected: "Entidad de progreso (Opcional, se detecta si está vacío)",
+		task_area_entity: "Área del trabajo (Opcional)",
+		task_area_entity_detected: "Área del trabajo (Opcional, se detecta si está vacío)",
+		remaining_time_entity: "Tiempo restante (Opcional)",
+		remaining_time_entity_detected: "Tiempo restante (Opcional, se detecta si está vacío)"
 	},
 	options: {
 		default_view: "Vista predeterminada",
@@ -1184,8 +1196,11 @@ var editor$3 = {
 		battery_entity: "Entità batteria (Opzionale)",
 		charging_entity: "Entità ricarica (Opzionale, Sensore binario: On/Off)",
 		progress_entity: "Entità progresso (Opzionale)",
-		task_area_entity: "Area del lavoro (Opzionale, rilevata se vuoto)",
-		remaining_time_entity: "Tempo rimanente (Opzionale, rilevato se vuoto)"
+		progress_entity_detected: "Entità progresso (Opzionale, rilevata se vuoto)",
+		task_area_entity: "Area del lavoro (Opzionale)",
+		task_area_entity_detected: "Area del lavoro (Opzionale, rilevata se vuoto)",
+		remaining_time_entity: "Tempo rimanente (Opzionale)",
+		remaining_time_entity_detected: "Tempo rimanente (Opzionale, rilevato se vuoto)"
 	},
 	options: {
 		default_view: "Vista predefinita",
@@ -1394,8 +1409,11 @@ var editor$2 = {
 		battery_entity: "Batterij-entiteit (Optioneel)",
 		charging_entity: "Oplaad-entiteit (Optioneel, Binaire sensor: Aan/Uit)",
 		progress_entity: "Voortgang-entiteit (Optioneel)",
-		task_area_entity: "Oppervlakte van de taak (Optioneel, automatisch indien leeg)",
-		remaining_time_entity: "Resterende tijd (Optioneel, automatisch indien leeg)"
+		progress_entity_detected: "Voortgang-entiteit (Optioneel, automatisch indien leeg)",
+		task_area_entity: "Oppervlakte van de taak (Optioneel)",
+		task_area_entity_detected: "Oppervlakte van de taak (Optioneel, automatisch indien leeg)",
+		remaining_time_entity: "Resterende tijd (Optioneel)",
+		remaining_time_entity_detected: "Resterende tijd (Optioneel, automatisch indien leeg)"
 	},
 	options: {
 		default_view: "Standaardweergave",
@@ -1604,8 +1622,11 @@ var editor$1 = {
 		battery_entity: "Encja baterii (Opcjonalne)",
 		charging_entity: "Encja ładowania (Opcjonalne, Czujnik binarny: Wł/Wył)",
 		progress_entity: "Encja postępu (Opcjonalne)",
-		task_area_entity: "Powierzchnia zadania (Opcjonalne, wykrywana automatycznie)",
-		remaining_time_entity: "Pozostały czas (Opcjonalne, wykrywany automatycznie)"
+		progress_entity_detected: "Encja postępu (Opcjonalne, wykrywana automatycznie)",
+		task_area_entity: "Powierzchnia zadania (Opcjonalne)",
+		task_area_entity_detected: "Powierzchnia zadania (Opcjonalne, wykrywana automatycznie)",
+		remaining_time_entity: "Pozostały czas (Opcjonalne)",
+		remaining_time_entity_detected: "Pozostały czas (Opcjonalne, wykrywany automatycznie)"
 	},
 	options: {
 		default_view: "Widok domyślny",
@@ -1814,8 +1835,11 @@ var editor = {
 		battery_entity: "Batterienhet (Valfritt)",
 		charging_entity: "Laddningsenhet (Valfritt, Binär sensor: På/Av)",
 		progress_entity: "Framstegsenhet (Valfritt)",
-		task_area_entity: "Uppdragets yta (Valfritt, identifieras automatiskt)",
-		remaining_time_entity: "Återstående tid (Valfritt, identifieras automatiskt)"
+		progress_entity_detected: "Framstegsenhet (Valfritt, identifieras automatiskt)",
+		task_area_entity: "Uppdragets yta (Valfritt)",
+		task_area_entity_detected: "Uppdragets yta (Valfritt, identifieras automatiskt)",
+		remaining_time_entity: "Återstående tid (Valfritt)",
+		remaining_time_entity_detected: "Återstående tid (Valfritt, identifieras automatiskt)"
 	},
 	options: {
 		default_view: "Standardvy",
@@ -5880,6 +5904,8 @@ class VectorMapModel {
     }
 }
 
+// The card only looks these up on a Mammotion mower's device
+const DETECTED_JOB_SENSORS = new Set(['progress_entity', 'task_area_entity', 'remaining_time_entity']);
 let CompactLawnMowerCardEditor = class CompactLawnMowerCardEditor extends i {
     constructor() {
         super(...arguments);
@@ -6555,7 +6581,8 @@ let CompactLawnMowerCardEditor = class CompactLawnMowerCardEditor extends i {
         return this._getLocalizedLabel(`editor.${schema.name}`, schema.name);
     }
     _computePowerLabel(schema) {
-        return this._getLocalizedLabel(`editor.power.${schema.name}`, schema.name);
+        const detected = DETECTED_JOB_SENSORS.has(schema.name) && isMammotionEntity(this.hass, this.config.entity);
+        return this._getLocalizedLabel(`editor.power.${schema.name}${detected ? '_detected' : ''}`, schema.name);
     }
     _computeOptionsLabel(schema) {
         if (schema.name.includes('_color_')) {
@@ -9229,15 +9256,16 @@ let CompactLawnMowerCard = CompactLawnMowerCard_1 = class CompactLawnMowerCard e
     get _isJobRunning() {
         return !this.chargingStatus && JOB_STATES.has(this._resolveStateBehavior(this.mowerState));
     }
-    // The integration's area sensor is the total area of the job, the mown part follows from the progress
+    // Mammotion reports the total area of the job, the mown part follows from the progress.
+    // TerraMow reports the mown area and keeps the total in a total_area attribute.
     _jobArea() {
-        const total = Number(this._jobSensor('area')?.state);
+        const sensor = this._jobSensor('area');
+        const totalAttribute = Number(sensor?.attributes.total_area);
+        const total = totalAttribute > 0 ? totalAttribute : Number(sensor?.state);
         if (!(total > 0))
             return '';
-        const progress = Number(this.progressLevel);
-        return Number.isFinite(progress)
-            ? `${Math.round((total * progress) / 100)} / ${Math.round(total)} m²`
-            : `${Math.round(total)} m²`;
+        const mown = totalAttribute > 0 ? Number(sensor?.state) : (total * Number(this.progressLevel)) / 100;
+        return Number.isFinite(mown) ? `${Math.round(mown)} / ${Math.round(total)} m²` : `${Math.round(total)} m²`;
     }
     _jobTimeLeft() {
         const sensor = this._jobSensor('left_time');
