@@ -44,9 +44,7 @@
     "power": {
       "battery_entity": "Batterieentität (Optional)",
       "charging_entity": "Ladestatus Entität (Optional, Binärsensor: An/Aus)",
-      "progress_entity": "Fortschritt Entität (Optional)",
-      "work_zone_entity": "Aktueller Bereich (Optional, sonst automatisch)",
-      "error_entity": "Fehlermeldung (Optional, sonst automatisch)"
+      "progress_entity": "Fortschritt Entität (Optional)"
     },
     "options": {
       "default_view": "Standardansicht",
@@ -73,6 +71,8 @@
       "map_rotation": "Kartendrehung",
       "map_path_width": "Breite der Mähspur (m)",
       "zone_switches": "Bereichs-Schalter zum Starten (Optional, sonst automatisch)",
+      "work_zone_entity": "Aktueller Bereich (Optional, sonst automatisch)",
+      "error_entity": "Fehlermeldung (Optional, sonst automatisch)",
       "map_show_rtk": "RTK-Basisstation anzeigen",
       "map_keep_view": "Zoom & Position merken",
       "map_options_title": "Karte",
