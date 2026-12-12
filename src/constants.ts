@@ -11,6 +11,7 @@ export const STATUS_LABEL_HYSTERESIS = 8;
 export const STATUS_TEXT_FONT_SIZE = 12;
 export const STATUS_TEXT_FONT_WEIGHT = 600;
 export const STATUS_TEXT_LETTER_SPACING = 0.5;
+export const PROGRESS_DETAIL_FONT_WEIGHT = 500;
 
 export const MOWER_COLUMN_WIDTH = 120;
 export const MIN_SKY_PERCENTAGE = 38;

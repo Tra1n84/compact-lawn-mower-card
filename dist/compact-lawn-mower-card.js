@@ -248,6 +248,7 @@ const STATUS_LABEL_HYSTERESIS = 8;
 const STATUS_TEXT_FONT_SIZE = 12;
 const STATUS_TEXT_FONT_WEIGHT = 600;
 const STATUS_TEXT_LETTER_SPACING = 0.5;
+const PROGRESS_DETAIL_FONT_WEIGHT = 500;
 const MOWER_COLUMN_WIDTH = 120;
 const MIN_SKY_PERCENTAGE = 38;
 const MAX_SKY_PERCENTAGE = 62;
@@ -342,7 +343,9 @@ var editor$7 = {
 	power: {
 		battery_entity: "Battery Entity (Optional)",
 		charging_entity: "Charging Entity (Optional, Binary Sensor: On/Off)",
-		progress_entity: "Progress Entity (Optional)"
+		progress_entity: "Progress Entity (Optional)",
+		task_area_entity: "Job Area (Optional, detected if empty)",
+		remaining_time_entity: "Remaining Time (Optional, detected if empty)"
 	},
 	options: {
 		default_view: "Default View",
@@ -550,7 +553,9 @@ var editor$6 = {
 	power: {
 		battery_entity: "Batterieentität (Optional)",
 		charging_entity: "Ladestatus Entität (Optional, Binärsensor: An/Aus)",
-		progress_entity: "Fortschritt Entität (Optional)"
+		progress_entity: "Fortschritt Entität (Optional)",
+		task_area_entity: "Auftragsfläche (Optional, sonst automatisch)",
+		remaining_time_entity: "Restzeit (Optional, sonst automatisch)"
 	},
 	options: {
 		default_view: "Standardansicht",
@@ -758,7 +763,9 @@ var editor$5 = {
 	power: {
 		battery_entity: "Entité Batterie (Optionel)",
 		charging_entity: "Entité Chargement (Optionnel, Capteur Binaire: On/Off)",
-		progress_entity: "Entité Progression (Optional)"
+		progress_entity: "Entité Progression (Optional)",
+		task_area_entity: "Surface de la tâche (Optionnel, détectée si vide)",
+		remaining_time_entity: "Temps restant (Optionnel, détecté si vide)"
 	},
 	options: {
 		default_view: "Vue par défaut",
@@ -966,7 +973,9 @@ var editor$4 = {
 	power: {
 		battery_entity: "Entidad de batería (Opcional)",
 		charging_entity: "Entidad de carga (Opcional, Sensor binario: On/Off)",
-		progress_entity: "Entidad de progreso (Opcional)"
+		progress_entity: "Entidad de progreso (Opcional)",
+		task_area_entity: "Área del trabajo (Opcional, se detecta si está vacío)",
+		remaining_time_entity: "Tiempo restante (Opcional, se detecta si está vacío)"
 	},
 	options: {
 		default_view: "Vista predeterminada",
@@ -1174,7 +1183,9 @@ var editor$3 = {
 	power: {
 		battery_entity: "Entità batteria (Opzionale)",
 		charging_entity: "Entità ricarica (Opzionale, Sensore binario: On/Off)",
-		progress_entity: "Entità progresso (Opzionale)"
+		progress_entity: "Entità progresso (Opzionale)",
+		task_area_entity: "Area del lavoro (Opzionale, rilevata se vuoto)",
+		remaining_time_entity: "Tempo rimanente (Opzionale, rilevato se vuoto)"
 	},
 	options: {
 		default_view: "Vista predefinita",
@@ -1382,7 +1393,9 @@ var editor$2 = {
 	power: {
 		battery_entity: "Batterij-entiteit (Optioneel)",
 		charging_entity: "Oplaad-entiteit (Optioneel, Binaire sensor: Aan/Uit)",
-		progress_entity: "Voortgang-entiteit (Optioneel)"
+		progress_entity: "Voortgang-entiteit (Optioneel)",
+		task_area_entity: "Oppervlakte van de taak (Optioneel, automatisch indien leeg)",
+		remaining_time_entity: "Resterende tijd (Optioneel, automatisch indien leeg)"
 	},
 	options: {
 		default_view: "Standaardweergave",
@@ -1590,7 +1603,9 @@ var editor$1 = {
 	power: {
 		battery_entity: "Encja baterii (Opcjonalne)",
 		charging_entity: "Encja ładowania (Opcjonalne, Czujnik binarny: Wł/Wył)",
-		progress_entity: "Encja postępu (Opcjonalne)"
+		progress_entity: "Encja postępu (Opcjonalne)",
+		task_area_entity: "Powierzchnia zadania (Opcjonalne, wykrywana automatycznie)",
+		remaining_time_entity: "Pozostały czas (Opcjonalne, wykrywany automatycznie)"
 	},
 	options: {
 		default_view: "Widok domyślny",
@@ -1798,7 +1813,9 @@ var editor = {
 	power: {
 		battery_entity: "Batterienhet (Valfritt)",
 		charging_entity: "Laddningsenhet (Valfritt, Binär sensor: På/Av)",
-		progress_entity: "Framstegsenhet (Valfritt)"
+		progress_entity: "Framstegsenhet (Valfritt)",
+		task_area_entity: "Uppdragets yta (Valfritt, identifieras automatiskt)",
+		remaining_time_entity: "Återstående tid (Valfritt, identifieras automatiskt)"
 	},
 	options: {
 		default_view: "Standardvy",
@@ -2599,6 +2616,92 @@ const compactLawnMowerCardStyles = i$3 `
     gap: 6px;
     height: 38px;
     box-sizing: border-box;
+  }
+
+  /* Progress: ring and a soft fill behind the badge, coloured from amber to green */
+  .progress-badge {
+    position: relative;
+    isolation: isolate;
+    --progress-color: hsl(var(--progress-hue, 90) 62% 45%);
+  }
+
+  .progress-fill {
+    position: absolute;
+    inset: 0;
+    width: var(--progress, 0%);
+    z-index: -1;
+    overflow: hidden;
+    background: linear-gradient(
+      90deg,
+      hsl(var(--progress-hue, 90) 70% 55% / 0.1),
+      hsl(var(--progress-hue, 90) 70% 50% / 0.35)
+    );
+    transition:
+      width 0.8s ease,
+      background 0.8s ease;
+  }
+
+  /* The stripes move with transform on their own layer, so the badge is not repainted every frame */
+  .progress-badge.is-mowing .progress-fill::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 0 -17px;
+    background: repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.18) 0 6px, transparent 6px 12px);
+    background-size: 17px 17px;
+    animation: progress-stripes 1.2s linear infinite;
+    will-change: transform;
+  }
+
+  @keyframes progress-stripes {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(17px);
+    }
+  }
+
+  .progress-ring {
+    width: 22px;
+    height: 22px;
+    transform: rotate(-90deg);
+    flex: none;
+  }
+
+  .progress-ring circle {
+    fill: none;
+    stroke-width: 3;
+  }
+
+  .progress-ring-track {
+    stroke: rgba(0, 0, 0, 0.12);
+  }
+
+  .progress-ring-value {
+    stroke: var(--progress-color);
+    stroke-linecap: round;
+    transition:
+      stroke-dashoffset 0.8s ease,
+      stroke 0.8s ease;
+  }
+
+  .progress-ring-check {
+    fill: none;
+    stroke: var(--progress-color);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transform: rotate(90deg);
+    transform-origin: 11px 11px;
+  }
+
+  .progress-detail {
+    font-weight: 500;
+    opacity: 0.8;
+  }
+
+  .progress-badge.is-done .progress-text {
+    color: var(--progress-color);
   }
 
   .status-ring {
@@ -5831,6 +5934,8 @@ let CompactLawnMowerCardEditor = class CompactLawnMowerCardEditor extends i {
             { name: 'progress_entity', selector: { entity: { domain: 'sensor' } }, required: false },
             { name: 'battery_entity', selector: { entity: { domain: 'sensor', device_class: 'battery' } }, required: false },
             { name: 'charging_entity', selector: { entity: { domain: ['binary_sensor', 'sensor'] } }, required: false },
+            { name: 'task_area_entity', selector: { entity: { domain: 'sensor' } }, required: false },
+            { name: 'remaining_time_entity', selector: { entity: { domain: 'sensor' } }, required: false },
         ];
         this._colorOptionsSchema = [
             { name: 'sky_color_top', selector: { color_rgb: {} } },
@@ -7045,6 +7150,8 @@ let CompactLawnMowerCardEditor = class CompactLawnMowerCardEditor extends i {
             progress_entity: this.config.progress_entity || '',
             battery_entity: this.config.battery_entity || '',
             charging_entity: this.config.charging_entity || '',
+            task_area_entity: this.config.task_area_entity || '',
+            remaining_time_entity: this.config.remaining_time_entity || '',
         };
     }
     get _optionsData() {
@@ -8402,7 +8509,8 @@ let CompactLawnMowerCard = CompactLawnMowerCard_1 = class CompactLawnMowerCard e
         this._pendingActionName = null;
         this._actionFeedback = null;
         this._feedbackTimeout = null;
-        this._statusLabelTier = 0;
+        // Counted from the narrowest step, so it keeps its meaning when the progress details come and go
+        this._badgeRoom = Number.MAX_SAFE_INTEGER;
         this._viewMode = 'mower';
         this._mapWidth = 0;
         this._mapHeight = 0;
@@ -8459,7 +8567,7 @@ let CompactLawnMowerCard = CompactLawnMowerCard_1 = class CompactLawnMowerCard e
             this._mainResizeObserver.observe(this._mainDisplayArea);
         }
         this._setupBadgeResizeObserver();
-        document.fonts?.ready.then(() => this._measureStatusLabelTier());
+        document.fonts?.ready.then(() => this._measureBadgeStep());
         this._applyStyles();
         this.requestUpdate();
     }
@@ -8544,7 +8652,7 @@ let CompactLawnMowerCard = CompactLawnMowerCard_1 = class CompactLawnMowerCard e
         if (!this._badgeRow)
             return;
         this._badgeResizeObserver = new ResizeObserver(() => {
-            requestAnimationFrame(() => this._measureStatusLabelTier());
+            requestAnimationFrame(() => this._measureBadgeStep());
         });
         this._badgeResizeObserver.observe(this._badgeRow);
     }
@@ -8825,7 +8933,7 @@ let CompactLawnMowerCard = CompactLawnMowerCard_1 = class CompactLawnMowerCard e
             }
         }
         this._setupBadgeResizeObserver();
-        this._measureStatusLabelTier();
+        this._measureBadgeStep();
     }
     _isCurrentlyDocked(state, isCharging) {
         if (isCharging) {
@@ -8897,9 +9005,7 @@ let CompactLawnMowerCard = CompactLawnMowerCard_1 = class CompactLawnMowerCard e
         return this._parsePercentage(rawValue);
     }
     get progressLevel() {
-        const progressEntity = this.config.progress_entity ? this.hass?.states[this.config.progress_entity] : undefined;
-        const rawValue = progressEntity?.state;
-        return this._parsePercentage(rawValue);
+        return this._parsePercentage(this._jobSensor('progress')?.state);
     }
     get chargingStatus() {
         return CompactLawnMowerCard_1._getChargingStatus(this.hass, this.mowerState, this.config.charging_entity);
@@ -9105,48 +9211,137 @@ let CompactLawnMowerCard = CompactLawnMowerCard_1 = class CompactLawnMowerCard e
         const short = localize('status.returning_short', { hass: this.hass });
         return short === 'status.returning_short' || short === full ? [full] : [full, short];
     }
-    _getStatusLabel(state) {
-        const candidates = this._getStatusLabelCandidates(state);
-        if (this._statusLabelTier === 0)
-            return candidates[0];
-        if (this._statusLabelTier >= candidates.length)
-            return '';
-        return candidates[this._statusLabelTier];
+    _jobSensor(key) {
+        if (!this.hass)
+            return undefined;
+        const configured = {
+            progress: this.config.progress_entity,
+            area: this.config.task_area_entity,
+            left_time: this.config.remaining_time_entity,
+        }[key];
+        const entityId = configured ||
+            (isMammotionEntity(this.hass, this.config.entity)
+                ? findSiblingSensor(this.hass, this.config.entity, key)
+                : undefined);
+        const entity = entityId ? this.hass.states[entityId] : undefined;
+        return entity && entity.state !== 'unknown' && entity.state !== 'unavailable' ? entity : undefined;
     }
-    _measureStatusLabelTier() {
+    get _isJobRunning() {
+        return !this.chargingStatus && JOB_STATES.has(this._resolveStateBehavior(this.mowerState));
+    }
+    // The integration's area sensor is the total area of the job, the mown part follows from the progress
+    _jobArea() {
+        const total = Number(this._jobSensor('area')?.state);
+        if (!(total > 0))
+            return '';
+        const progress = Number(this.progressLevel);
+        return Number.isFinite(progress)
+            ? `${Math.round((total * progress) / 100)} / ${Math.round(total)} m²`
+            : `${Math.round(total)} m²`;
+    }
+    _jobTimeLeft() {
+        const sensor = this._jobSensor('left_time');
+        const factor = { d: 1440, h: 60, s: 1 / 60 }[String(sensor?.attributes.unit_of_measurement)] ?? 1;
+        const left = Math.round(Number(sensor?.state) * factor);
+        if (!(left > 0))
+            return '';
+        return left >= 60 ? `${Math.floor(left / 60)} h ${left % 60} min` : `${left} min`;
+    }
+    // The remaining time is the more useful estimate, so it stays longer than the area
+    _progressDetailCandidates() {
+        if (this.progressLevel === '-' || !this._isJobRunning)
+            return [''];
+        const area = this._jobArea();
+        const time = this._jobTimeLeft();
+        return [...new Set([[area, time].filter(Boolean).join(' · '), time, ''])];
+    }
+    // The progress details give way before the status label gets shorter
+    _badgeSteps() {
+        const labels = this._getStatusLabelCandidates(this._getDisplayStatus(this.mowerState));
+        const details = this._progressDetailCandidates();
+        return [
+            ...details.slice(0, -1).map(detail => ({ detail, label: labels[0] })),
+            ...labels.map(label => ({ detail: '', label })),
+            { detail: '', label: '' },
+        ];
+    }
+    _badgeStep() {
+        const steps = this._badgeSteps();
+        return steps[Math.max(0, steps.length - 1 - this._badgeRoom)];
+    }
+    _measureBadgeStep() {
         const row = this._badgeRow;
         const ring = this._statusRing;
         if (!row || !ring)
             return;
-        const available = row.clientWidth - this._badgeRowFixedWidth(row);
+        const rowStyle = getComputedStyle(row);
+        const available = row.clientWidth - parseFloat(rowStyle.paddingLeft) - parseFloat(rowStyle.paddingRight);
         if (available <= 0)
             return;
-        const candidates = this._getStatusLabelCandidates(this._getDisplayStatus(this.mowerState));
         const iconOnlyWidth = this._statusRingChromeWidth(ring);
         if (iconOnlyWidth <= 0)
             return;
-        let tier = candidates.length;
-        for (let i = 0; i < candidates.length; i++) {
-            const needed = iconOnlyWidth + this._measureStatusTextWidth(candidates[i], ring);
-            const budget = i < this._statusLabelTier ? available - STATUS_LABEL_HYSTERESIS : available;
+        const progressWidth = this._progressBadgeWidth(row, rowStyle);
+        const steps = this._badgeSteps();
+        const current = Math.min(this._badgeRoom, steps.length - 1);
+        let room = 0;
+        for (let i = 0; i < steps.length - 1; i++) {
+            const stepRoom = steps.length - 1 - i;
+            const needed = progressWidth(steps[i].detail) + iconOnlyWidth + this._measureStatusTextWidth(steps[i].label, ring);
+            const budget = stepRoom > current ? available - STATUS_LABEL_HYSTERESIS : available;
             if (needed <= budget) {
-                tier = i;
+                room = stepRoom;
                 break;
             }
         }
-        if (tier !== this._statusLabelTier)
-            this._statusLabelTier = tier;
+        if (room !== this._badgeRoom)
+            this._badgeRoom = room;
     }
-    _badgeRowFixedWidth(row) {
-        const style = getComputedStyle(row);
-        let used = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
-        const progress = row.querySelector('.progress-badge');
-        if (progress) {
-            const gap = parseFloat(style.columnGap || '0');
-            const rendered = progress.getBoundingClientRect().width;
-            used += Math.max(rendered, progress.scrollWidth) + (Number.isNaN(gap) ? 0 : gap);
-        }
-        return used;
+    _progressBadgeWidth(row, rowStyle) {
+        const badge = row.querySelector('.progress-badge');
+        const text = badge?.querySelector('.progress-text');
+        if (!badge || !text)
+            return () => 0;
+        const style = getComputedStyle(text);
+        const valueWidth = this._measureTextWidth(`${this.progressLevel}%`, style, style.fontWeight);
+        const detailWidth = (detail) => detail ? this._measureTextWidth(` · ${detail}`, style, `${PROGRESS_DETAIL_FONT_WEIGHT}`) : 0;
+        const renderedDetail = badge.querySelector('.progress-detail')?.textContent?.replace(/^ · /, '') ?? '';
+        const rendered = Math.max(badge.getBoundingClientRect().width, badge.scrollWidth);
+        const gap = parseFloat(rowStyle.columnGap || '0');
+        const chrome = rendered - valueWidth - detailWidth(renderedDetail) + (Number.isNaN(gap) ? 0 : gap);
+        return detail => chrome + valueWidth + detailWidth(detail);
+    }
+    _renderProgressBadge(progress, detail) {
+        const radius = 8;
+        const circumference = 2 * Math.PI * radius;
+        const mowing = this._resolveStateBehavior(this.mowerState) === 'mowing';
+        // Hue runs from amber at the start to lawn green when the job is done
+        const hue = Math.round(35 + (progress / 100) * 85);
+        const fullDetail = this._progressDetailCandidates()[0];
+        return x `
+      <div
+        class="progress-badge ${mowing ? 'is-mowing' : ''} ${progress >= 100 ? 'is-done' : ''}"
+        style="--progress: ${progress}%; --progress-hue: ${hue};"
+        title=${fullDetail && fullDetail !== detail ? `${progress}% · ${fullDetail}` : E}
+      >
+        <div class="progress-fill"></div>
+        <svg class="badge-icon progress-ring" viewBox="0 0 22 22" aria-hidden="true">
+          <circle class="progress-ring-track" cx="11" cy="11" r=${radius}></circle>
+          <circle
+            class="progress-ring-value"
+            cx="11"
+            cy="11"
+            r=${radius}
+            stroke-dasharray=${circumference}
+            stroke-dashoffset=${circumference * (1 - progress / 100)}
+          ></circle>
+          ${progress >= 100 ? b `<path class="progress-ring-check" d="M7.2 11.3l2.5 2.5 5-5.2"></path>` : E}
+        </svg>
+        <span class="progress-text"
+          >${progress}%${detail ? x `<span class="progress-detail"> · ${detail}</span>` : E}</span
+        >
+      </div>
+    `;
     }
     _statusRingChromeWidth(ring) {
         const style = getComputedStyle(ring);
@@ -9172,10 +9367,17 @@ let CompactLawnMowerCard = CompactLawnMowerCard_1 = class CompactLawnMowerCard e
         const fontSize = probe ? style.fontSize : `${STATUS_TEXT_FONT_SIZE}px`;
         const fontWeight = probe ? style.fontWeight : `${STATUS_TEXT_FONT_WEIGHT}`;
         const spacing = probe ? parseFloat(style.letterSpacing) : STATUS_TEXT_LETTER_SPACING;
+        return this._canvasTextWidth(text, `${fontWeight} ${fontSize} ${style.fontFamily}`, fontSize, spacing);
+    }
+    _measureTextWidth(text, style, fontWeight) {
+        const font = `${fontWeight} ${style.fontSize} ${style.fontFamily}`;
+        return this._canvasTextWidth(text, font, style.fontSize, parseFloat(style.letterSpacing));
+    }
+    _canvasTextWidth(text, font, fontSize, spacing) {
         const ctx = CompactLawnMowerCard_1._textMeasureContext();
         if (!ctx)
             return text.length * parseFloat(fontSize) * 0.62;
-        ctx.font = `${fontWeight} ${fontSize} ${style.fontFamily}`;
+        ctx.font = font;
         return ctx.measureText(text).width + (Number.isNaN(spacing) ? 0 : spacing * text.length);
     }
     static _textMeasureContext() {
@@ -9940,6 +10142,7 @@ let CompactLawnMowerCard = CompactLawnMowerCard_1 = class CompactLawnMowerCard e
       </ha-card>`;
         }
         const isCharging = this.chargingStatus;
+        const badgeStep = this._badgeStep();
         return x `
       <ha-card>
         <div class="card-content">
@@ -9950,17 +10153,12 @@ let CompactLawnMowerCard = CompactLawnMowerCard_1 = class CompactLawnMowerCard e
 
             <div class="badge-row">
               ${this.progressLevel !== '-'
-            ? x `
-                      <div class="progress-badge">
-                        <ha-icon class="badge-icon" icon="mdi:progress-helper"></ha-icon>
-                        <span class="progress-text">${this.progressLevel}%</span>
-                      </div>
-                    `
+            ? this._renderProgressBadge(Number(this.progressLevel), badgeStep.detail)
             : x `<div class="badge-spacer"></div>`}
               ${(() => {
             const displayStatus = this._getDisplayStatus(this.mowerState);
             const statusClass = this._statusClass(displayStatus);
-            const label = this._getStatusLabel(displayStatus);
+            const label = badgeStep.label;
             return x `<div
                   class="status-ring ${isCharging ? 'charging' : ''} ${statusClass} ${label ? '' : 'icon-only'}"
                 >
@@ -10054,7 +10252,7 @@ __decorate([
 ], CompactLawnMowerCard.prototype, "_statusRing", void 0);
 __decorate([
     r()
-], CompactLawnMowerCard.prototype, "_statusLabelTier", void 0);
+], CompactLawnMowerCard.prototype, "_badgeRoom", void 0);
 __decorate([
     n({ attribute: false })
 ], CompactLawnMowerCard.prototype, "_viewMode", void 0);

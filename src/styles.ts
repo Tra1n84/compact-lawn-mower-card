@@ -248,6 +248,92 @@ export const compactLawnMowerCardStyles = css`
     box-sizing: border-box;
   }
 
+  /* Progress: ring and a soft fill behind the badge, coloured from amber to green */
+  .progress-badge {
+    position: relative;
+    isolation: isolate;
+    --progress-color: hsl(var(--progress-hue, 90) 62% 45%);
+  }
+
+  .progress-fill {
+    position: absolute;
+    inset: 0;
+    width: var(--progress, 0%);
+    z-index: -1;
+    overflow: hidden;
+    background: linear-gradient(
+      90deg,
+      hsl(var(--progress-hue, 90) 70% 55% / 0.1),
+      hsl(var(--progress-hue, 90) 70% 50% / 0.35)
+    );
+    transition:
+      width 0.8s ease,
+      background 0.8s ease;
+  }
+
+  /* The stripes move with transform on their own layer, so the badge is not repainted every frame */
+  .progress-badge.is-mowing .progress-fill::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 0 -17px;
+    background: repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.18) 0 6px, transparent 6px 12px);
+    background-size: 17px 17px;
+    animation: progress-stripes 1.2s linear infinite;
+    will-change: transform;
+  }
+
+  @keyframes progress-stripes {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(17px);
+    }
+  }
+
+  .progress-ring {
+    width: 22px;
+    height: 22px;
+    transform: rotate(-90deg);
+    flex: none;
+  }
+
+  .progress-ring circle {
+    fill: none;
+    stroke-width: 3;
+  }
+
+  .progress-ring-track {
+    stroke: rgba(0, 0, 0, 0.12);
+  }
+
+  .progress-ring-value {
+    stroke: var(--progress-color);
+    stroke-linecap: round;
+    transition:
+      stroke-dashoffset 0.8s ease,
+      stroke 0.8s ease;
+  }
+
+  .progress-ring-check {
+    fill: none;
+    stroke: var(--progress-color);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transform: rotate(90deg);
+    transform-origin: 11px 11px;
+  }
+
+  .progress-detail {
+    font-weight: 500;
+    opacity: 0.8;
+  }
+
+  .progress-badge.is-done .progress-text {
+    color: var(--progress-color);
+  }
+
   .status-ring {
     flex: 0 1 auto;
     --status-ring-padding-x: 10px;

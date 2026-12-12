@@ -44,7 +44,9 @@
     "power": {
       "battery_entity": "Encja baterii (Opcjonalne)",
       "charging_entity": "Encja ładowania (Opcjonalne, Czujnik binarny: Wł/Wył)",
-      "progress_entity": "Encja postępu (Opcjonalne)"
+      "progress_entity": "Encja postępu (Opcjonalne)",
+      "task_area_entity": "Powierzchnia zadania (Opcjonalne, wykrywana automatycznie)",
+      "remaining_time_entity": "Pozostały czas (Opcjonalne, wykrywany automatycznie)"
     },
     "options": {
       "default_view": "Widok domyślny",
