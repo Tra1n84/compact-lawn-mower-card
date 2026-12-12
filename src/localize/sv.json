@@ -44,7 +44,9 @@
     "power": {
       "battery_entity": "Batterienhet (Valfritt)",
       "charging_entity": "Laddningsenhet (Valfritt, Binär sensor: På/Av)",
-      "progress_entity": "Framstegsenhet (Valfritt)"
+      "progress_entity": "Framstegsenhet (Valfritt)",
+      "task_area_entity": "Uppdragets yta (Valfritt, identifieras automatiskt)",
+      "remaining_time_entity": "Återstående tid (Valfritt, identifieras automatiskt)"
     },
     "options": {
       "default_view": "Standardvy",

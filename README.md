@@ -22,7 +22,7 @@ Define up to 6 customizable action buttons - trigger services, toggle entities, 
 * **Custom State Mapping:**
 Map custom integration states (e.g. `edgecut`, `rain_delayed`) to a standard visual behavior so the card displays the correct animation and status badge for any mower integration
 * **Info Badges:**
-Info badges with the current status and the mowing progress
+Info badges with the current status and the mowing progress, during a job also the mown area and the remaining time. On narrow cards the details give way first and stay available as a tooltip
 * **Powerful UI Editor:**   
 A user-friendly UI editor for all your card settings - no YAML required. Define additional entities, camera settings, map parameters, mower models or the individual colors
 * **Localization:**   
@@ -207,7 +207,9 @@ custom_actions:
 | `map_show_rtk`       | boolean  | No           | Mammotion map: show the RTK base station (Default: `true`)                                    |
 | `map_keep_view`      | boolean  | No           | Mammotion map: remember zoom and position, otherwise always start fitted (Default: `true`)   |
 | `battery_entity`     | string   | No           | Optional sensor for battery level                                                            |
-| `progress_entity`    | string   | No           | Optional sensor for mowing progress                                                          |
+| `progress_entity`    | string   | No           | Optional sensor for mowing progress; found on a Mammotion mower's device when empty          |
+| `task_area_entity`   | string   | No           | Sensor with the total area of the running job (m²); the progress badge shows the mown part of it; found on a Mammotion mower's device when empty |
+| `remaining_time_entity` | string | No          | Sensor with the remaining job time, shown in the progress badge; found on a Mammotion mower's device when empty |
 | `charging_entity`    | string   | No           | Optional binary sensor or sensor for charging status                                         |
 | `work_zone_entity`   | string   | No           | Sensor with the name of the zone being mown, used for the zone label and the tap-to-mow lock; found on a Mammotion mower's device when empty |
 | `error_entity`       | string   | No           | Sensor with the mower's error message, shown on the Mammotion map; found on a Mammotion mower's device when empty |
@@ -236,7 +238,7 @@ With the [Mammotion integration](https://github.com/mikey0000/Mammotion-HA) the 
 * the live mower position (the mower's `device_tracker` is detected automatically, or set `map_entity`)
 * the mown lanes of the running job, drawn from the positions Home Assistant recorded since the job started
 
-Tapping a zone offers to mow just that zone (through the integration's area switches), the crosshair button keeps the map centred on the mower, and the mower is flagged on the map when it reports an error or has not moved for a few minutes during a job.
+Tapping a zone offers to mow just that zone (through the integration's area switches), the crosshair button keeps the map centred on the mower, and the mower is flagged on the map when it reports an error or has not moved for a few minutes during a job. The progress badge shows the mown and total area of the job and the remaining time from the integration's sensors.
 
 ```yaml
 type: custom:compact-lawn-mower-card

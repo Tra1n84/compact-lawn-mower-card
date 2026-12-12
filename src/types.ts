@@ -113,6 +113,8 @@ export interface CompactLawnMowerCardConfig extends LovelaceCardConfig {
   charging_entity?: string;
   camera_entity?: string;
   progress_entity?: string;
+  task_area_entity?: string;
+  remaining_time_entity?: string;
   work_zone_entity?: string;
   error_entity?: string;
   zone_switches?: string[];

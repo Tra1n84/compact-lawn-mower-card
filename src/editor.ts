@@ -1181,6 +1181,8 @@ export class CompactLawnMowerCardEditor extends LitElement implements LovelaceCa
     { name: 'progress_entity', selector: { entity: { domain: 'sensor' } }, required: false },
     { name: 'battery_entity', selector: { entity: { domain: 'sensor', device_class: 'battery' } }, required: false },
     { name: 'charging_entity', selector: { entity: { domain: ['binary_sensor', 'sensor'] } }, required: false },
+    { name: 'task_area_entity', selector: { entity: { domain: 'sensor' } }, required: false },
+    { name: 'remaining_time_entity', selector: { entity: { domain: 'sensor' } }, required: false },
   ];
 
   private get _viewOptionsSchema() {
@@ -1445,6 +1447,8 @@ export class CompactLawnMowerCardEditor extends LitElement implements LovelaceCa
       progress_entity: this.config.progress_entity || '',
       battery_entity: this.config.battery_entity || '',
       charging_entity: this.config.charging_entity || '',
+      task_area_entity: this.config.task_area_entity || '',
+      remaining_time_entity: this.config.remaining_time_entity || '',
     };
   }
 
