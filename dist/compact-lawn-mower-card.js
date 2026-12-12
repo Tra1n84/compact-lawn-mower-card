@@ -38,14 +38,14 @@ const t$2=globalThis,e$4=t$2.ShadowRoot&&(void 0===t$2.ShadyCSS||t$2.ShadyCSS.na
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
- */const{is:i$2,defineProperty:e$3,getOwnPropertyDescriptor:h$1,getOwnPropertyNames:r$3,getOwnPropertySymbols:o$3,getPrototypeOf:n$2}=Object,a$1=globalThis,c$1=a$1.trustedTypes,l$1=c$1?c$1.emptyScript:"",p$1=a$1.reactiveElementPolyfillSupport,d$1=(t,s)=>t,u$1={toAttribute(t,s){switch(s){case Boolean:t=t?l$1:null;break;case Object:case Array:t=null==t?t:JSON.stringify(t);}return t},fromAttribute(t,s){let i=t;switch(s){case Boolean:i=null!==t;break;case Number:i=null===t?null:Number(t);break;case Object:case Array:try{i=JSON.parse(t);}catch(t){i=null;}}return i}},f$1=(t,s)=>!i$2(t,s),b={attribute:true,type:String,converter:u$1,reflect:false,useDefault:false,hasChanged:f$1};Symbol.metadata??=Symbol("metadata"),a$1.litPropertyMetadata??=new WeakMap;let y$1 = class y extends HTMLElement{static addInitializer(t){this._$Ei(),(this.l??=[]).push(t);}static get observedAttributes(){return this.finalize(),this._$Eh&&[...this._$Eh.keys()]}static createProperty(t,s=b){if(s.state&&(s.attribute=false),this._$Ei(),this.prototype.hasOwnProperty(t)&&((s=Object.create(s)).wrapped=true),this.elementProperties.set(t,s),!s.noAccessor){const i=Symbol(),h=this.getPropertyDescriptor(t,i,s);void 0!==h&&e$3(this.prototype,t,h);}}static getPropertyDescriptor(t,s,i){const{get:e,set:r}=h$1(this.prototype,t)??{get(){return this[s]},set(t){this[s]=t;}};return {get:e,set(s){const h=e?.call(this);r?.call(this,s),this.requestUpdate(t,h,i);},configurable:true,enumerable:true}}static getPropertyOptions(t){return this.elementProperties.get(t)??b}static _$Ei(){if(this.hasOwnProperty(d$1("elementProperties")))return;const t=n$2(this);t.finalize(),void 0!==t.l&&(this.l=[...t.l]),this.elementProperties=new Map(t.elementProperties);}static finalize(){if(this.hasOwnProperty(d$1("finalized")))return;if(this.finalized=true,this._$Ei(),this.hasOwnProperty(d$1("properties"))){const t=this.properties,s=[...r$3(t),...o$3(t)];for(const i of s)this.createProperty(i,t[i]);}const t=this[Symbol.metadata];if(null!==t){const s=litPropertyMetadata.get(t);if(void 0!==s)for(const[t,i]of s)this.elementProperties.set(t,i);}this._$Eh=new Map;for(const[t,s]of this.elementProperties){const i=this._$Eu(t,s);void 0!==i&&this._$Eh.set(i,t);}this.elementStyles=this.finalizeStyles(this.styles);}static finalizeStyles(s){const i=[];if(Array.isArray(s)){const e=new Set(s.flat(1/0).reverse());for(const s of e)i.unshift(c$2(s));}else void 0!==s&&i.push(c$2(s));return i}static _$Eu(t,s){const i=s.attribute;return  false===i?void 0:"string"==typeof i?i:"string"==typeof t?t.toLowerCase():void 0}constructor(){super(),this._$Ep=void 0,this.isUpdatePending=false,this.hasUpdated=false,this._$Em=null,this._$Ev();}_$Ev(){this._$ES=new Promise((t=>this.enableUpdating=t)),this._$AL=new Map,this._$E_(),this.requestUpdate(),this.constructor.l?.forEach((t=>t(this)));}addController(t){(this._$EO??=new Set).add(t),void 0!==this.renderRoot&&this.isConnected&&t.hostConnected?.();}removeController(t){this._$EO?.delete(t);}_$E_(){const t=new Map,s=this.constructor.elementProperties;for(const i of s.keys())this.hasOwnProperty(i)&&(t.set(i,this[i]),delete this[i]);t.size>0&&(this._$Ep=t);}createRenderRoot(){const t=this.shadowRoot??this.attachShadow(this.constructor.shadowRootOptions);return S$1(t,this.constructor.elementStyles),t}connectedCallback(){this.renderRoot??=this.createRenderRoot(),this.enableUpdating(true),this._$EO?.forEach((t=>t.hostConnected?.()));}enableUpdating(t){}disconnectedCallback(){this._$EO?.forEach((t=>t.hostDisconnected?.()));}attributeChangedCallback(t,s,i){this._$AK(t,i);}_$ET(t,s){const i=this.constructor.elementProperties.get(t),e=this.constructor._$Eu(t,i);if(void 0!==e&&true===i.reflect){const h=(void 0!==i.converter?.toAttribute?i.converter:u$1).toAttribute(s,i.type);this._$Em=t,null==h?this.removeAttribute(e):this.setAttribute(e,h),this._$Em=null;}}_$AK(t,s){const i=this.constructor,e=i._$Eh.get(t);if(void 0!==e&&this._$Em!==e){const t=i.getPropertyOptions(e),h="function"==typeof t.converter?{fromAttribute:t.converter}:void 0!==t.converter?.fromAttribute?t.converter:u$1;this._$Em=e;const r=h.fromAttribute(s,t.type);this[e]=r??this._$Ej?.get(e)??r,this._$Em=null;}}requestUpdate(t,s,i){if(void 0!==t){const e=this.constructor,h=this[t];if(i??=e.getPropertyOptions(t),!((i.hasChanged??f$1)(h,s)||i.useDefault&&i.reflect&&h===this._$Ej?.get(t)&&!this.hasAttribute(e._$Eu(t,i))))return;this.C(t,s,i);} false===this.isUpdatePending&&(this._$ES=this._$EP());}C(t,s,{useDefault:i,reflect:e,wrapped:h},r){i&&!(this._$Ej??=new Map).has(t)&&(this._$Ej.set(t,r??s??this[t]),true!==h||void 0!==r)||(this._$AL.has(t)||(this.hasUpdated||i||(s=void 0),this._$AL.set(t,s)),true===e&&this._$Em!==t&&(this._$Eq??=new Set).add(t));}async _$EP(){this.isUpdatePending=true;try{await this._$ES;}catch(t){Promise.reject(t);}const t=this.scheduleUpdate();return null!=t&&await t,!this.isUpdatePending}scheduleUpdate(){return this.performUpdate()}performUpdate(){if(!this.isUpdatePending)return;if(!this.hasUpdated){if(this.renderRoot??=this.createRenderRoot(),this._$Ep){for(const[t,s]of this._$Ep)this[t]=s;this._$Ep=void 0;}const t=this.constructor.elementProperties;if(t.size>0)for(const[s,i]of t){const{wrapped:t}=i,e=this[s];true!==t||this._$AL.has(s)||void 0===e||this.C(s,void 0,i,e);}}let t=false;const s=this._$AL;try{t=this.shouldUpdate(s),t?(this.willUpdate(s),this._$EO?.forEach((t=>t.hostUpdate?.())),this.update(s)):this._$EM();}catch(s){throw t=false,this._$EM(),s}t&&this._$AE(s);}willUpdate(t){}_$AE(t){this._$EO?.forEach((t=>t.hostUpdated?.())),this.hasUpdated||(this.hasUpdated=true,this.firstUpdated(t)),this.updated(t);}_$EM(){this._$AL=new Map,this.isUpdatePending=false;}get updateComplete(){return this.getUpdateComplete()}getUpdateComplete(){return this._$ES}shouldUpdate(t){return  true}update(t){this._$Eq&&=this._$Eq.forEach((t=>this._$ET(t,this[t]))),this._$EM();}updated(t){}firstUpdated(t){}};y$1.elementStyles=[],y$1.shadowRootOptions={mode:"open"},y$1[d$1("elementProperties")]=new Map,y$1[d$1("finalized")]=new Map,p$1?.({ReactiveElement:y$1}),(a$1.reactiveElementVersions??=[]).push("2.1.1");
+ */const{is:i$2,defineProperty:e$3,getOwnPropertyDescriptor:h$1,getOwnPropertyNames:r$3,getOwnPropertySymbols:o$3,getPrototypeOf:n$2}=Object,a$1=globalThis,c$1=a$1.trustedTypes,l$1=c$1?c$1.emptyScript:"",p$1=a$1.reactiveElementPolyfillSupport,d$1=(t,s)=>t,u$1={toAttribute(t,s){switch(s){case Boolean:t=t?l$1:null;break;case Object:case Array:t=null==t?t:JSON.stringify(t);}return t},fromAttribute(t,s){let i=t;switch(s){case Boolean:i=null!==t;break;case Number:i=null===t?null:Number(t);break;case Object:case Array:try{i=JSON.parse(t);}catch(t){i=null;}}return i}},f$1=(t,s)=>!i$2(t,s),b$1={attribute:true,type:String,converter:u$1,reflect:false,useDefault:false,hasChanged:f$1};Symbol.metadata??=Symbol("metadata"),a$1.litPropertyMetadata??=new WeakMap;let y$1 = class y extends HTMLElement{static addInitializer(t){this._$Ei(),(this.l??=[]).push(t);}static get observedAttributes(){return this.finalize(),this._$Eh&&[...this._$Eh.keys()]}static createProperty(t,s=b$1){if(s.state&&(s.attribute=false),this._$Ei(),this.prototype.hasOwnProperty(t)&&((s=Object.create(s)).wrapped=true),this.elementProperties.set(t,s),!s.noAccessor){const i=Symbol(),h=this.getPropertyDescriptor(t,i,s);void 0!==h&&e$3(this.prototype,t,h);}}static getPropertyDescriptor(t,s,i){const{get:e,set:r}=h$1(this.prototype,t)??{get(){return this[s]},set(t){this[s]=t;}};return {get:e,set(s){const h=e?.call(this);r?.call(this,s),this.requestUpdate(t,h,i);},configurable:true,enumerable:true}}static getPropertyOptions(t){return this.elementProperties.get(t)??b$1}static _$Ei(){if(this.hasOwnProperty(d$1("elementProperties")))return;const t=n$2(this);t.finalize(),void 0!==t.l&&(this.l=[...t.l]),this.elementProperties=new Map(t.elementProperties);}static finalize(){if(this.hasOwnProperty(d$1("finalized")))return;if(this.finalized=true,this._$Ei(),this.hasOwnProperty(d$1("properties"))){const t=this.properties,s=[...r$3(t),...o$3(t)];for(const i of s)this.createProperty(i,t[i]);}const t=this[Symbol.metadata];if(null!==t){const s=litPropertyMetadata.get(t);if(void 0!==s)for(const[t,i]of s)this.elementProperties.set(t,i);}this._$Eh=new Map;for(const[t,s]of this.elementProperties){const i=this._$Eu(t,s);void 0!==i&&this._$Eh.set(i,t);}this.elementStyles=this.finalizeStyles(this.styles);}static finalizeStyles(s){const i=[];if(Array.isArray(s)){const e=new Set(s.flat(1/0).reverse());for(const s of e)i.unshift(c$2(s));}else void 0!==s&&i.push(c$2(s));return i}static _$Eu(t,s){const i=s.attribute;return  false===i?void 0:"string"==typeof i?i:"string"==typeof t?t.toLowerCase():void 0}constructor(){super(),this._$Ep=void 0,this.isUpdatePending=false,this.hasUpdated=false,this._$Em=null,this._$Ev();}_$Ev(){this._$ES=new Promise((t=>this.enableUpdating=t)),this._$AL=new Map,this._$E_(),this.requestUpdate(),this.constructor.l?.forEach((t=>t(this)));}addController(t){(this._$EO??=new Set).add(t),void 0!==this.renderRoot&&this.isConnected&&t.hostConnected?.();}removeController(t){this._$EO?.delete(t);}_$E_(){const t=new Map,s=this.constructor.elementProperties;for(const i of s.keys())this.hasOwnProperty(i)&&(t.set(i,this[i]),delete this[i]);t.size>0&&(this._$Ep=t);}createRenderRoot(){const t=this.shadowRoot??this.attachShadow(this.constructor.shadowRootOptions);return S$1(t,this.constructor.elementStyles),t}connectedCallback(){this.renderRoot??=this.createRenderRoot(),this.enableUpdating(true),this._$EO?.forEach((t=>t.hostConnected?.()));}enableUpdating(t){}disconnectedCallback(){this._$EO?.forEach((t=>t.hostDisconnected?.()));}attributeChangedCallback(t,s,i){this._$AK(t,i);}_$ET(t,s){const i=this.constructor.elementProperties.get(t),e=this.constructor._$Eu(t,i);if(void 0!==e&&true===i.reflect){const h=(void 0!==i.converter?.toAttribute?i.converter:u$1).toAttribute(s,i.type);this._$Em=t,null==h?this.removeAttribute(e):this.setAttribute(e,h),this._$Em=null;}}_$AK(t,s){const i=this.constructor,e=i._$Eh.get(t);if(void 0!==e&&this._$Em!==e){const t=i.getPropertyOptions(e),h="function"==typeof t.converter?{fromAttribute:t.converter}:void 0!==t.converter?.fromAttribute?t.converter:u$1;this._$Em=e;const r=h.fromAttribute(s,t.type);this[e]=r??this._$Ej?.get(e)??r,this._$Em=null;}}requestUpdate(t,s,i){if(void 0!==t){const e=this.constructor,h=this[t];if(i??=e.getPropertyOptions(t),!((i.hasChanged??f$1)(h,s)||i.useDefault&&i.reflect&&h===this._$Ej?.get(t)&&!this.hasAttribute(e._$Eu(t,i))))return;this.C(t,s,i);} false===this.isUpdatePending&&(this._$ES=this._$EP());}C(t,s,{useDefault:i,reflect:e,wrapped:h},r){i&&!(this._$Ej??=new Map).has(t)&&(this._$Ej.set(t,r??s??this[t]),true!==h||void 0!==r)||(this._$AL.has(t)||(this.hasUpdated||i||(s=void 0),this._$AL.set(t,s)),true===e&&this._$Em!==t&&(this._$Eq??=new Set).add(t));}async _$EP(){this.isUpdatePending=true;try{await this._$ES;}catch(t){Promise.reject(t);}const t=this.scheduleUpdate();return null!=t&&await t,!this.isUpdatePending}scheduleUpdate(){return this.performUpdate()}performUpdate(){if(!this.isUpdatePending)return;if(!this.hasUpdated){if(this.renderRoot??=this.createRenderRoot(),this._$Ep){for(const[t,s]of this._$Ep)this[t]=s;this._$Ep=void 0;}const t=this.constructor.elementProperties;if(t.size>0)for(const[s,i]of t){const{wrapped:t}=i,e=this[s];true!==t||this._$AL.has(s)||void 0===e||this.C(s,void 0,i,e);}}let t=false;const s=this._$AL;try{t=this.shouldUpdate(s),t?(this.willUpdate(s),this._$EO?.forEach((t=>t.hostUpdate?.())),this.update(s)):this._$EM();}catch(s){throw t=false,this._$EM(),s}t&&this._$AE(s);}willUpdate(t){}_$AE(t){this._$EO?.forEach((t=>t.hostUpdated?.())),this.hasUpdated||(this.hasUpdated=true,this.firstUpdated(t)),this.updated(t);}_$EM(){this._$AL=new Map,this.isUpdatePending=false;}get updateComplete(){return this.getUpdateComplete()}getUpdateComplete(){return this._$ES}shouldUpdate(t){return  true}update(t){this._$Eq&&=this._$Eq.forEach((t=>this._$ET(t,this[t]))),this._$EM();}updated(t){}firstUpdated(t){}};y$1.elementStyles=[],y$1.shadowRootOptions={mode:"open"},y$1[d$1("elementProperties")]=new Map,y$1[d$1("finalized")]=new Map,p$1?.({ReactiveElement:y$1}),(a$1.reactiveElementVersions??=[]).push("2.1.1");
 
 /**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const t$1=globalThis,i$1=t$1.trustedTypes,s$1=i$1?i$1.createPolicy("lit-html",{createHTML:t=>t}):void 0,e$2="$lit$",h=`lit$${Math.random().toFixed(9).slice(2)}$`,o$2="?"+h,n$1=`<${o$2}>`,r$2=document,l=()=>r$2.createComment(""),c=t=>null===t||"object"!=typeof t&&"function"!=typeof t,a=Array.isArray,u=t=>a(t)||"function"==typeof t?.[Symbol.iterator],d="[ \t\n\f\r]",f=/<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g,v=/-->/g,_=/>/g,m=RegExp(`>|${d}(?:([^\\s"'>=/]+)(${d}*=${d}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`,"g"),p=/'/g,g=/"/g,$=/^(?:script|style|textarea|title)$/i,y=t=>(i,...s)=>({_$litType$:t,strings:i,values:s}),x=y(1),T=Symbol.for("lit-noChange"),E=Symbol.for("lit-nothing"),A=new WeakMap,C=r$2.createTreeWalker(r$2,129);function P(t,i){if(!a(t)||!t.hasOwnProperty("raw"))throw Error("invalid template strings array");return void 0!==s$1?s$1.createHTML(i):i}const V=(t,i)=>{const s=t.length-1,o=[];let r,l=2===i?"<svg>":3===i?"<math>":"",c=f;for(let i=0;i<s;i++){const s=t[i];let a,u,d=-1,y=0;for(;y<s.length&&(c.lastIndex=y,u=c.exec(s),null!==u);)y=c.lastIndex,c===f?"!--"===u[1]?c=v:void 0!==u[1]?c=_:void 0!==u[2]?($.test(u[2])&&(r=RegExp("</"+u[2],"g")),c=m):void 0!==u[3]&&(c=m):c===m?">"===u[0]?(c=r??f,d=-1):void 0===u[1]?d=-2:(d=c.lastIndex-u[2].length,a=u[1],c=void 0===u[3]?m:'"'===u[3]?g:p):c===g||c===p?c=m:c===v||c===_?c=f:(c=m,r=void 0);const x=c===m&&t[i+1].startsWith("/>")?" ":"";l+=c===f?s+n$1:d>=0?(o.push(a),s.slice(0,d)+e$2+s.slice(d)+h+x):s+h+(-2===d?i:x);}return [P(t,l+(t[s]||"<?>")+(2===i?"</svg>":3===i?"</math>":"")),o]};class N{constructor({strings:t,_$litType$:s},n){let r;this.parts=[];let c=0,a=0;const u=t.length-1,d=this.parts,[f,v]=V(t,s);if(this.el=N.createElement(f,n),C.currentNode=this.el.content,2===s||3===s){const t=this.el.content.firstChild;t.replaceWith(...t.childNodes);}for(;null!==(r=C.nextNode())&&d.length<u;){if(1===r.nodeType){if(r.hasAttributes())for(const t of r.getAttributeNames())if(t.endsWith(e$2)){const i=v[a++],s=r.getAttribute(t).split(h),e=/([.?@])?(.*)/.exec(i);d.push({type:1,index:c,name:e[2],strings:s,ctor:"."===e[1]?H:"?"===e[1]?I:"@"===e[1]?L:k}),r.removeAttribute(t);}else t.startsWith(h)&&(d.push({type:6,index:c}),r.removeAttribute(t));if($.test(r.tagName)){const t=r.textContent.split(h),s=t.length-1;if(s>0){r.textContent=i$1?i$1.emptyScript:"";for(let i=0;i<s;i++)r.append(t[i],l()),C.nextNode(),d.push({type:2,index:++c});r.append(t[s],l());}}}else if(8===r.nodeType)if(r.data===o$2)d.push({type:2,index:c});else {let t=-1;for(;-1!==(t=r.data.indexOf(h,t+1));)d.push({type:7,index:c}),t+=h.length-1;}c++;}}static createElement(t,i){const s=r$2.createElement("template");return s.innerHTML=t,s}}function S(t,i,s=t,e){if(i===T)return i;let h=void 0!==e?s._$Co?.[e]:s._$Cl;const o=c(i)?void 0:i._$litDirective$;return h?.constructor!==o&&(h?._$AO?.(false),void 0===o?h=void 0:(h=new o(t),h._$AT(t,s,e)),void 0!==e?(s._$Co??=[])[e]=h:s._$Cl=h),void 0!==h&&(i=S(t,h._$AS(t,i.values),h,e)),i}class M{constructor(t,i){this._$AV=[],this._$AN=void 0,this._$AD=t,this._$AM=i;}get parentNode(){return this._$AM.parentNode}get _$AU(){return this._$AM._$AU}u(t){const{el:{content:i},parts:s}=this._$AD,e=(t?.creationScope??r$2).importNode(i,true);C.currentNode=e;let h=C.nextNode(),o=0,n=0,l=s[0];for(;void 0!==l;){if(o===l.index){let i;2===l.type?i=new R(h,h.nextSibling,this,t):1===l.type?i=new l.ctor(h,l.name,l.strings,this,t):6===l.type&&(i=new z(h,this,t)),this._$AV.push(i),l=s[++n];}o!==l?.index&&(h=C.nextNode(),o++);}return C.currentNode=r$2,e}p(t){let i=0;for(const s of this._$AV) void 0!==s&&(void 0!==s.strings?(s._$AI(t,s,i),i+=s.strings.length-2):s._$AI(t[i])),i++;}}class R{get _$AU(){return this._$AM?._$AU??this._$Cv}constructor(t,i,s,e){this.type=2,this._$AH=E,this._$AN=void 0,this._$AA=t,this._$AB=i,this._$AM=s,this.options=e,this._$Cv=e?.isConnected??true;}get parentNode(){let t=this._$AA.parentNode;const i=this._$AM;return void 0!==i&&11===t?.nodeType&&(t=i.parentNode),t}get startNode(){return this._$AA}get endNode(){return this._$AB}_$AI(t,i=this){t=S(this,t,i),c(t)?t===E||null==t||""===t?(this._$AH!==E&&this._$AR(),this._$AH=E):t!==this._$AH&&t!==T&&this._(t):void 0!==t._$litType$?this.$(t):void 0!==t.nodeType?this.T(t):u(t)?this.k(t):this._(t);}O(t){return this._$AA.parentNode.insertBefore(t,this._$AB)}T(t){this._$AH!==t&&(this._$AR(),this._$AH=this.O(t));}_(t){this._$AH!==E&&c(this._$AH)?this._$AA.nextSibling.data=t:this.T(r$2.createTextNode(t)),this._$AH=t;}$(t){const{values:i,_$litType$:s}=t,e="number"==typeof s?this._$AC(t):(void 0===s.el&&(s.el=N.createElement(P(s.h,s.h[0]),this.options)),s);if(this._$AH?._$AD===e)this._$AH.p(i);else {const t=new M(e,this),s=t.u(this.options);t.p(i),this.T(s),this._$AH=t;}}_$AC(t){let i=A.get(t.strings);return void 0===i&&A.set(t.strings,i=new N(t)),i}k(t){a(this._$AH)||(this._$AH=[],this._$AR());const i=this._$AH;let s,e=0;for(const h of t)e===i.length?i.push(s=new R(this.O(l()),this.O(l()),this,this.options)):s=i[e],s._$AI(h),e++;e<i.length&&(this._$AR(s&&s._$AB.nextSibling,e),i.length=e);}_$AR(t=this._$AA.nextSibling,i){for(this._$AP?.(false,true,i);t!==this._$AB;){const i=t.nextSibling;t.remove(),t=i;}}setConnected(t){ void 0===this._$AM&&(this._$Cv=t,this._$AP?.(t));}}class k{get tagName(){return this.element.tagName}get _$AU(){return this._$AM._$AU}constructor(t,i,s,e,h){this.type=1,this._$AH=E,this._$AN=void 0,this.element=t,this.name=i,this._$AM=e,this.options=h,s.length>2||""!==s[0]||""!==s[1]?(this._$AH=Array(s.length-1).fill(new String),this.strings=s):this._$AH=E;}_$AI(t,i=this,s,e){const h=this.strings;let o=false;if(void 0===h)t=S(this,t,i,0),o=!c(t)||t!==this._$AH&&t!==T,o&&(this._$AH=t);else {const e=t;let n,r;for(t=h[0],n=0;n<h.length-1;n++)r=S(this,e[s+n],i,n),r===T&&(r=this._$AH[n]),o||=!c(r)||r!==this._$AH[n],r===E?t=E:t!==E&&(t+=(r??"")+h[n+1]),this._$AH[n]=r;}o&&!e&&this.j(t);}j(t){t===E?this.element.removeAttribute(this.name):this.element.setAttribute(this.name,t??"");}}class H extends k{constructor(){super(...arguments),this.type=3;}j(t){this.element[this.name]=t===E?void 0:t;}}class I extends k{constructor(){super(...arguments),this.type=4;}j(t){this.element.toggleAttribute(this.name,!!t&&t!==E);}}class L extends k{constructor(t,i,s,e,h){super(t,i,s,e,h),this.type=5;}_$AI(t,i=this){if((t=S(this,t,i,0)??E)===T)return;const s=this._$AH,e=t===E&&s!==E||t.capture!==s.capture||t.once!==s.once||t.passive!==s.passive,h=t!==E&&(s===E||e);e&&this.element.removeEventListener(this.name,this,s),h&&this.element.addEventListener(this.name,this,t),this._$AH=t;}handleEvent(t){"function"==typeof this._$AH?this._$AH.call(this.options?.host??this.element,t):this._$AH.handleEvent(t);}}class z{constructor(t,i,s){this.element=t,this.type=6,this._$AN=void 0,this._$AM=i,this.options=s;}get _$AU(){return this._$AM._$AU}_$AI(t){S(this,t);}}const j=t$1.litHtmlPolyfillSupport;j?.(N,R),(t$1.litHtmlVersions??=[]).push("3.3.1");const B=(t,i,s)=>{const e=s?.renderBefore??i;let h=e._$litPart$;if(void 0===h){const t=s?.renderBefore??null;e._$litPart$=h=new R(i.insertBefore(l(),t),t,void 0,s??{});}return h._$AI(t),h};
+const t$1=globalThis,i$1=t$1.trustedTypes,s$1=i$1?i$1.createPolicy("lit-html",{createHTML:t=>t}):void 0,e$2="$lit$",h=`lit$${Math.random().toFixed(9).slice(2)}$`,o$2="?"+h,n$1=`<${o$2}>`,r$2=document,l=()=>r$2.createComment(""),c=t=>null===t||"object"!=typeof t&&"function"!=typeof t,a=Array.isArray,u=t=>a(t)||"function"==typeof t?.[Symbol.iterator],d="[ \t\n\f\r]",f=/<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g,v=/-->/g,_=/>/g,m=RegExp(`>|${d}(?:([^\\s"'>=/]+)(${d}*=${d}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`,"g"),p=/'/g,g=/"/g,$=/^(?:script|style|textarea|title)$/i,y=t=>(i,...s)=>({_$litType$:t,strings:i,values:s}),x=y(1),b=y(2),T=Symbol.for("lit-noChange"),E=Symbol.for("lit-nothing"),A=new WeakMap,C=r$2.createTreeWalker(r$2,129);function P(t,i){if(!a(t)||!t.hasOwnProperty("raw"))throw Error("invalid template strings array");return void 0!==s$1?s$1.createHTML(i):i}const V=(t,i)=>{const s=t.length-1,o=[];let r,l=2===i?"<svg>":3===i?"<math>":"",c=f;for(let i=0;i<s;i++){const s=t[i];let a,u,d=-1,y=0;for(;y<s.length&&(c.lastIndex=y,u=c.exec(s),null!==u);)y=c.lastIndex,c===f?"!--"===u[1]?c=v:void 0!==u[1]?c=_:void 0!==u[2]?($.test(u[2])&&(r=RegExp("</"+u[2],"g")),c=m):void 0!==u[3]&&(c=m):c===m?">"===u[0]?(c=r??f,d=-1):void 0===u[1]?d=-2:(d=c.lastIndex-u[2].length,a=u[1],c=void 0===u[3]?m:'"'===u[3]?g:p):c===g||c===p?c=m:c===v||c===_?c=f:(c=m,r=void 0);const x=c===m&&t[i+1].startsWith("/>")?" ":"";l+=c===f?s+n$1:d>=0?(o.push(a),s.slice(0,d)+e$2+s.slice(d)+h+x):s+h+(-2===d?i:x);}return [P(t,l+(t[s]||"<?>")+(2===i?"</svg>":3===i?"</math>":"")),o]};class N{constructor({strings:t,_$litType$:s},n){let r;this.parts=[];let c=0,a=0;const u=t.length-1,d=this.parts,[f,v]=V(t,s);if(this.el=N.createElement(f,n),C.currentNode=this.el.content,2===s||3===s){const t=this.el.content.firstChild;t.replaceWith(...t.childNodes);}for(;null!==(r=C.nextNode())&&d.length<u;){if(1===r.nodeType){if(r.hasAttributes())for(const t of r.getAttributeNames())if(t.endsWith(e$2)){const i=v[a++],s=r.getAttribute(t).split(h),e=/([.?@])?(.*)/.exec(i);d.push({type:1,index:c,name:e[2],strings:s,ctor:"."===e[1]?H:"?"===e[1]?I:"@"===e[1]?L:k}),r.removeAttribute(t);}else t.startsWith(h)&&(d.push({type:6,index:c}),r.removeAttribute(t));if($.test(r.tagName)){const t=r.textContent.split(h),s=t.length-1;if(s>0){r.textContent=i$1?i$1.emptyScript:"";for(let i=0;i<s;i++)r.append(t[i],l()),C.nextNode(),d.push({type:2,index:++c});r.append(t[s],l());}}}else if(8===r.nodeType)if(r.data===o$2)d.push({type:2,index:c});else {let t=-1;for(;-1!==(t=r.data.indexOf(h,t+1));)d.push({type:7,index:c}),t+=h.length-1;}c++;}}static createElement(t,i){const s=r$2.createElement("template");return s.innerHTML=t,s}}function S(t,i,s=t,e){if(i===T)return i;let h=void 0!==e?s._$Co?.[e]:s._$Cl;const o=c(i)?void 0:i._$litDirective$;return h?.constructor!==o&&(h?._$AO?.(false),void 0===o?h=void 0:(h=new o(t),h._$AT(t,s,e)),void 0!==e?(s._$Co??=[])[e]=h:s._$Cl=h),void 0!==h&&(i=S(t,h._$AS(t,i.values),h,e)),i}class M{constructor(t,i){this._$AV=[],this._$AN=void 0,this._$AD=t,this._$AM=i;}get parentNode(){return this._$AM.parentNode}get _$AU(){return this._$AM._$AU}u(t){const{el:{content:i},parts:s}=this._$AD,e=(t?.creationScope??r$2).importNode(i,true);C.currentNode=e;let h=C.nextNode(),o=0,n=0,l=s[0];for(;void 0!==l;){if(o===l.index){let i;2===l.type?i=new R(h,h.nextSibling,this,t):1===l.type?i=new l.ctor(h,l.name,l.strings,this,t):6===l.type&&(i=new z(h,this,t)),this._$AV.push(i),l=s[++n];}o!==l?.index&&(h=C.nextNode(),o++);}return C.currentNode=r$2,e}p(t){let i=0;for(const s of this._$AV) void 0!==s&&(void 0!==s.strings?(s._$AI(t,s,i),i+=s.strings.length-2):s._$AI(t[i])),i++;}}class R{get _$AU(){return this._$AM?._$AU??this._$Cv}constructor(t,i,s,e){this.type=2,this._$AH=E,this._$AN=void 0,this._$AA=t,this._$AB=i,this._$AM=s,this.options=e,this._$Cv=e?.isConnected??true;}get parentNode(){let t=this._$AA.parentNode;const i=this._$AM;return void 0!==i&&11===t?.nodeType&&(t=i.parentNode),t}get startNode(){return this._$AA}get endNode(){return this._$AB}_$AI(t,i=this){t=S(this,t,i),c(t)?t===E||null==t||""===t?(this._$AH!==E&&this._$AR(),this._$AH=E):t!==this._$AH&&t!==T&&this._(t):void 0!==t._$litType$?this.$(t):void 0!==t.nodeType?this.T(t):u(t)?this.k(t):this._(t);}O(t){return this._$AA.parentNode.insertBefore(t,this._$AB)}T(t){this._$AH!==t&&(this._$AR(),this._$AH=this.O(t));}_(t){this._$AH!==E&&c(this._$AH)?this._$AA.nextSibling.data=t:this.T(r$2.createTextNode(t)),this._$AH=t;}$(t){const{values:i,_$litType$:s}=t,e="number"==typeof s?this._$AC(t):(void 0===s.el&&(s.el=N.createElement(P(s.h,s.h[0]),this.options)),s);if(this._$AH?._$AD===e)this._$AH.p(i);else {const t=new M(e,this),s=t.u(this.options);t.p(i),this.T(s),this._$AH=t;}}_$AC(t){let i=A.get(t.strings);return void 0===i&&A.set(t.strings,i=new N(t)),i}k(t){a(this._$AH)||(this._$AH=[],this._$AR());const i=this._$AH;let s,e=0;for(const h of t)e===i.length?i.push(s=new R(this.O(l()),this.O(l()),this,this.options)):s=i[e],s._$AI(h),e++;e<i.length&&(this._$AR(s&&s._$AB.nextSibling,e),i.length=e);}_$AR(t=this._$AA.nextSibling,i){for(this._$AP?.(false,true,i);t!==this._$AB;){const i=t.nextSibling;t.remove(),t=i;}}setConnected(t){ void 0===this._$AM&&(this._$Cv=t,this._$AP?.(t));}}class k{get tagName(){return this.element.tagName}get _$AU(){return this._$AM._$AU}constructor(t,i,s,e,h){this.type=1,this._$AH=E,this._$AN=void 0,this.element=t,this.name=i,this._$AM=e,this.options=h,s.length>2||""!==s[0]||""!==s[1]?(this._$AH=Array(s.length-1).fill(new String),this.strings=s):this._$AH=E;}_$AI(t,i=this,s,e){const h=this.strings;let o=false;if(void 0===h)t=S(this,t,i,0),o=!c(t)||t!==this._$AH&&t!==T,o&&(this._$AH=t);else {const e=t;let n,r;for(t=h[0],n=0;n<h.length-1;n++)r=S(this,e[s+n],i,n),r===T&&(r=this._$AH[n]),o||=!c(r)||r!==this._$AH[n],r===E?t=E:t!==E&&(t+=(r??"")+h[n+1]),this._$AH[n]=r;}o&&!e&&this.j(t);}j(t){t===E?this.element.removeAttribute(this.name):this.element.setAttribute(this.name,t??"");}}class H extends k{constructor(){super(...arguments),this.type=3;}j(t){this.element[this.name]=t===E?void 0:t;}}class I extends k{constructor(){super(...arguments),this.type=4;}j(t){this.element.toggleAttribute(this.name,!!t&&t!==E);}}class L extends k{constructor(t,i,s,e,h){super(t,i,s,e,h),this.type=5;}_$AI(t,i=this){if((t=S(this,t,i,0)??E)===T)return;const s=this._$AH,e=t===E&&s!==E||t.capture!==s.capture||t.once!==s.once||t.passive!==s.passive,h=t!==E&&(s===E||e);e&&this.element.removeEventListener(this.name,this,s),h&&this.element.addEventListener(this.name,this,t),this._$AH=t;}handleEvent(t){"function"==typeof this._$AH?this._$AH.call(this.options?.host??this.element,t):this._$AH.handleEvent(t);}}class z{constructor(t,i,s){this.element=t,this.type=6,this._$AN=void 0,this._$AM=i,this.options=s;}get _$AU(){return this._$AM._$AU}_$AI(t){S(this,t);}}const j=t$1.litHtmlPolyfillSupport;j?.(N,R),(t$1.litHtmlVersions??=[]).push("3.3.1");const B=(t,i,s)=>{const e=s?.renderBefore??i;let h=e._$litPart$;if(void 0===h){const t=s?.renderBefore??null;e._$litPart$=h=new R(i.insertBefore(l(),t),t,void 0,s??{});}return h._$AI(t),h};
 
 /**
  * @license
@@ -266,6 +266,32 @@ const CARD_TRANSLATED_STATES = new Set([
     'unavailable',
     'unknown',
 ]);
+const METERS_PER_DEG_LAT = 110574;
+const METERS_PER_DEG_LON = 111320;
+// The mown lanes are refreshed on this timer while the map is open, and on movement at most this often
+const VECTOR_MAP_TRAIL_INTERVAL = 60000;
+const VECTOR_MAP_TRAIL_MIN_INTERVAL = 15000;
+// The zones are reloaded when the map is opened after this time
+const VECTOR_MAP_BASE_TTL = 30 * 60 * 1000;
+// get_geojson starts the integration's 5 minute report stream. Renewed well within 2 minutes: before
+// a command the integration first waits for a fresh report when the last one is older than that.
+const REPORT_STREAM_KEEPALIVE = 90 * 1000;
+// Requests closer together than this are skipped, so several cards for one mower ask only once
+const REPORT_REQUEST_MIN_GAP = 3000;
+// After a zone start the map asks for a report again at these delays, until the mower has switched
+const ZONE_START_FOLLOW_UP = [5000, 15000, 30000, 60000];
+// Space in px covered by the badges and buttons, kept free when the map is fitted
+const VECTOR_MAP_INSETS = { top: 56, right: 8, bottom: 64, left: 8 };
+// Positions closer than this in metres count as standing still (heading, "not moving" note)
+const VECTOR_MAP_HEADING_MIN_DISTANCE = 0.3;
+// A mowing mower that has not moved for this long is flagged on the map
+const VECTOR_MAP_STUCK_MINUTES = 5;
+// A position report older than this means the stream is off, so standing still cannot be judged
+const VECTOR_MAP_REPORT_MAX_AGE = 90000;
+// States (after the user's state_map) in which a job is running or interrupted; idle and docked are not
+const JOB_STATES = new Set(['mowing', 'paused', 'returning', 'error']);
+// Position changes above this distance in metres are not animated (GPS jumps, dock, reconnect)
+const VECTOR_MAP_SMOOTH_MAX_DISTANCE = 3;
 const IMG_ZOOM_MIN = 0.5;
 const IMG_ZOOM_MAX = 8.0;
 const IMG_ZOOM_STEP_BUTTON = 0.25;
@@ -316,7 +342,9 @@ var editor$7 = {
 	power: {
 		battery_entity: "Battery Entity (Optional)",
 		charging_entity: "Charging Entity (Optional, Binary Sensor: On/Off)",
-		progress_entity: "Progress Entity (Optional)"
+		progress_entity: "Progress Entity (Optional)",
+		work_zone_entity: "Current Zone (Optional, detected if empty)",
+		error_entity: "Error Message (Optional, detected if empty)"
 	},
 	options: {
 		default_view: "Default View",
@@ -326,7 +354,8 @@ var editor$7 = {
 		map_source: "Map Source",
 		map_source_label: {
 			gps: "GPS / Map (Device Tracker)",
-			image: "Map Image (Image or Camera Entity)"
+			image: "Map Image (Image or Camera Entity)",
+			mammotion: "Mammotion Map (Zones, Obstacles & Mown Lanes)"
 		},
 		map_type: "Map Type",
 		map_type_label: {
@@ -337,6 +366,13 @@ var editor$7 = {
 		default_map_zoom: "Default Map Zoom Level",
 		map_image_bg_auto: "Map Background: Detect Automatically",
 		map_image_bg_color: "Map Background Color",
+		map_show_labels: "Show Zone Names",
+		map_show_path: "Show mown lanes",
+		map_rotation: "Map Rotation",
+		map_path_width: "Width of the mown lanes (m)",
+		zone_switches: "Area Switches for Starting (Optional, detected if empty)",
+		map_show_rtk: "Show RTK Base Station",
+		map_keep_view: "Remember Zoom & Position",
 		map_options_title: "Map",
 		color_options_title: "Color",
 		model_options_title: "Model",
@@ -438,7 +474,15 @@ var map$7 = {
 	no_gps_coordinates: "No GPS data",
 	image_not_available: "Map image not available",
 	image_unavailable: "Map image unavailable",
-	image_load_error: "Failed to load map image"
+	image_load_error: "Failed to load map image",
+	vector_load_error: "Could not load the mower map",
+	area: "Area",
+	vector_empty: "No map data – sync the map in the Mammotion app",
+	follow: "Follow mower",
+	mow_zone: "Mow",
+	cancel: "Cancel",
+	zone_not_found: "Zone switch not found",
+	not_moving: "Not moving for {n} min"
 };
 var view$7 = {
 	mower: "Lawn Mower",
@@ -506,7 +550,9 @@ var editor$6 = {
 	power: {
 		battery_entity: "Batterieentität (Optional)",
 		charging_entity: "Ladestatus Entität (Optional, Binärsensor: An/Aus)",
-		progress_entity: "Fortschritt Entität (Optional)"
+		progress_entity: "Fortschritt Entität (Optional)",
+		work_zone_entity: "Aktueller Bereich (Optional, sonst automatisch)",
+		error_entity: "Fehlermeldung (Optional, sonst automatisch)"
 	},
 	options: {
 		default_view: "Standardansicht",
@@ -516,7 +562,8 @@ var editor$6 = {
 		map_source: "Kartenquelle",
 		map_source_label: {
 			gps: "GPS / Karte (Device Tracker)",
-			image: "Kartenbild (Bild- oder Kamera-Entität)"
+			image: "Kartenbild (Bild- oder Kamera-Entität)",
+			mammotion: "Mammotion-Karte (Zonen, Hindernisse & Mähspur)"
 		},
 		map_type: "Kartentyp",
 		map_type_label: {
@@ -527,6 +574,13 @@ var editor$6 = {
 		default_map_zoom: "Standard Zoom-Level der Karte",
 		map_image_bg_auto: "Kartenhintergrund automatisch erkennen",
 		map_image_bg_color: "Kartenhintergrundfarbe",
+		map_show_labels: "Zonennamen anzeigen",
+		map_show_path: "Mähspur anzeigen",
+		map_rotation: "Kartendrehung",
+		map_path_width: "Breite der Mähspur (m)",
+		zone_switches: "Bereichs-Schalter zum Starten (Optional, sonst automatisch)",
+		map_show_rtk: "RTK-Basisstation anzeigen",
+		map_keep_view: "Zoom & Position merken",
 		map_options_title: "Karte",
 		color_options_title: "Farben",
 		model_options_title: "Modell",
@@ -628,7 +682,15 @@ var map$6 = {
 	no_gps_coordinates: "Keine GPS-Daten",
 	image_not_available: "Kartenbild nicht verfügbar",
 	image_unavailable: "Kartenbild nicht erreichbar",
-	image_load_error: "Kartenbild konnte nicht geladen werden"
+	image_load_error: "Kartenbild konnte nicht geladen werden",
+	vector_load_error: "Mäherkarte konnte nicht geladen werden",
+	area: "Bereich",
+	vector_empty: "Keine Kartendaten – Karte in der Mammotion-App synchronisieren",
+	follow: "Mäher folgen",
+	mow_zone: "Mähen",
+	cancel: "Abbrechen",
+	zone_not_found: "Zonen-Schalter nicht gefunden",
+	not_moving: "Steht seit {n} min"
 };
 var view$6 = {
 	mower: "Mähroboter",
@@ -696,7 +758,9 @@ var editor$5 = {
 	power: {
 		battery_entity: "Entité Batterie (Optionel)",
 		charging_entity: "Entité Chargement (Optionnel, Capteur Binaire: On/Off)",
-		progress_entity: "Entité Progression (Optional)"
+		progress_entity: "Entité Progression (Optional)",
+		work_zone_entity: "Zone actuelle (Optionnel, détectée si vide)",
+		error_entity: "Message d'erreur (Optionnel, détecté si vide)"
 	},
 	options: {
 		default_view: "Vue par défaut",
@@ -706,7 +770,8 @@ var editor$5 = {
 		map_source: "Source de la carte",
 		map_source_label: {
 			gps: "GPS / Carte (Device Tracker)",
-			image: "Image de carte (Entité Image ou Caméra)"
+			image: "Image de carte (Entité Image ou Caméra)",
+			mammotion: "Carte Mammotion (Zones, obstacles et bandes tondues)"
 		},
 		map_type: "Type de carte",
 		map_type_label: {
@@ -717,6 +782,13 @@ var editor$5 = {
 		default_map_zoom: "Niveau de zoom par défaut de la carte",
 		map_image_bg_auto: "Détecter automatiquement le fond de la carte",
 		map_image_bg_color: "Couleur de fond de la carte",
+		map_show_labels: "Afficher les noms des zones",
+		map_show_path: "Afficher les bandes tondues",
+		map_rotation: "Rotation de la carte",
+		map_path_width: "Largeur des bandes tondues (m)",
+		zone_switches: "Interrupteurs de zone pour démarrer (Optionnel, détectés si vide)",
+		map_show_rtk: "Afficher la station de base RTK",
+		map_keep_view: "Mémoriser le zoom et la position",
 		map_options_title: "Carte",
 		color_options_title: "Couleur",
 		model_options_title: "Modèle",
@@ -818,7 +890,15 @@ var map$5 = {
 	no_gps_coordinates: "Pas de données GPS",
 	image_not_available: "Image de carte non disponible",
 	image_unavailable: "Image de carte indisponible",
-	image_load_error: "Échec du chargement de l'image de carte"
+	image_load_error: "Échec du chargement de l'image de carte",
+	vector_load_error: "Impossible de charger la carte de la tondeuse",
+	area: "Zone",
+	vector_empty: "Aucune donnée de carte – synchronisez la carte dans l'app Mammotion",
+	follow: "Suivre la tondeuse",
+	mow_zone: "Tondre",
+	cancel: "Annuler",
+	zone_not_found: "Interrupteur de zone introuvable",
+	not_moving: "Immobile depuis {n} min"
 };
 var view$5 = {
 	mower: "Tondeuse",
@@ -886,7 +966,9 @@ var editor$4 = {
 	power: {
 		battery_entity: "Entidad de batería (Opcional)",
 		charging_entity: "Entidad de carga (Opcional, Sensor binario: On/Off)",
-		progress_entity: "Entidad de progreso (Opcional)"
+		progress_entity: "Entidad de progreso (Opcional)",
+		work_zone_entity: "Zona actual (Opcional, se detecta si está vacío)",
+		error_entity: "Mensaje de error (Opcional, se detecta si está vacío)"
 	},
 	options: {
 		default_view: "Vista predeterminada",
@@ -896,7 +978,8 @@ var editor$4 = {
 		map_source: "Fuente del mapa",
 		map_source_label: {
 			gps: "GPS / Mapa (Device Tracker)",
-			image: "Imagen del mapa (Entidad Imagen o Cámara)"
+			image: "Imagen del mapa (Entidad Imagen o Cámara)",
+			mammotion: "Mapa de Mammotion (Zonas, obstáculos y franjas cortadas)"
 		},
 		map_type: "Tipo de mapa",
 		map_type_label: {
@@ -907,6 +990,13 @@ var editor$4 = {
 		default_map_zoom: "Nivel de zoom predeterminado del mapa",
 		map_image_bg_auto: "Detectar automáticamente el fondo del mapa",
 		map_image_bg_color: "Color de fondo del mapa",
+		map_show_labels: "Mostrar nombres de zonas",
+		map_show_path: "Mostrar franjas cortadas",
+		map_rotation: "Rotación del mapa",
+		map_path_width: "Ancho de las franjas cortadas (m)",
+		zone_switches: "Interruptores de zona para iniciar (Opcional, se detectan si está vacío)",
+		map_show_rtk: "Mostrar estación base RTK",
+		map_keep_view: "Recordar zoom y posición",
 		map_options_title: "Mapa",
 		color_options_title: "Color",
 		model_options_title: "Modelo",
@@ -1008,7 +1098,15 @@ var map$4 = {
 	no_gps_coordinates: "Sin datos GPS",
 	image_not_available: "Imagen del mapa no disponible",
 	image_unavailable: "Imagen del mapa no disponible",
-	image_load_error: "Error al cargar la imagen del mapa"
+	image_load_error: "Error al cargar la imagen del mapa",
+	vector_load_error: "No se pudo cargar el mapa del cortacésped",
+	area: "Zona",
+	vector_empty: "Sin datos de mapa – sincroniza el mapa en la app de Mammotion",
+	follow: "Seguir al cortacésped",
+	mow_zone: "Cortar",
+	cancel: "Cancelar",
+	zone_not_found: "Interruptor de zona no encontrado",
+	not_moving: "Detenido desde hace {n} min"
 };
 var view$4 = {
 	mower: "Cortacésped",
@@ -1076,7 +1174,9 @@ var editor$3 = {
 	power: {
 		battery_entity: "Entità batteria (Opzionale)",
 		charging_entity: "Entità ricarica (Opzionale, Sensore binario: On/Off)",
-		progress_entity: "Entità progresso (Opzionale)"
+		progress_entity: "Entità progresso (Opzionale)",
+		work_zone_entity: "Zona attuale (Opzionale, rilevata se vuoto)",
+		error_entity: "Messaggio di errore (Opzionale, rilevato se vuoto)"
 	},
 	options: {
 		default_view: "Vista predefinita",
@@ -1086,7 +1186,8 @@ var editor$3 = {
 		map_source: "Sorgente mappa",
 		map_source_label: {
 			gps: "GPS / Mappa (Device Tracker)",
-			image: "Immagine mappa (Entità Immagine o Telecamera)"
+			image: "Immagine mappa (Entità Immagine o Telecamera)",
+			mammotion: "Mappa Mammotion (Zone, ostacoli e strisce tagliate)"
 		},
 		map_type: "Tipo di mappa",
 		map_type_label: {
@@ -1097,6 +1198,13 @@ var editor$3 = {
 		default_map_zoom: "Livello di zoom predefinito della mappa",
 		map_image_bg_auto: "Rileva automaticamente lo sfondo della mappa",
 		map_image_bg_color: "Colore di sfondo della mappa",
+		map_show_labels: "Mostra nomi delle zone",
+		map_show_path: "Mostra strisce tagliate",
+		map_rotation: "Rotazione mappa",
+		map_path_width: "Larghezza delle strisce tagliate (m)",
+		zone_switches: "Interruttori di zona per l'avvio (Opzionale, rilevati se vuoto)",
+		map_show_rtk: "Mostra stazione base RTK",
+		map_keep_view: "Ricorda zoom e posizione",
 		map_options_title: "Mappa",
 		color_options_title: "Colore",
 		model_options_title: "Modello",
@@ -1198,7 +1306,15 @@ var map$3 = {
 	no_gps_coordinates: "Nessun dato GPS",
 	image_not_available: "Immagine mappa non disponibile",
 	image_unavailable: "Immagine mappa non disponibile",
-	image_load_error: "Impossibile caricare l'immagine della mappa"
+	image_load_error: "Impossibile caricare l'immagine della mappa",
+	vector_load_error: "Impossibile caricare la mappa del tagliaerba",
+	area: "Zona",
+	vector_empty: "Nessun dato mappa – sincronizza la mappa nell'app Mammotion",
+	follow: "Segui il tagliaerba",
+	mow_zone: "Taglia",
+	cancel: "Annulla",
+	zone_not_found: "Interruttore di zona non trovato",
+	not_moving: "Fermo da {n} min"
 };
 var view$3 = {
 	mower: "Tagliaerba",
@@ -1266,7 +1382,9 @@ var editor$2 = {
 	power: {
 		battery_entity: "Batterij-entiteit (Optioneel)",
 		charging_entity: "Oplaad-entiteit (Optioneel, Binaire sensor: Aan/Uit)",
-		progress_entity: "Voortgang-entiteit (Optioneel)"
+		progress_entity: "Voortgang-entiteit (Optioneel)",
+		work_zone_entity: "Huidige zone (Optioneel, automatisch indien leeg)",
+		error_entity: "Foutmelding (Optioneel, automatisch indien leeg)"
 	},
 	options: {
 		default_view: "Standaardweergave",
@@ -1276,7 +1394,8 @@ var editor$2 = {
 		map_source: "Kaartbron",
 		map_source_label: {
 			gps: "GPS / Kaart (Device Tracker)",
-			image: "Kaartafbeelding (Afbeelding- of Camera-entiteit)"
+			image: "Kaartafbeelding (Afbeelding- of Camera-entiteit)",
+			mammotion: "Mammotion-kaart (Zones, obstakels en gemaaide banen)"
 		},
 		map_type: "Kaarttype",
 		map_type_label: {
@@ -1287,6 +1406,13 @@ var editor$2 = {
 		default_map_zoom: "Standaard zoomniveau van de kaart",
 		map_image_bg_auto: "Kaartachtergrond automatisch detecteren",
 		map_image_bg_color: "Achtergrondkleur van de kaart",
+		map_show_labels: "Zonenamen tonen",
+		map_show_path: "Gemaaide banen tonen",
+		map_rotation: "Kaartrotatie",
+		map_path_width: "Breedte van de gemaaide banen (m)",
+		zone_switches: "Zoneschakelaars om te starten (Optioneel, automatisch indien leeg)",
+		map_show_rtk: "RTK-basisstation tonen",
+		map_keep_view: "Zoom en positie onthouden",
 		map_options_title: "Kaart",
 		color_options_title: "Kleur",
 		model_options_title: "Model",
@@ -1388,7 +1514,15 @@ var map$2 = {
 	no_gps_coordinates: "Geen GPS-gegevens",
 	image_not_available: "Kaartafbeelding niet beschikbaar",
 	image_unavailable: "Kaartafbeelding niet beschikbaar",
-	image_load_error: "Laden van kaartafbeelding mislukt"
+	image_load_error: "Laden van kaartafbeelding mislukt",
+	vector_load_error: "Maaierkaart kon niet worden geladen",
+	area: "Zone",
+	vector_empty: "Geen kaartgegevens – synchroniseer de kaart in de Mammotion-app",
+	follow: "Maaier volgen",
+	mow_zone: "Maaien",
+	cancel: "Annuleren",
+	zone_not_found: "Zoneschakelaar niet gevonden",
+	not_moving: "Staat al {n} min stil"
 };
 var view$2 = {
 	mower: "Grasmaaier",
@@ -1456,7 +1590,9 @@ var editor$1 = {
 	power: {
 		battery_entity: "Encja baterii (Opcjonalne)",
 		charging_entity: "Encja ładowania (Opcjonalne, Czujnik binarny: Wł/Wył)",
-		progress_entity: "Encja postępu (Opcjonalne)"
+		progress_entity: "Encja postępu (Opcjonalne)",
+		work_zone_entity: "Bieżąca strefa (Opcjonalne, wykrywana automatycznie)",
+		error_entity: "Komunikat błędu (Opcjonalne, wykrywany automatycznie)"
 	},
 	options: {
 		default_view: "Widok domyślny",
@@ -1466,7 +1602,8 @@ var editor$1 = {
 		map_source: "Źródło mapy",
 		map_source_label: {
 			gps: "GPS / Mapa (Device Tracker)",
-			image: "Obraz mapy (Encja Obrazu lub Kamery)"
+			image: "Obraz mapy (Encja Obrazu lub Kamery)",
+			mammotion: "Mapa Mammotion (Strefy, przeszkody i skoszone pasy)"
 		},
 		map_type: "Typ mapy",
 		map_type_label: {
@@ -1477,6 +1614,13 @@ var editor$1 = {
 		default_map_zoom: "Domyślny poziom powiększenia mapy",
 		map_image_bg_auto: "Automatyczne wykrywanie tła mapy",
 		map_image_bg_color: "Kolor tła mapy",
+		map_show_labels: "Pokaż nazwy stref",
+		map_show_path: "Pokaż skoszone pasy",
+		map_rotation: "Obrót mapy",
+		map_path_width: "Szerokość skoszonych pasów (m)",
+		zone_switches: "Przełączniki stref do uruchamiania (Opcjonalne, wykrywane automatycznie)",
+		map_show_rtk: "Pokaż stację bazową RTK",
+		map_keep_view: "Zapamiętaj powiększenie i pozycję",
 		map_options_title: "Mapa",
 		color_options_title: "Kolor",
 		model_options_title: "Model",
@@ -1578,7 +1722,15 @@ var map$1 = {
 	no_gps_coordinates: "Brak danych GPS",
 	image_not_available: "Obraz mapy niedostępny",
 	image_unavailable: "Obraz mapy niedostępny",
-	image_load_error: "Nie udało się załadować obrazu mapy"
+	image_load_error: "Nie udało się załadować obrazu mapy",
+	vector_load_error: "Nie udało się załadować mapy kosiarki",
+	area: "Strefa",
+	vector_empty: "Brak danych mapy – zsynchronizuj mapę w aplikacji Mammotion",
+	follow: "Śledź kosiarkę",
+	mow_zone: "Koś",
+	cancel: "Anuluj",
+	zone_not_found: "Nie znaleziono przełącznika strefy",
+	not_moving: "Stoi od {n} min"
 };
 var view$1 = {
 	mower: "Kosiarka",
@@ -1646,7 +1798,9 @@ var editor = {
 	power: {
 		battery_entity: "Batterienhet (Valfritt)",
 		charging_entity: "Laddningsenhet (Valfritt, Binär sensor: På/Av)",
-		progress_entity: "Framstegsenhet (Valfritt)"
+		progress_entity: "Framstegsenhet (Valfritt)",
+		work_zone_entity: "Aktuell zon (Valfritt, identifieras automatiskt)",
+		error_entity: "Felmeddelande (Valfritt, identifieras automatiskt)"
 	},
 	options: {
 		default_view: "Standardvy",
@@ -1656,7 +1810,8 @@ var editor = {
 		map_source: "Kartkälla",
 		map_source_label: {
 			gps: "GPS / Karta (Device Tracker)",
-			image: "Kartbild (Bild- eller Kameraenhet)"
+			image: "Kartbild (Bild- eller Kameraenhet)",
+			mammotion: "Mammotion-karta (Zoner, hinder och klippta stråk)"
 		},
 		map_type: "Karttyp",
 		map_type_label: {
@@ -1667,6 +1822,13 @@ var editor = {
 		default_map_zoom: "Standard zoomnivå för kartan",
 		map_image_bg_auto: "Identifiera kartbakgrund automatiskt",
 		map_image_bg_color: "Kartans bakgrundsfärg",
+		map_show_labels: "Visa zonnamn",
+		map_show_path: "Visa klippta stråk",
+		map_rotation: "Kartrotation",
+		map_path_width: "Bredd på klippta stråk (m)",
+		zone_switches: "Zonbrytare för start (Valfritt, identifieras automatiskt)",
+		map_show_rtk: "Visa RTK-basstation",
+		map_keep_view: "Kom ihåg zoom och position",
 		map_options_title: "Karta",
 		color_options_title: "Färg",
 		model_options_title: "Modell",
@@ -1768,7 +1930,15 @@ var map = {
 	no_gps_coordinates: "Ingen GPS-data",
 	image_not_available: "Kartbild ej tillgänglig",
 	image_unavailable: "Kartbild ej tillgänglig",
-	image_load_error: "Det gick inte att ladda kartbilden"
+	image_load_error: "Det gick inte att ladda kartbilden",
+	vector_load_error: "Det gick inte att ladda klipparens karta",
+	area: "Zon",
+	vector_empty: "Inga kartdata – synkronisera kartan i Mammotion-appen",
+	follow: "Följ klipparen",
+	mow_zone: "Klipp",
+	cancel: "Avbryt",
+	zone_not_found: "Zonbrytaren hittades inte",
+	not_moving: "Står still sedan {n} min"
 };
 var view = {
 	mower: "Gräsklippare",
@@ -3115,6 +3285,260 @@ const compactLawnMowerCardStyles = i$3 `
     height: 100%;
   }
 
+  /* Vector map (Mammotion GeoJSON) */
+  clm-vector-map {
+    display: contents;
+  }
+
+  .map-container.pannable.vector {
+    background-color: var(--clm-vm-bg, var(--secondary-background-color, #e7e9e4));
+  }
+
+  .vm-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    /* metres per screen pixel at the current zoom level */
+    --vm-px: calc(1 / (var(--clm-ppm, 20) * var(--clm-zoom, 1)));
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .vm-svg path,
+  .vm-svg circle {
+    fill: none;
+  }
+
+  .vm-fixed {
+    transform: scale(var(--vm-px));
+  }
+
+  .vm-svg path.vm-area {
+    fill: var(--clm-vm-area, #46be62);
+  }
+
+  .vm-svg path.vm-area-edge {
+    stroke: var(--clm-vm-area-edge, #2e8b3e);
+    stroke-width: calc(2px * var(--vm-px));
+  }
+
+  /* No-go zones are cut out of the lawn like in the Mammotion app */
+  .vm-svg path.vm-obstacle {
+    fill: var(--clm-vm-obstacle, var(--card-background-color, #fff));
+    stroke: var(--clm-vm-area-edge, #2e8b3e);
+    stroke-width: calc(2px * var(--vm-px));
+  }
+
+  .vm-svg path.vm-dump {
+    fill: rgba(18, 184, 134, 0.45);
+    stroke: #0ca678;
+    stroke-width: calc(1px * var(--vm-px));
+  }
+
+  .vm-svg path.vm-other {
+    fill: rgba(134, 142, 150, 0.25);
+    stroke: #868e96;
+    stroke-width: calc(1px * var(--vm-px));
+  }
+
+  .vm-svg path.vm-wall {
+    stroke: var(--clm-vm-wall, #f59f00);
+    stroke-width: calc(3.5px * var(--vm-px));
+  }
+
+  .vm-svg path.vm-channel {
+    stroke: var(--clm-vm-channel, #a8cf92);
+    stroke-width: calc(6px * var(--vm-px));
+  }
+
+  .vm-svg path.vm-channel-center {
+    stroke: var(--clm-vm-area-edge, #2e8b3e);
+    stroke-width: calc(1px * var(--vm-px));
+    stroke-dasharray: calc(3px * var(--vm-px)) calc(3px * var(--vm-px));
+  }
+
+  .vm-svg path.vm-corridor {
+    stroke: #1c7ed6;
+    stroke-width: calc(3px * var(--vm-px));
+  }
+
+  .vm-svg path.vm-pattern {
+    stroke: #7048e8;
+    stroke-width: calc(1.5px * var(--vm-px));
+  }
+
+  /* Mown lanes: the driven path, as wide as the cutting width (at least 2px on screen) */
+  .vm-svg path.vm-trail {
+    stroke: var(--clm-vm-mown, #8fe07f);
+    stroke-width: max(var(--vm-trail-width, 0.2px), calc(2px * var(--vm-px)));
+  }
+
+  .vm-svg circle.vm-dot {
+    fill: #1c7ed6;
+  }
+
+  .vm-svg circle.vm-station-body {
+    fill: #fff;
+    stroke: rgba(0, 0, 0, 0.25);
+    stroke-width: 1px;
+  }
+
+  .vm-svg path.vm-station-icon {
+    fill: #5a4eb5;
+  }
+
+  /* Zone label: name and size, the zone being mown gets a pill and its progress */
+  .vm-label text {
+    fill: #fff;
+    stroke: rgba(0, 0, 0, 0.55);
+    stroke-width: 3px;
+    paint-order: stroke;
+    text-anchor: middle;
+    font-family: var(--ha-font-family-body, var(--paper-font-body1_-_font-family, sans-serif));
+    pointer-events: none;
+  }
+
+  .vm-label .vm-label-name {
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .vm-label .vm-label-sub {
+    font-size: 9px;
+    opacity: 0.9;
+  }
+
+  .vm-label rect.vm-label-pill {
+    fill: rgba(255, 255, 255, 0.95);
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.25));
+  }
+
+  .vm-label.active .vm-label-name {
+    fill: #1f2328;
+    stroke: none;
+  }
+
+  .vm-label.active .vm-label-sub {
+    font-weight: 600;
+    opacity: 1;
+  }
+
+  /* Smooth movement between position updates */
+  .vm-mower {
+    transition: transform 1.2s linear;
+  }
+
+  .vm-mower-rotate {
+    transition: transform 0.6s ease-out;
+  }
+
+  .vm-mower.jump,
+  .vm-mower.jump .vm-mower-rotate {
+    transition: none;
+  }
+
+  /* Pulse while mowing, faster and coloured when there is an alert */
+  .vm-svg circle.vm-mower-pulse {
+    fill: var(--primary-color);
+    opacity: 0;
+  }
+
+  .vm-mower.active circle.vm-mower-pulse {
+    animation: vm-pulse 2s ease-out infinite;
+  }
+
+  .vm-mower.alert-error circle.vm-mower-pulse,
+  .vm-mower.alert-warning circle.vm-mower-pulse {
+    animation: vm-pulse 1.4s ease-out infinite;
+  }
+
+  .vm-mower.alert-error circle.vm-mower-pulse {
+    fill: var(--error-color, #db4437);
+  }
+
+  .vm-mower.alert-warning circle.vm-mower-pulse {
+    fill: var(--warning-color, #ffa600);
+  }
+
+  .vm-svg circle.vm-mower-alert-ring {
+    stroke-width: 2.5px;
+  }
+
+  .alert-error circle.vm-mower-alert-ring {
+    stroke: var(--error-color, #db4437);
+  }
+
+  .alert-warning circle.vm-mower-alert-ring {
+    stroke: var(--warning-color, #ffa600);
+  }
+
+  .vm-alert-error rect {
+    fill: var(--error-color, #db4437);
+  }
+
+  .vm-alert-warning rect {
+    fill: var(--warning-color, #ffa600);
+  }
+
+  .vm-alert text {
+    fill: #fff;
+    font-size: 10px;
+    font-weight: 600;
+    text-anchor: middle;
+    font-family: var(--ha-font-family-body, var(--paper-font-body1_-_font-family, sans-serif));
+  }
+
+  /* Mower seen from above, like in the Mammotion app */
+  .vm-svg rect.vm-mower-body {
+    fill: #fff;
+    stroke: #3a3f44;
+    stroke-width: 1.2px;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
+  }
+
+  .vm-svg rect.vm-mower-shell {
+    fill: #3a3f44;
+  }
+
+  .vm-svg rect.vm-mower-wheel {
+    fill: #1f2328;
+  }
+
+  .vm-svg circle.vm-mower-front {
+    fill: #e03131;
+  }
+
+  .vm-svg path.vm-mower-arrow {
+    fill: #e03131;
+  }
+
+  /* Charging station like in the Mammotion app */
+  .vm-svg rect.vm-dock-body {
+    fill: #d4d8dc;
+    stroke: rgba(0, 0, 0, 0.25);
+    stroke-width: 1px;
+  }
+
+  .vm-svg circle.vm-dock-badge {
+    fill: #1f2328;
+  }
+
+  .vm-svg path.vm-dock-bolt {
+    fill: #fff;
+  }
+
+  @keyframes vm-pulse {
+    0% {
+      opacity: 0.45;
+      transform: scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(2.2);
+    }
+  }
+
   .mower-marker {
     position: absolute;
     top: 50%;
@@ -3142,6 +3566,7 @@ const compactLawnMowerCardStyles = i$3 `
     position: absolute;
     bottom: 8px;
     left: 8px;
+    z-index: 10;
     display: flex;
     align-items: flex-end;
     gap: 8px;
@@ -3181,6 +3606,59 @@ const compactLawnMowerCardStyles = i$3 `
     will-change: background-color, box-shadow;
   }
 
+  .vm-zone-dialog {
+    position: absolute;
+    left: 50%;
+    bottom: 56px;
+    transform: translateX(-50%);
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 8px 8px 14px;
+    max-width: calc(100% - 24px);
+    box-sizing: border-box;
+    /* Card colour as frosted glass, so it works on light and dark themes */
+    background: color-mix(in srgb, var(--card-background-color, #fff) 85%, transparent);
+    backdrop-filter: blur(20px) saturate(180%);
+    border-radius: 14px;
+    box-shadow: var(--badge-box-shadow);
+    color: var(--primary-text-color);
+    font-size: 13px;
+  }
+
+  .vm-zone-dialog .vm-zone-name {
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .vm-zone-dialog button {
+    border: none;
+    border-radius: 10px;
+    padding: 6px 12px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .vm-zone-dialog .vm-zone-start {
+    background: var(--primary-color);
+    color: #fff;
+  }
+
+  .vm-zone-dialog .vm-zone-cancel {
+    background: color-mix(in srgb, var(--primary-text-color) 12%, transparent);
+    color: inherit;
+  }
+
+  .map-control-button.active {
+    background: color-mix(in srgb, var(--toggle-active-color, var(--primary-color)) 88%, transparent);
+    color: white;
+  }
+
   /* Touch screens keep :hover on the last tapped element, so the hover look is for mice only */
   @media (hover: hover) {
     .map-control-button:hover {
@@ -3194,11 +3672,6 @@ const compactLawnMowerCardStyles = i$3 `
 
   .map-control-button:active {
     transform: scale(0.95);
-  }
-
-  .map-control-button ha-icon {
-    transition: transform 0.15s ease-out;
-    will-change: transform;
   }
 
   .view-toggle-button,
@@ -4816,6 +5289,494 @@ const editorStyles = i$3 `
   }
 `;
 
+// Material Design Icons (Pictogrammers, Apache-2.0)
+const ICON_RTK = 'M4.93,4.93C3.12,6.74 2,9.24 2,12C2,14.76 3.12,17.26 4.93,19.07L6.34,17.66C4.89,16.22 4,14.22 4,12C4,9.79 4.89,7.78 6.34,6.34L4.93,4.93M19.07,4.93L17.66,6.34C19.11,7.78 20,9.79 20,12C20,14.22 19.11,16.22 17.66,17.66L19.07,19.07C20.88,17.26 22,14.76 22,12C22,9.24 20.88,6.74 19.07,4.93M7.76,7.76C6.67,8.85 6,10.35 6,12C6,13.65 6.67,15.15 7.76,16.24L9.17,14.83C8.45,14.11 8,13.11 8,12C8,10.89 8.45,9.89 9.17,9.17L7.76,7.76M16.24,7.76L14.83,9.17C15.55,9.89 16,10.89 16,12C16,13.11 15.55,14.11 14.83,14.83L16.24,16.24C17.33,15.15 18,13.65 18,12C18,10.35 17.33,8.85 16.24,7.76M12,10A2,2 0 0,0 10,12A2,2 0 0,0 12,14A2,2 0 0,0 14,12A2,2 0 0,0 12,10Z';
+const VIEW_PADDING_RATIO = 0.03;
+const VIEW_PADDING_MIN = 0.4;
+const OBSTACLE_TYPES = new Set(['obstacle', 'visual_obstacle_zone', 'visual_safety_zone']);
+const MAMMOTION_DOMAIN = 'mammotion';
+// Kept while the card is alive, so switching views does not reload the map
+const baseCache = new Map();
+const getCachedBase = (entityId) => baseCache.get(entityId);
+const setCachedBase = (entityId, base) => {
+    baseCache.set(entityId, { base, at: Date.now() });
+};
+const normalizeCollection = (value) => {
+    if (!value || typeof value !== 'object')
+        return null;
+    const obj = value;
+    if (obj.type === 'FeatureCollection' && Array.isArray(obj.features)) {
+        return { type: 'FeatureCollection', features: obj.features.filter((f) => f && f.geometry) };
+    }
+    if (obj.type === 'Feature' && obj.geometry) {
+        return { type: 'FeatureCollection', features: [obj] };
+    }
+    return null;
+};
+const fetchGeoJson = async (hass, service, entityId) => {
+    const result = await hass.callWS({
+        type: 'call_service',
+        domain: MAMMOTION_DOMAIN,
+        service,
+        service_data: { entity_id: entityId },
+        return_response: true,
+    });
+    return normalizeCollection(result?.response);
+};
+const entityRegistry = (hass) => hass.entities;
+// The registry object is replaced when it changes, so results are kept per registry object
+const siblingCache = new WeakMap();
+const siblingEntities = (hass, entityId, domain) => {
+    const registry = entityRegistry(hass);
+    const deviceId = registry?.[entityId]?.device_id;
+    if (!registry || !deviceId)
+        return [];
+    let cache = siblingCache.get(registry);
+    if (!cache)
+        siblingCache.set(registry, (cache = new Map()));
+    const key = `${deviceId}|${domain}`;
+    let found = cache.get(key);
+    if (!found) {
+        found = Object.entries(registry).filter(([id, entry]) => id.startsWith(`${domain}.`) && entry.device_id === deviceId);
+        cache.set(key, found);
+    }
+    return found;
+};
+const isMammotionEntity = (hass, entityId) => !!hass && !!entityId && entityRegistry(hass)?.[entityId]?.platform === MAMMOTION_DOMAIN;
+const findSiblingSensor = (hass, entityId, key) => siblingEntities(hass, entityId, 'sensor').find(([, entry]) => entry.translation_key === key)?.[0];
+const findSiblingTracker = (hass, entityId) => siblingEntities(hass, entityId, 'device_tracker')[0]?.[0];
+const fmt = (n) => (Math.round(n * 100) / 100).toString();
+const toPath = (points, closed) => {
+    if (points.length === 0)
+        return '';
+    let d = `M${fmt(points[0][0])} ${fmt(points[0][1])}`;
+    for (let i = 1; i < points.length; i++) {
+        d += `L${fmt(points[i][0])} ${fmt(points[i][1])}`;
+    }
+    return closed ? `${d}Z` : d;
+};
+const displayZoneName = (name, areaWord) => {
+    const match = areaWord ? /^area\s*(\d+)$/i.exec(name.trim()) : null;
+    return match ? `${areaWord} ${match[1]}` : name;
+};
+const ringArea = (ring) => {
+    let a = 0;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+        a += ring[j][0] * ring[i][1] - ring[i][0] * ring[j][1];
+    }
+    return a / 2;
+};
+const ringCentroid = (ring) => {
+    const a = ringArea(ring);
+    if (Math.abs(a) < 1e-9) {
+        const sx = ring.reduce((s, p) => s + p[0], 0);
+        const sy = ring.reduce((s, p) => s + p[1], 0);
+        return [sx / ring.length, sy / ring.length];
+    }
+    let cx = 0;
+    let cy = 0;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+        const f = ring[j][0] * ring[i][1] - ring[i][0] * ring[j][1];
+        cx += (ring[j][0] + ring[i][0]) * f;
+        cy += (ring[j][1] + ring[i][1]) * f;
+    }
+    return [cx / (6 * a), cy / (6 * a)];
+};
+const pointInRing = (p, ring) => {
+    let inside = false;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+        const [xi, yi] = ring[i];
+        const [xj, yj] = ring[j];
+        if (yi > p[1] !== yj > p[1] && p[0] < ((xj - xi) * (p[1] - yi)) / (yj - yi) + xi) {
+            inside = !inside;
+        }
+    }
+    return inside;
+};
+// The centroid of a concave zone can lie outside it, then the middle of the widest span through it is used
+const labelPoint = (ring) => {
+    const c = ringCentroid(ring);
+    if (pointInRing(c, ring))
+        return c;
+    const y = c[1];
+    const xs = [];
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+        const [xi, yi] = ring[i];
+        const [xj, yj] = ring[j];
+        if (yi > y !== yj > y) {
+            xs.push(xi + ((y - yi) * (xj - xi)) / (yj - yi));
+        }
+    }
+    xs.sort((a, b) => a - b);
+    let best = c;
+    let bestWidth = -1;
+    for (let i = 0; i + 1 < xs.length; i += 2) {
+        const width = xs[i + 1] - xs[i];
+        if (width > bestWidth) {
+            bestWidth = width;
+            best = [(xs[i] + xs[i + 1]) / 2, y];
+        }
+    }
+    return best;
+};
+const extendBounds = (b, p) => {
+    if (!b)
+        return { minX: p[0], minY: p[1], maxX: p[0], maxY: p[1] };
+    return {
+        minX: Math.min(b.minX, p[0]),
+        minY: Math.min(b.minY, p[1]),
+        maxX: Math.max(b.maxX, p[0]),
+        maxY: Math.max(b.maxY, p[1]),
+    };
+};
+const explode = (geometry, out = { polygons: [], lines: [], points: [] }) => {
+    if (!geometry)
+        return out;
+    const c = geometry.coordinates;
+    switch (geometry.type) {
+        case 'Point':
+            out.points.push(c);
+            break;
+        case 'MultiPoint':
+            out.points.push(...c);
+            break;
+        case 'LineString':
+            out.lines.push(c);
+            break;
+        case 'MultiLineString':
+            out.lines.push(...c);
+            break;
+        case 'Polygon':
+            out.polygons.push(c);
+            break;
+        case 'MultiPolygon':
+            out.polygons.push(...c);
+            break;
+        case 'GeometryCollection':
+            (geometry.geometries ?? []).forEach(g => explode(g, out));
+            break;
+    }
+    return out;
+};
+const featureType = (f) => String(f.properties?.type_name ?? '').toLowerCase();
+const featureTitle = (f) => String(f.properties?.Name ?? f.properties?.title ?? f.properties?.name ?? '');
+// Projects the GeoJSON once, rendering only places it in the view
+class VectorMapModel {
+    constructor(layers, rotation) {
+        this.layers = layers;
+        this.rotation = rotation;
+        this.areas = [];
+        this.zones = [];
+        this.obstacles = [];
+        this.dumps = [];
+        this.patterns = [];
+        this.others = [];
+        this.channels = [];
+        this.corridors = [];
+        this.walls = [];
+        this.labels = [];
+        this.markers = [];
+        this.trail = '';
+        this.trailHead = '';
+        this.bounds = null;
+        this._clipId = `vm-clip-${Math.random().toString(36).slice(2, 9)}`;
+        const origin = VectorMapModel._origin(layers);
+        this._lat0 = origin[1];
+        this._lon0 = origin[0];
+        this._kx = METERS_PER_DEG_LON * Math.cos((this._lat0 * Math.PI) / 180);
+        const rad = ((rotation || 0) * Math.PI) / 180;
+        this._cos = Math.cos(rad);
+        this._sin = Math.sin(rad);
+        for (const f of layers.base?.features ?? [])
+            this._addBaseFeature(f);
+        this._addTrail(layers.trail);
+    }
+    // x east / y south, rotated clockwise by `rotation`
+    project(lon, lat) {
+        const x = (lon - this._lon0) * this._kx;
+        const y = -(lat - this._lat0) * METERS_PER_DEG_LAT;
+        return [x * this._cos - y * this._sin, x * this._sin + y * this._cos];
+    }
+    static _origin(layers) {
+        let minLon = Infinity;
+        let minLat = Infinity;
+        let maxLon = -Infinity;
+        let maxLat = -Infinity;
+        const visit = (c) => {
+            if (typeof c?.[0] === 'number' && typeof c?.[1] === 'number') {
+                minLon = Math.min(minLon, c[0]);
+                maxLon = Math.max(maxLon, c[0]);
+                minLat = Math.min(minLat, c[1]);
+                maxLat = Math.max(maxLat, c[1]);
+            }
+            else if (Array.isArray(c)) {
+                c.forEach(visit);
+            }
+        };
+        for (const f of layers.base?.features ?? []) {
+            const parts = explode(f.geometry);
+            visit(parts.polygons);
+            visit(parts.lines);
+            visit(parts.points);
+        }
+        return Number.isFinite(minLon) ? [(minLon + maxLon) / 2, (minLat + maxLat) / 2] : [0, 0];
+    }
+    _projectAll(coords) {
+        return coords.filter(c => Number.isFinite(c?.[0]) && Number.isFinite(c?.[1])).map(c => this.project(c[0], c[1]));
+    }
+    _track(points) {
+        for (const p of points)
+            this.bounds = extendBounds(this.bounds, p);
+    }
+    _addBaseFeature(f) {
+        const type = featureType(f);
+        const title = featureTitle(f);
+        const parts = explode(f.geometry);
+        for (const polygon of parts.polygons) {
+            const rings = polygon.map(r => this._projectAll(r)).filter(r => r.length >= 3);
+            if (!rings.length)
+                continue;
+            this._track(rings[0]);
+            const d = rings.map(r => toPath(r, true)).join('');
+            if (type === 'area') {
+                this.areas.push({ d, title });
+                const area = Number(f.properties?.area);
+                const hash = Number(f.properties?.hash);
+                this.zones.push({ name: title, hash: Number.isFinite(hash) ? hash : null, area, rings });
+                const [x, y] = labelPoint(rings[0]);
+                this.labels.push({ x, y, name: title, sub: area > 0 ? `${Math.round(area)} m²` : '' });
+            }
+            else if (OBSTACLE_TYPES.has(type)) {
+                this.obstacles.push({ d, title });
+            }
+            else if (type === 'dump') {
+                this.dumps.push({ d, title });
+            }
+            else if (type === 'svg') {
+                this.patterns.push({ d, title });
+            }
+            else {
+                this.others.push({ d, title });
+            }
+        }
+        for (const line of parts.lines) {
+            const points = this._projectAll(line);
+            if (points.length < 2)
+                continue;
+            this._track(points);
+            const d = toPath(points, false);
+            if (type === 'virtual_wall')
+                this.walls.push(d);
+            else if (type === 'path')
+                this.channels.push(d);
+            else if (type === 'corridor_line')
+                this.corridors.push(d);
+            else if (type === 'svg')
+                this.patterns.push({ d, title });
+            else
+                this.others.push({ d, title });
+        }
+        for (const point of parts.points) {
+            if (!Number.isFinite(point?.[0]) || !Number.isFinite(point?.[1]))
+                continue;
+            const [x, y] = this.project(point[0], point[1]);
+            this._track([[x, y]]);
+            const icon = String(f.properties?.iconImage ?? '').toLowerCase();
+            const lower = title.toLowerCase();
+            let kind = 'dot';
+            if (lower.includes('rtk') || icon.includes('rtk'))
+                kind = 'rtk';
+            else if (lower === 'dock' || icon.includes('recharge'))
+                kind = 'dock';
+            this.markers.push({ kind, x, y, title });
+        }
+    }
+    _addTrail(trail) {
+        if (!trail)
+            return;
+        const toLine = (line) => {
+            const points = this._projectAll(line);
+            if (!points.length)
+                return '';
+            // A single position is drawn as a dot: zero-length segment with round caps
+            return toPath(points.length === 1 ? [points[0], points[0]] : points, false);
+        };
+        this.trail = trail.lines.map(toLine).join('');
+        this.trailHead = trail.head.length >= 2 ? toLine(trail.head) : '';
+    }
+    viewBox(width, height, insets = { top: 0, right: 0, bottom: 0, left: 0 }) {
+        const b = this.bounds ?? { minX: -10, minY: -10, maxX: 10, maxY: 10 };
+        let w = Math.max(b.maxX - b.minX, 1);
+        let h = Math.max(b.maxY - b.minY, 1);
+        const pad = Math.max(VIEW_PADDING_MIN, Math.max(w, h) * VIEW_PADDING_RATIO);
+        w += pad * 2;
+        h += pad * 2;
+        const cx = (b.minX + b.maxX) / 2;
+        const cy = (b.minY + b.maxY) / 2;
+        if (!(width > 0 && height > 0)) {
+            return { x: cx - w / 2, y: cy - h / 2, w, h };
+        }
+        // Fit the map into the free area between badges and buttons, but never shrink it below half the card
+        const top = Math.min(insets.top, height * 0.25);
+        const bottom = Math.min(insets.bottom, height * 0.25);
+        const left = Math.min(insets.left, width * 0.25);
+        const right = Math.min(insets.right, width * 0.25);
+        const innerW = width - left - right;
+        const innerH = height - top - bottom;
+        const ppm = Math.min(innerW / w, innerH / h);
+        return {
+            x: cx - (left + innerW / 2) / ppm,
+            y: cy - (top + innerH / 2) / ppm,
+            w: width / ppm,
+            h: height / ppm,
+        };
+    }
+    mowerPoint(mower, docked) {
+        const dock = docked ? this.markers.find(m => m.kind === 'dock') : undefined;
+        if (dock)
+            return [dock.x, dock.y];
+        return mower ? this.project(mower.lon, mower.lat) : null;
+    }
+    zoneAt(point) {
+        return this.zones.find(z => pointInRing(point, z.rings[0]) && !z.rings.slice(1).some(r => pointInRing(point, r)));
+    }
+    // Pixels in the unzoomed view, the pan/zoom transform is applied on top
+    fromScreen(px, width, height, insets) {
+        const vb = this.viewBox(width, height, insets);
+        return [vb.x + (px[0] / width) * vb.w, vb.y + (px[1] / height) * vb.h];
+    }
+    toScreen(point, width, height, insets) {
+        const vb = this.viewBox(width, height, insets);
+        return [((point[0] - vb.x) / vb.w) * width, ((point[1] - vb.y) / vb.h) * height];
+    }
+    render(options) {
+        const vb = this.viewBox(options.width, options.height, options.insets);
+        const ppm = options.width > 0 ? options.width / vb.w : 20;
+        // While docked the mower is drawn on the dock instead of its last reported position
+        const dock = options.mowerDocked ? this.markers.find(m => m.kind === 'dock') : undefined;
+        const mower = this.mowerPoint(options.mower, options.mowerDocked);
+        // Heading is clockwise from north, the map itself may be rotated
+        const heading = (options.mowerHeading ?? 0) + (this.rotation || 0);
+        const activeZone = options.activeZone?.trim().toLowerCase();
+        const singleZone = this.labels.length === 1;
+        return b `
+      <svg
+        class="vm-svg"
+        viewBox="${fmt(vb.x)} ${fmt(vb.y)} ${fmt(vb.w)} ${fmt(vb.h)}"
+        preserveAspectRatio="xMidYMid meet"
+        style="--clm-ppm: ${ppm};"
+        role="img"
+      >
+        <defs>
+          <clipPath id=${this._clipId}>${this.areas.map(a => b `<path d=${a.d}></path>`)}</clipPath>
+        </defs>
+        ${this.areas.map(a => b `<path class="vm-area" d=${a.d}><title>${a.title}</title></path>`)}
+        ${this.dumps.map(a => b `<path class="vm-dump" d=${a.d}></path>`)}
+        ${this.others.map(a => b `<path class="vm-other" d=${a.d}></path>`)}
+        ${this.channels.length
+            ? b `<path class="vm-channel" d=${this.channels.join('')}></path>
+              <path class="vm-channel-center" d=${this.channels.join('')}></path>`
+            : E}
+        ${this.patterns.map(a => b `<path class="vm-pattern" d=${a.d}></path>`)}
+        ${this.corridors.length ? b `<path class="vm-corridor" d=${this.corridors.join('')}></path>` : E}
+        ${options.showPath && (this.trail || this.trailHead)
+            ? b `<g class="vm-trail-layer" clip-path="url(#${this._clipId})" style="--vm-trail-width: ${fmt(options.pathWidth ?? 0.2)}px">
+              ${this.trail ? b `<path class="vm-trail" d=${this.trail}></path>` : E}
+              ${this.trailHead ? b `<path class="vm-trail vm-trail-head" d=${this.trailHead}></path>` : E}
+            </g>`
+            : E}
+        ${this.areas.map(a => b `<path class="vm-area-edge" d=${a.d}></path>`)}
+        ${this.obstacles.map(o => b `<path class="vm-obstacle" d=${o.d}><title>${o.title}</title></path>`)}
+        ${this.walls.length ? b `<path class="vm-wall" d=${this.walls.join('')}></path>` : E}
+        ${this.markers.filter(m => m !== dock && (options.showRtk || m.kind !== 'rtk')).map(m => this._renderMarker(m))}
+        ${options.showLabels
+            ? this.labels
+                .filter(l => l.name)
+                .map(l => {
+                const active = options.activeProgress !== null &&
+                    options.activeProgress !== undefined &&
+                    (singleZone || (!!activeZone && l.name.trim().toLowerCase() === activeZone));
+                const sub = active ? [l.sub, `${options.activeProgress} %`].filter(Boolean).join(' · ') : l.sub;
+                const name = displayZoneName(l.name, options.areaWord);
+                // The zone being mown gets a pill like in the Mammotion app, the others plain text
+                const width = Math.round(16 + name.length * 6.6);
+                return b `
+                    <g class="vm-label ${active ? 'active' : ''}" transform="translate(${fmt(l.x)} ${fmt(l.y)})">
+                      <g class="vm-fixed">
+                        ${active
+                    ? b `<rect class="vm-label-pill" x=${-width / 2} y="-10" width=${width} height="20" rx="6"></rect>`
+                    : E}
+                        <text class="vm-label-name" y=${active ? 4 : sub ? -2 : 4}>${name}</text>
+                        ${sub ? b `<text class="vm-label-sub" y=${active ? 22 : 11}>${sub}</text>` : E}
+                      </g>
+                    </g>
+                  `;
+            })
+            : E}
+        ${mower
+            ? b `
+              <g
+                class="vm-mower ${options.mowerActive ? 'active' : ''} ${options.mowerJump ? 'jump' : ''} ${options.mowerAlert ? `alert-${options.mowerAlert.level}` : ''}"
+                style="transform: translate(${fmt(mower[0])}px, ${fmt(mower[1])}px)"
+              >
+                <g class="vm-fixed">
+                  <circle class="vm-mower-pulse" r="15"></circle>
+                  ${options.mowerAlert ? b `<circle class="vm-mower-alert-ring" r="17"></circle>` : E}
+                  <g class="vm-mower-rotate" style="transform: rotate(${fmt(heading)}deg)">
+                    <rect class="vm-mower-wheel" x="-11.5" y="-10" width="4" height="7" rx="1.5"></rect>
+                    <rect class="vm-mower-wheel" x="7.5" y="-10" width="4" height="7" rx="1.5"></rect>
+                    <rect class="vm-mower-wheel" x="-11.5" y="4" width="4" height="7" rx="1.5"></rect>
+                    <rect class="vm-mower-wheel" x="7.5" y="4" width="4" height="7" rx="1.5"></rect>
+                    <rect class="vm-mower-body" x="-8.5" y="-13" width="17" height="26" rx="6"></rect>
+                    <rect class="vm-mower-shell" x="-5" y="-5" width="10" height="13" rx="3"></rect>
+                    <circle class="vm-mower-front" cx="0" cy="-9.5" r="2"></circle>
+                    <path class="vm-mower-arrow" d="M0 -20L4.5 -15H-4.5Z"></path>
+                  </g>
+                  ${options.mowerAlert ? this._renderAlert(options.mowerAlert) : E}
+                </g>
+              </g>
+            `
+            : E}
+      </svg>
+    `;
+    }
+    _renderAlert(alert) {
+        const width = Math.min(220, alert.text.length * 6.2 + 16);
+        return b `
+      <g class="vm-alert vm-alert-${alert.level}" transform="translate(0 -26)">
+        <rect x=${-width / 2} y="-11" width=${width} height="20" rx="10"></rect>
+        <text y="3">${alert.text}</text>
+      </g>
+    `;
+    }
+    _renderMarker(m) {
+        if (m.kind === 'dot') {
+            return b `<g transform="translate(${fmt(m.x)} ${fmt(m.y)})"><circle class="vm-dot vm-fixed" r="3"></circle></g>`;
+        }
+        if (m.kind === 'dock') {
+            return b `
+        <g class="vm-station vm-dock" transform="translate(${fmt(m.x)} ${fmt(m.y)})">
+          <g class="vm-fixed">
+            <title>${m.title}</title>
+            <rect class="vm-dock-body" x="-9" y="-12" width="18" height="24" rx="4"></rect>
+            <circle class="vm-dock-badge" r="7"></circle>
+            <path class="vm-dock-bolt" d="M1 -5L-3.5 1H0L-1 5L3.5 -1H0Z"></path>
+          </g>
+        </g>
+      `;
+        }
+        return b `
+      <g class="vm-station vm-${m.kind}" transform="translate(${fmt(m.x)} ${fmt(m.y)})">
+        <g class="vm-fixed">
+          <title>${m.title}</title>
+          <circle class="vm-station-body" r="10"></circle>
+          <path class="vm-station-icon" transform="translate(-7 -7) scale(0.5833)" d=${ICON_RTK}></path>
+        </g>
+      </g>
+    `;
+    }
+}
+
 let CompactLawnMowerCardEditor = class CompactLawnMowerCardEditor extends i {
     constructor() {
         super(...arguments);
@@ -4870,6 +5831,8 @@ let CompactLawnMowerCardEditor = class CompactLawnMowerCardEditor extends i {
             { name: 'progress_entity', selector: { entity: { domain: 'sensor' } }, required: false },
             { name: 'battery_entity', selector: { entity: { domain: 'sensor', device_class: 'battery' } }, required: false },
             { name: 'charging_entity', selector: { entity: { domain: ['binary_sensor', 'sensor'] } }, required: false },
+            { name: 'work_zone_entity', selector: { entity: { domain: 'sensor' } }, required: false },
+            { name: 'error_entity', selector: { entity: { domain: 'sensor' } }, required: false },
         ];
         this._colorOptionsSchema = [
             { name: 'sky_color_top', selector: { color_rgb: {} } },
@@ -4972,8 +5935,15 @@ let CompactLawnMowerCardEditor = class CompactLawnMowerCardEditor extends i {
                 newConfig.map_image_bg_color = detected;
             }
         }
-        const hadAnyMapSource = !!(this.config.map_entity || this.config.map_image_entity);
-        const hasAnyMapSourceNow = !!(newConfig.map_entity || newConfig.map_image_entity);
+        if (newConfig.map_source === 'mammotion' && !isMammotionEntity(this.hass, newConfig.entity)) {
+            delete newConfig.map_source;
+        }
+        const hadAnyMapSource = !!(this.config.map_entity ||
+            this.config.map_image_entity ||
+            this.config.map_source === 'mammotion');
+        const hasAnyMapSourceNow = !!(newConfig.map_entity ||
+            newConfig.map_image_entity ||
+            newConfig.map_source === 'mammotion');
         if (!hadAnyMapSource && hasAnyMapSourceNow) {
             newConfig.enable_map = true;
         }
@@ -4983,11 +5953,13 @@ let CompactLawnMowerCardEditor = class CompactLawnMowerCardEditor extends i {
                 newConfig.default_view = 'mower';
             }
         }
-        if (this.config.map_entity && !newConfig.map_entity && newConfig.map_image_entity) {
-            newConfig.map_source = 'image';
-        }
-        if (this.config.map_image_entity && !newConfig.map_image_entity && newConfig.map_entity) {
-            newConfig.map_source = 'gps';
+        if (newConfig.map_source !== 'mammotion') {
+            if (this.config.map_entity && !newConfig.map_entity && newConfig.map_image_entity) {
+                newConfig.map_source = 'image';
+            }
+            if (this.config.map_image_entity && !newConfig.map_image_entity && newConfig.map_entity) {
+                newConfig.map_source = 'gps';
+            }
         }
         if (newConfig.enable_map === false && newConfig.default_view === 'map') {
             newConfig.default_view = 'mower';
@@ -5855,7 +6827,7 @@ let CompactLawnMowerCardEditor = class CompactLawnMowerCardEditor extends i {
         if (this.config.camera_entity) {
             defaultViewOptions.push({ value: 'camera', label: localize('view.camera', { hass: this.hass }) });
         }
-        if (this.config.map_entity || this.config.map_image_entity) {
+        if (this.config.map_entity || this.config.map_image_entity || this.config.map_source === 'mammotion') {
             defaultViewOptions.push({ value: 'map', label: localize('view.map', { hass: this.hass }) });
         }
         return [
@@ -5873,14 +6845,22 @@ let CompactLawnMowerCardEditor = class CompactLawnMowerCardEditor extends i {
     get _mapOptionsSchema() {
         const hasMapEntity = !!this.config.map_entity;
         const hasImageEntity = !!this.config.map_image_entity;
-        const hasAnyMapSource = hasMapEntity || hasImageEntity;
+        const hasMammotion = isMammotionEntity(this.hass, this.config.entity);
+        const hasAnyMapSource = hasMapEntity || hasImageEntity || hasMammotion;
         const hasBothSources = hasMapEntity && hasImageEntity;
         const mapIsEnabled = hasAnyMapSource && this.config.enable_map !== false;
         const hasApiKey = !!this.config.google_maps_api_key;
         const useGoogleMaps = !!this.config.use_google_maps;
-        const effectiveSource = hasBothSources ? this.config.map_source || 'gps' : hasMapEntity ? 'gps' : 'image';
+        const effectiveSource = hasMammotion && this.config.map_source === 'mammotion'
+            ? 'mammotion'
+            : hasBothSources
+                ? this.config.map_source || 'gps'
+                : hasMapEntity
+                    ? 'gps'
+                    : 'image';
         const gpsActive = mapIsEnabled && effectiveSource === 'gps';
         const imageActive = mapIsEnabled && effectiveSource === 'image';
+        const vectorActive = mapIsEnabled && effectiveSource === 'mammotion';
         const mapSourceOptions = [];
         if (hasMapEntity) {
             mapSourceOptions.push({
@@ -5892,6 +6872,12 @@ let CompactLawnMowerCardEditor = class CompactLawnMowerCardEditor extends i {
             mapSourceOptions.push({
                 value: 'image',
                 label: localize('editor.options.map_source_label.image', { hass: this.hass }),
+            });
+        }
+        if (hasMammotion) {
+            mapSourceOptions.push({
+                value: 'mammotion',
+                label: localize('editor.options.map_source_label.mammotion', { hass: this.hass }),
             });
         }
         const schema = [
@@ -5959,6 +6945,37 @@ let CompactLawnMowerCardEditor = class CompactLawnMowerCardEditor extends i {
                 disabled: !imageActive || this.config.map_image_bg_auto !== false,
             },
         ];
+        if (hasMammotion) {
+            schema.push({
+                name: 'map_show_labels',
+                selector: { boolean: {} },
+                disabled: !vectorActive,
+            }, {
+                name: 'map_show_path',
+                selector: { boolean: {} },
+                disabled: !vectorActive,
+            }, {
+                name: 'map_path_width',
+                selector: { number: { min: 0.1, max: 1, step: 0.05, mode: 'box', unit_of_measurement: 'm' } },
+                disabled: !vectorActive || this.config.map_show_path === false,
+            }, {
+                name: 'map_show_rtk',
+                selector: { boolean: {} },
+                disabled: !vectorActive,
+            }, {
+                name: 'map_keep_view',
+                selector: { boolean: {} },
+                disabled: !vectorActive,
+            }, {
+                name: 'map_rotation',
+                selector: { number: { min: -180, max: 180, step: 5, mode: 'slider', unit_of_measurement: '°' } },
+                disabled: !vectorActive,
+            }, {
+                name: 'zone_switches',
+                selector: { entity: { domain: 'switch', multiple: true } },
+                disabled: !vectorActive,
+            });
+        }
         return schema;
     }
     get _appearanceOptionsSchema() {
@@ -6022,13 +7039,29 @@ let CompactLawnMowerCardEditor = class CompactLawnMowerCardEditor extends i {
             progress_entity: this.config.progress_entity || '',
             battery_entity: this.config.battery_entity || '',
             charging_entity: this.config.charging_entity || '',
+            work_zone_entity: this.config.work_zone_entity || '',
+            error_entity: this.config.error_entity || '',
         };
     }
     get _optionsData() {
         return {
             default_view: this.config.default_view || 'mower',
             enable_map: this.config.enable_map !== false,
-            map_source: this.config.map_source || (this.config.map_image_entity && !this.config.map_entity ? 'image' : 'gps'),
+            map_source: this.config.map_source ||
+                (this.config.map_image_entity && !this.config.map_entity
+                    ? 'image'
+                    : this.config.map_entity
+                        ? 'gps'
+                        : isMammotionEntity(this.hass, this.config.entity)
+                            ? ''
+                            : 'gps'),
+            map_show_labels: this.config.map_show_labels !== false,
+            map_show_path: this.config.map_show_path !== false,
+            map_path_width: this.config.map_path_width ?? 0.2,
+            map_rotation: this.config.map_rotation ?? 0,
+            map_show_rtk: this.config.map_show_rtk !== false,
+            zone_switches: this.config.zone_switches ?? [],
+            map_keep_view: this.config.map_keep_view !== false,
             google_maps_api_key: this.config.google_maps_api_key || '',
             map_type: this.config.map_type || 'hybrid',
             use_google_maps: this.config.use_google_maps === true && !!this.config.google_maps_api_key,
@@ -6410,6 +7443,932 @@ CameraDialog = __decorate([
     t(CAMERA_DIALOG_TAG)
 ], CameraDialog);
 
+const clampScale = (scale) => Math.max(IMG_ZOOM_MIN, Math.min(IMG_ZOOM_MAX, scale));
+const distance = (p1, p2) => Math.hypot(p1.clientX - p2.clientX, p1.clientY - p2.clientY);
+class PanZoomController {
+    constructor(host, _options) {
+        this._options = _options;
+        this.scale = 1;
+        this.x = 0;
+        this.y = 0;
+        this.isDragging = false;
+        this.isPinching = false;
+        this._pointers = new Map();
+        this._dragStart = { x: 0, y: 0, translateX: 0, translateY: 0 };
+        this._pinchStart = { distance: 0, scale: 1, midX: 0, midY: 0, translateX: 0, translateY: 0 };
+        this.onWheel = (e) => {
+            if (!e.ctrlKey)
+                return;
+            e.preventDefault();
+            e.stopPropagation();
+            this._container = e.currentTarget;
+            const rect = this._container.getBoundingClientRect();
+            this._zoomAt(1 + (e.deltaY < 0 ? 1 : -1) * IMG_ZOOM_STEP_WHEEL, e.clientX - rect.left, e.clientY - rect.top);
+            this.apply();
+            this.save();
+        };
+        this.onPointerDown = (e) => {
+            const container = e.currentTarget;
+            this._container = container;
+            container.setPointerCapture(e.pointerId);
+            this._pointers.set(e.pointerId, e);
+            if (this._pointers.size === 1) {
+                this.isDragging = true;
+                this.isPinching = false;
+                this._dragStart = { x: e.clientX, y: e.clientY, translateX: this.x, translateY: this.y };
+            }
+            else if (this._pointers.size === 2) {
+                this.isDragging = false;
+                this.isPinching = true;
+                const [p1, p2] = [...this._pointers.values()];
+                const rect = container.getBoundingClientRect();
+                this._pinchStart = {
+                    distance: distance(p1, p2),
+                    scale: this.scale,
+                    midX: (p1.clientX + p2.clientX) / 2 - rect.left,
+                    midY: (p1.clientY + p2.clientY) / 2 - rect.top,
+                    translateX: this.x,
+                    translateY: this.y,
+                };
+            }
+        };
+        this.onPointerMove = (e) => {
+            if (!this._pointers.has(e.pointerId))
+                return;
+            this._pointers.set(e.pointerId, e);
+            if (this.isPinching && this._pointers.size === 2) {
+                const [p1, p2] = [...this._pointers.values()];
+                const start = this._pinchStart;
+                const scale = clampScale(start.scale * (distance(p1, p2) / start.distance));
+                const delta = scale / start.scale;
+                this.x = start.midX - delta * (start.midX - start.translateX);
+                this.y = start.midY - delta * (start.midY - start.translateY);
+                this.scale = scale;
+                this._constrainPan();
+                this.apply();
+                return;
+            }
+            if (this.isDragging) {
+                this.x = this._dragStart.translateX + e.clientX - this._dragStart.x;
+                this.y = this._dragStart.translateY + e.clientY - this._dragStart.y;
+                this._constrainPan();
+                this.apply();
+            }
+        };
+        this.onPointerUp = (e) => {
+            this._pointers.delete(e.pointerId);
+            if (this._pointers.size === 0) {
+                this.isDragging = false;
+                this.isPinching = false;
+                this.save();
+            }
+            else if (this._pointers.size === 1) {
+                this.isPinching = false;
+            }
+        };
+        host.addController(this);
+    }
+    hostDisconnected() {
+        this._pointers.clear();
+        this.isDragging = false;
+        this.isPinching = false;
+    }
+    get transformStyle() {
+        return `transform: translate(${this.x}px, ${this.y}px) scale(${this.scale}); transform-origin: 0 0; --clm-zoom: ${this.scale};`;
+    }
+    // Applied to the DOM directly, so dragging and pinching do not re-render the whole card
+    apply() {
+        const layer = this._options.layer();
+        if (!layer)
+            return;
+        layer.style.transform = `translate(${this.x}px, ${this.y}px) scale(${this.scale})`;
+        layer.style.setProperty('--clm-zoom', String(this.scale));
+    }
+    set(scale, x, y) {
+        this.scale = clampScale(scale);
+        this.x = x;
+        this.y = y;
+    }
+    reset() {
+        this.set(1, 0, 0);
+        this.apply();
+        this.save();
+    }
+    save() {
+        const key = this._options.storageKey();
+        if (!key)
+            return;
+        try {
+            localStorage.setItem(key, JSON.stringify({ scale: this.scale, x: this.x, y: this.y }));
+        }
+        catch { }
+    }
+    restore() {
+        this.set(1, 0, 0);
+        const key = this._options.storageKey();
+        if (!key)
+            return;
+        try {
+            const stored = localStorage.getItem(key);
+            if (stored) {
+                const { scale, x, y } = JSON.parse(stored);
+                if (typeof scale === 'number')
+                    this.scale = clampScale(scale);
+                if (typeof x === 'number')
+                    this.x = x;
+                if (typeof y === 'number')
+                    this.y = y;
+            }
+        }
+        catch { }
+    }
+    zoomStep(direction) {
+        const container = this._options.container();
+        if (!container)
+            return;
+        this._container = container;
+        this._zoomAt(direction === 'in' ? 1 + IMG_ZOOM_STEP_BUTTON : 1 - IMG_ZOOM_STEP_BUTTON, container.clientWidth / 2, container.clientHeight / 2);
+        this.apply();
+        this.save();
+    }
+    get activePointers() {
+        return this._pointers.size;
+    }
+    _zoomAt(factor, originX, originY) {
+        const scale = clampScale(this.scale * factor);
+        const actual = scale / this.scale;
+        this.x = originX - actual * (originX - this.x);
+        this.y = originY - actual * (originY - this.y);
+        this.scale = scale;
+        this._constrainPan();
+    }
+    _constrainPan() {
+        const container = this._container ?? this._options.container();
+        if (!container)
+            return;
+        const w = container.clientWidth;
+        const h = container.clientHeight;
+        this.x = Math.max(-(w * this.scale - w * 0.2), Math.min(w * 0.8, this.x));
+        this.y = Math.max(-(h * this.scale - h * 0.2), Math.min(h * 0.8, this.y));
+    }
+}
+const stopPropagation = (e) => e.stopPropagation();
+const renderZoomControls = (view, onReset, extra = E) => {
+    const zoom = (direction) => (e) => {
+        e.stopPropagation();
+        view.zoomStep(direction);
+    };
+    return x `<div class="map-controls-wrapper">
+    <div class="map-controls">
+      <button
+        class="map-control-button"
+        @pointerdown=${stopPropagation}
+        @dblclick=${stopPropagation}
+        @click=${zoom('in')}
+      >
+        <ha-icon icon="mdi:plus"></ha-icon>
+      </button>
+      <button
+        class="map-control-button"
+        @pointerdown=${stopPropagation}
+        @dblclick=${stopPropagation}
+        @click=${zoom('out')}
+      >
+        <ha-icon icon="mdi:minus"></ha-icon>
+      </button>
+      <button class="map-control-button" @pointerdown=${stopPropagation} @dblclick=${stopPropagation} @click=${onReset}>
+        <ha-icon icon="mdi:fit-to-screen-outline"></ha-icon>
+      </button>
+      ${extra}
+    </div>
+  </div>`;
+};
+
+// GPS jitter while standing
+const MIN_STEP = 0.05;
+// Further apart in time the mower could have driven anywhere in between
+const MAX_GAP_SECONDS = 20;
+// Nothing drives faster than this between two reports
+const MAX_SEGMENT_METERS = 10;
+const MAX_JOB_AGE = 12 * 60 * 60 * 1000;
+// Overlap when fetching new history entries, so none is missed at the boundary
+const FETCH_OVERLAP = 5000;
+// Same report seen twice (live and from the history) when the times are this close
+const SAME_REPORT_MS = 500;
+// Metres, x east and y north
+const offsetMeters = (a, b) => [
+    (b.lon - a.lon) * METERS_PER_DEG_LON * Math.cos((b.lat * Math.PI) / 180),
+    (b.lat - a.lat) * METERS_PER_DEG_LAT,
+];
+const distanceMeters = (a, b) => Math.hypot(...offsetMeters(a, b));
+const stateTime = (st) => {
+    const seconds = st.lu ?? st.lc;
+    return seconds ? seconds * 1000 : undefined;
+};
+const historyDuring = async (hass, entityId, start, withAttributes) => {
+    const result = await hass.callWS({
+        type: 'history/history_during_period',
+        start_time: new Date(start).toISOString(),
+        entity_ids: [entityId],
+        minimal_response: !withAttributes,
+        no_attributes: !withAttributes,
+        significant_changes_only: false,
+    });
+    return result?.[entityId] ?? [];
+};
+// `unavailable` and `unknown` are skipped, a restart of the integration does not end a job
+const findJobStart = async (hass, mowerEntity, isOnJob) => {
+    const earliest = Date.now() - MAX_JOB_AGE;
+    const states = await historyDuring(hass, mowerEntity, earliest, false);
+    for (let i = states.length - 1; i >= 0; i--) {
+        const state = states[i].s;
+        if (!isOnJob(state) && state !== 'unavailable' && state !== 'unknown') {
+            const next = states[i + 1];
+            return (next && stateTime(next)) || Date.now();
+        }
+    }
+    return earliest;
+};
+class MowTrail {
+    constructor(jobStart) {
+        this.jobStart = jobStart;
+        this.points = [];
+        // The integration's own recent line, it often has positions the history does not have yet
+        this.head = [];
+        this._fetchedUntil = 0;
+    }
+    async extend(hass, trackerEntity) {
+        const from = this._fetchedUntil ? this._fetchedUntil - FETCH_OVERLAP : this.jobStart;
+        const states = await historyDuring(hass, trackerEntity, from, true);
+        let changed = false;
+        for (const st of states) {
+            const t = stateTime(st);
+            const lat = Number(st.a?.latitude);
+            const lon = Number(st.a?.longitude);
+            if (!t || !Number.isFinite(lat) || !Number.isFinite(lon) || (lat === 0 && lon === 0))
+                continue;
+            if (this._push({ lon, lat, t }))
+                changed = true;
+            // Server time, so the next fetch does not depend on the browser clock
+            if (t > this._fetchedUntil)
+                this._fetchedUntil = t;
+        }
+        if (!this._fetchedUntil)
+            this._fetchedUntil = this.jobStart;
+        return changed;
+    }
+    // The trail follows the mower between two history fetches
+    pushLive(lon, lat, lastUpdated) {
+        const t = Date.parse(lastUpdated);
+        if (!Number.isFinite(t) || (lat === 0 && lon === 0))
+            return false;
+        return this._push({ lon, lat, t });
+    }
+    setHead(line) {
+        const same = line.length === this.head.length && line.every((p, i) => p[0] === this.head[i][0] && p[1] === this.head[i][1]);
+        if (same)
+            return false;
+        this.head = line;
+        return true;
+    }
+    // A position without a close neighbour becomes a single-point line, drawn as a dot
+    lines() {
+        const out = [];
+        let current = [];
+        let prev;
+        for (const p of this.points) {
+            const joined = prev && p.t - prev.t <= MAX_GAP_SECONDS * 1000 && distanceMeters(prev, p) <= MAX_SEGMENT_METERS;
+            if (!joined && current.length) {
+                out.push(current);
+                current = [];
+            }
+            current.push([p.lon, p.lat]);
+            prev = p;
+        }
+        if (current.length)
+            out.push(current);
+        return out;
+    }
+    _push(p) {
+        // Points arrive almost sorted (live pushes, history fetches with a small overlap), so search from the end
+        let index = this.points.length;
+        while (index > 0 && this.points[index - 1].t > p.t)
+            index--;
+        const before = this.points[index - 1];
+        const after = this.points[index];
+        if ((before && Math.abs(before.t - p.t) < SAME_REPORT_MS) || (after && Math.abs(after.t - p.t) < SAME_REPORT_MS)) {
+            return false;
+        }
+        if (before && distanceMeters(before, p) < MIN_STEP)
+            return false;
+        this.points.splice(index, 0, p);
+        return true;
+    }
+}
+// Kept while the card is alive, so switching views does not start over
+const trails = new Map();
+const getTrail = (entityId) => trails.get(entityId);
+const setTrail = (entityId, trail) => {
+    if (trail)
+        trails.set(entityId, trail);
+    else
+        trails.delete(entityId);
+};
+
+// 0/0 is the integration's "no fix"
+const trackerPosition = (tracker) => {
+    const lat = Number(tracker?.attributes?.latitude);
+    const lon = Number(tracker?.attributes?.longitude);
+    return Number.isFinite(lat) && Number.isFinite(lon) && (lat !== 0 || lon !== 0) ? { lat, lon } : null;
+};
+const parsePercentage = (value) => {
+    const n = parseFloat(String(value ?? '').replace(',', '.'));
+    return Number.isFinite(n) ? Math.round(Math.max(0, Math.min(100, n))) : null;
+};
+// Shared by all cards showing the same mower, so they renew the stream only once
+const reportStreamStartedAt = new Map();
+let VectorMapView = class VectorMapView extends i {
+    constructor() {
+        super(...arguments);
+        this.charging = false;
+        this._layers = { base: null, trail: null };
+        this._status = 'loading';
+        this._size = { width: 0, height: 0 };
+        this._follow = false;
+        this._view = new PanZoomController(this, {
+            layer: () => this.querySelector('.map-image-transform-layer'),
+            container: () => this.querySelector('.map-container'),
+            storageKey: () => this.config?.entity && this.config.map_keep_view !== false ? `clm_vec_${this.config.entity}` : undefined,
+        });
+        this._followUpTimers = [];
+        this._baseBusy = false;
+        this._trailBusy = false;
+        this._trailRefreshedAt = 0;
+        this._mowerHeading = null;
+        this._lastMovedAt = Date.now();
+        this._lastReportAt = 0;
+        this._onPointerDown = (e) => {
+            this._follow = false;
+            this._tapStart = this._view.activePointers === 0 ? { x: e.clientX, y: e.clientY, t: Date.now() } : undefined;
+            this._view.onPointerDown(e);
+        };
+        this._onPointerUp = (e) => {
+            const tap = this._tapStart;
+            this._tapStart = undefined;
+            if (tap &&
+                e.type === 'pointerup' &&
+                Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < 6 &&
+                Date.now() - tap.t < 500) {
+                this._onZoneTap(e);
+            }
+            this._view.onPointerUp(e);
+        };
+        this._onReset = (e) => {
+            e.stopPropagation();
+            this._follow = false;
+            this._view.reset();
+        };
+        this._toggleFollow = (e) => {
+            e.stopPropagation();
+            this._follow = !this._follow;
+            if (this._follow && this._view.scale < 2) {
+                this._view.scale = 2.5;
+            }
+        };
+        // Errors from the integration show up as HA's own toast, so the dialog closes at once
+        this._startZone = (e) => {
+            e.stopPropagation();
+            const dialog = this._zoneDialog;
+            this._zoneDialog = undefined;
+            if (!dialog)
+                return;
+            const area = this._zoneSwitch(dialog);
+            if (!area) {
+                fireEvent(this, 'hass-notification', { message: localize('map.zone_not_found', { hass: this.hass }) });
+                return;
+            }
+            this.hass
+                .callService(MAMMOTION_DOMAIN, 'start_mow', { areas: [area] }, { entity_id: this.config.entity })
+                .catch(() => undefined);
+            this._followUpZoneStart();
+        };
+    }
+    // Rendered into the card's shadow root, so the card styles and their container queries apply
+    createRenderRoot() {
+        return this;
+    }
+    connectedCallback() {
+        super.connectedCallback();
+        if (this.hass && this.config?.entity)
+            this._start();
+    }
+    disconnectedCallback() {
+        super.disconnectedCallback();
+        this._stop();
+        this._resizeObserver?.disconnect();
+        this._observed = undefined;
+    }
+    willUpdate(changed) {
+        if (!this.hass || !this.config?.entity)
+            return;
+        if (this._entityId !== this.config.entity) {
+            this._start();
+        }
+        else if (changed.has('hass')) {
+            if (this._status === 'loading' && !this._layers.base)
+                this._fetchBase();
+            this._onHassUpdate(changed.get('hass'));
+        }
+        if (changed.has('hass') || changed.has('config') || changed.has('charging')) {
+            this._mowerView = this._computeMowerView();
+        }
+        if (this._status === 'ready') {
+            this._model = this._getModel();
+            this._followMower();
+        }
+    }
+    updated() {
+        this._observeContainer();
+    }
+    _start() {
+        this._stop();
+        const entityId = this.config.entity;
+        this._entityId = entityId;
+        this._model = undefined;
+        this._drawnMower = undefined;
+        this._headingFrom = undefined;
+        this._mowerHeading = null;
+        this._displayHeading = undefined;
+        this._view.restore();
+        const cached = getCachedBase(entityId);
+        const trail = getTrail(entityId);
+        if (cached?.base) {
+            this._layers = { base: cached.base, trail: trail ? this._trailLayer(trail) : null };
+            this._status = cached.base.features.length ? 'ready' : 'empty';
+        }
+        else {
+            this._layers = { base: null, trail: null };
+            this._status = 'loading';
+        }
+        if (!cached?.base || Date.now() - cached.at > VECTOR_MAP_BASE_TTL) {
+            this._fetchBase();
+        }
+        // A trail kept from an earlier visit may belong to a finished job, so its start is checked again
+        this._refreshMowTrail(true);
+        this._trailTimer = window.setInterval(() => this._refreshMowTrail(), VECTOR_MAP_TRAIL_INTERVAL);
+    }
+    _stop() {
+        if (this._trailTimer) {
+            clearInterval(this._trailTimer);
+            this._trailTimer = undefined;
+        }
+        this._clearFollowUps();
+        this._entityId = undefined;
+    }
+    get _behavior() {
+        const state = this.hass.states[this.config.entity]?.state ?? '';
+        return this._resolveState(state);
+    }
+    _resolveState(state) {
+        return this.config.state_map?.[state] ?? state;
+    }
+    get _isDocked() {
+        return this.charging || this._behavior === 'docked';
+    }
+    get _isWorking() {
+        return !this.charging && JOB_STATES.has(this._behavior);
+    }
+    _trackerEntity() {
+        return this.config.map_entity || findSiblingTracker(this.hass, this.config.entity);
+    }
+    _mowerSensor(key) {
+        const configured = {
+            work_area: this.config.work_zone_entity,
+            error_1_message: this.config.error_entity,
+            progress: this.config.progress_entity,
+        }[key];
+        const entityId = configured ||
+            (isMammotionEntity(this.hass, this.config.entity)
+                ? findSiblingSensor(this.hass, this.config.entity, key)
+                : undefined);
+        const value = entityId ? this.hass.states[entityId]?.state : undefined;
+        return value === undefined || value === 'unknown' || value === 'unavailable' ? undefined : value;
+    }
+    _onHassUpdate(oldHass) {
+        this._trackMovement();
+        const trackerId = this._trackerEntity();
+        const tracker = trackerId ? this.hass.states[trackerId] : undefined;
+        if (oldHass && oldHass.states[this.config.entity]?.state !== this.hass.states[this.config.entity]?.state) {
+            this._refreshMowTrail();
+        }
+        else if (tracker && trackerId && oldHass?.states[trackerId] !== tracker) {
+            // The history is only read to fill in what was missed between two updates
+            this._pushLivePosition(tracker);
+            if (Date.now() - this._trailRefreshedAt > VECTOR_MAP_TRAIL_MIN_INTERVAL)
+                this._refreshMowTrail();
+        }
+    }
+    _computeMowerView() {
+        const trackerId = this._trackerEntity();
+        const tracker = trackerId ? this.hass.states[trackerId] : undefined;
+        const mower = trackerPosition(tracker);
+        const docked = this._isDocked;
+        this._updateMowerHeading(mower, docked);
+        // Mammotion reports the heading clockwise from north (east = 90); without it the direction of travel is used
+        const direction = Number(tracker?.attributes?.direction);
+        const heading = Number.isFinite(direction) ? direction : this._mowerHeading;
+        const progress = parsePercentage(this._mowerSensor('progress'));
+        return {
+            mower,
+            mowerActive: this._behavior === 'mowing',
+            mowerDocked: docked,
+            mowerJump: this._isMowerJump(mower, docked),
+            mowerHeading: heading === null ? null : this._continuousHeading(heading),
+            mowerAlert: this._mowerAlert(),
+            activeZone: this._workZone() ?? null,
+            activeProgress: this._isWorking ? progress : null,
+        };
+    }
+    async _fetchBase() {
+        const entityId = this.config.entity;
+        if (this._baseBusy)
+            return;
+        this._baseBusy = true;
+        try {
+            const base = await this._requestReport(entityId);
+            if (entityId !== this._entityId)
+                return;
+            this._layers = { ...this._layers, base };
+            this._status = base?.features.length ? 'ready' : 'empty';
+        }
+        catch (err) {
+            console.warn('Compact Lawn Mower Card: Failed to load Mammotion map.', err);
+            if (!this._layers.base) {
+                this._status = 'error';
+            }
+        }
+        finally {
+            this._baseBusy = false;
+        }
+    }
+    // The integration reports status and position every few seconds only while its report stream runs.
+    // `get_geojson` starts it for five minutes and answers with the zones, which are cached.
+    async _requestReport(entityId) {
+        reportStreamStartedAt.set(entityId, Date.now());
+        const base = await fetchGeoJson(this.hass, 'get_geojson', entityId);
+        setCachedBase(entityId, base);
+        return base;
+    }
+    _keepReportStream(entityId, renewAfter = REPORT_STREAM_KEEPALIVE) {
+        if (Date.now() - (reportStreamStartedAt.get(entityId) ?? 0) < renewAfter)
+            return;
+        this._requestReport(entityId).catch(() => undefined);
+    }
+    // Away from mowing get_geojson brings a single report instead of a stream,
+    // so after a zone start the map asks again until the mower has switched
+    _followUpZoneStart() {
+        const entityId = this.config.entity;
+        this._clearFollowUps();
+        this._followUpTimers = ZONE_START_FOLLOW_UP.map(delay => window.setTimeout(() => this._keepReportStream(entityId, REPORT_REQUEST_MIN_GAP), delay));
+    }
+    _clearFollowUps() {
+        this._followUpTimers.forEach(timer => clearTimeout(timer));
+        this._followUpTimers = [];
+    }
+    _trailLayer(trail) {
+        return { lines: trail.lines(), head: trail.head };
+    }
+    _pushLivePosition(tracker) {
+        const trail = getTrail(this.config.entity);
+        const pos = trackerPosition(tracker);
+        if (!trail || !pos || !this._isWorking)
+            return;
+        if (trail.pushLive(pos.lon, pos.lat, tracker.last_updated)) {
+            this._layers = { ...this._layers, trail: this._trailLayer(trail) };
+        }
+    }
+    async _refreshMowTrail(verifyStart = false) {
+        const entityId = this.config.entity;
+        if (this._trailBusy || this.config.map_show_path === false)
+            return;
+        if (!this._isWorking) {
+            setTrail(entityId, undefined);
+            if (this._layers.trail)
+                this._layers = { ...this._layers, trail: null };
+            return;
+        }
+        this._trailBusy = true;
+        this._trailRefreshedAt = Date.now();
+        try {
+            let trail = getTrail(entityId);
+            if (!trail || verifyStart) {
+                const start = await findJobStart(this.hass, entityId, state => JOB_STATES.has(this._resolveState(state)));
+                if (!trail || Math.abs(trail.jobStart - start) > 1000) {
+                    trail = new MowTrail(start);
+                    setTrail(entityId, trail);
+                }
+            }
+            // The open map keeps the stream running during a job, otherwise the lanes have gaps
+            this._keepReportStream(entityId);
+            const trackerId = this._trackerEntity();
+            const [head, extended] = await Promise.all([
+                fetchGeoJson(this.hass, 'get_mow_progress_geojson', entityId).catch(() => null),
+                trackerId ? trail.extend(this.hass, trackerId).catch(() => false) : false,
+            ]);
+            const line = head?.features.find(f => f.properties?.type_name === 'dynamics_line');
+            const headChanged = trail.setHead(line?.geometry?.type === 'LineString' ? line.geometry.coordinates : []);
+            if (entityId !== this._entityId || !this._isWorking)
+                return;
+            if (extended || headChanged || !this._layers.trail) {
+                this._layers = { ...this._layers, trail: this._trailLayer(trail) };
+            }
+        }
+        finally {
+            this._trailBusy = false;
+        }
+    }
+    // Large position changes are drawn at once, only small steps are animated
+    _isMowerJump(pos, docked) {
+        const prev = this._drawnMower;
+        this._drawnMower = pos ? { ...pos, docked } : undefined;
+        if (!prev || !pos || prev.docked !== docked)
+            return true;
+        return !docked && distanceMeters(prev, pos) > VECTOR_MAP_SMOOTH_MAX_DISTANCE;
+    }
+    _trackMovement() {
+        const trackerId = this._trackerEntity();
+        const tracker = trackerId ? this.hass.states[trackerId] : undefined;
+        const pos = trackerPosition(tracker);
+        const reportAt = tracker ? Date.parse(tracker.last_updated) : NaN;
+        if (!pos || !Number.isFinite(reportAt) || reportAt === this._lastReportAt)
+            return;
+        this._lastReportAt = reportAt;
+        const prev = this._lastReportPos;
+        const moved = !prev || distanceMeters(prev, pos) >= VECTOR_MAP_HEADING_MIN_DISTANCE;
+        if (moved || this._behavior !== 'mowing') {
+            this._lastMovedAt = reportAt;
+            this._lastReportPos = pos;
+        }
+    }
+    _updateMowerHeading(pos, docked) {
+        if (!pos || docked) {
+            this._mowerHeading = null;
+            this._headingFrom = pos ?? undefined;
+            return;
+        }
+        const from = this._headingFrom;
+        if (!from) {
+            this._headingFrom = pos;
+            return;
+        }
+        const [dx, dy] = offsetMeters(from, pos);
+        if (Math.hypot(dx, dy) < VECTOR_MAP_HEADING_MIN_DISTANCE)
+            return;
+        this._mowerHeading = (Math.atan2(dx, dy) * 180) / Math.PI;
+        this._headingFrom = pos;
+    }
+    // Keeps the rotation continuous (350° → 10° turns by 20°, not back by 340°) so the transition looks right
+    _continuousHeading(heading) {
+        const prev = this._displayHeading;
+        if (prev === undefined) {
+            this._displayHeading = heading;
+            return heading;
+        }
+        let delta = ((((heading - prev) % 360) + 540) % 360) - 180;
+        if (Math.abs(delta) < 0.01)
+            delta = 0;
+        this._displayHeading = prev + delta;
+        return this._displayHeading;
+    }
+    _mowerAlert() {
+        if (this._behavior === 'error') {
+            const message = this._mowerSensor('error_1_message');
+            return { level: 'error', text: message || localize('status.error', { hass: this.hass }) };
+        }
+        // Standing still is only known while positions keep coming in (the report stream is running)
+        if (this._behavior === 'mowing' && Date.now() - this._lastReportAt < VECTOR_MAP_REPORT_MAX_AGE) {
+            const minutes = Math.floor((Date.now() - this._lastMovedAt) / 60000);
+            if (minutes >= VECTOR_MAP_STUCK_MINUTES) {
+                return {
+                    level: 'warning',
+                    text: localize('map.not_moving', { hass: this.hass }).replace('{n}', String(minutes)),
+                };
+            }
+        }
+        return null;
+    }
+    _workZone() {
+        if (!this._isWorking)
+            return undefined;
+        const current = this._mowerSensor('work_area')?.trim();
+        // The sensor also reports "path", "unknown" and "Not working" (its state when the hash is 0)
+        return current && !['path', 'unknown', 'not working'].includes(current.toLowerCase()) ? current : undefined;
+    }
+    // When the integration does not say which zone is being mown, every zone counts as busy
+    _isZoneInWork(name) {
+        if (!this._isWorking)
+            return false;
+        const current = this._workZone();
+        return !current || current.toLowerCase() === name.trim().toLowerCase();
+    }
+    _getModel() {
+        const rotation = Number(this.config.map_rotation) || 0;
+        const model = this._model;
+        if (model &&
+            model.rotation === rotation &&
+            model.layers.base === this._layers.base &&
+            model.layers.trail === this._layers.trail) {
+            return model;
+        }
+        return new VectorMapModel(this._layers, rotation);
+    }
+    _followMower() {
+        const view = this._view;
+        const { width, height } = this._size;
+        if (!this._follow || !this._model || view.isDragging || view.isPinching || !width || !height)
+            return;
+        const point = this._model.mowerPoint(this._mowerView?.mower, !!this._mowerView?.mowerDocked);
+        if (!point)
+            return;
+        const [x, y] = this._model.toScreen(point, width, height, VECTOR_MAP_INSETS);
+        const centerY = (VECTOR_MAP_INSETS.top + height - VECTOR_MAP_INSETS.bottom) / 2;
+        view.set(view.scale, width / 2 - view.scale * x, centerY - view.scale * y);
+    }
+    // The map is fitted to the size of its own container, which can differ from the display area
+    _observeContainer() {
+        const el = this.querySelector('.map-container.vector');
+        if (el === this._observed)
+            return;
+        this._resizeObserver?.disconnect();
+        this._observed = el ?? undefined;
+        if (!el)
+            return;
+        this._resizeObserver ?? (this._resizeObserver = new ResizeObserver(entries => {
+            const rect = entries[entries.length - 1].contentRect;
+            const width = Math.round(rect.width);
+            const height = Math.round(rect.height);
+            if (width > 0 && height > 0 && (width !== this._size.width || height !== this._size.height)) {
+                this._size = { width, height };
+            }
+        }));
+        this._resizeObserver.observe(el);
+    }
+    _onZoneTap(e) {
+        const model = this._model;
+        const container = this.querySelector('.map-container.vector');
+        if (!model || !container)
+            return;
+        const rect = container.getBoundingClientRect();
+        const px = [
+            (e.clientX - rect.left - this._view.x) / this._view.scale,
+            (e.clientY - rect.top - this._view.y) / this._view.scale,
+        ];
+        const { width, height } = this._size;
+        const zone = model.zoneAt(model.fromScreen(px, width, height, VECTOR_MAP_INSETS));
+        this._zoneDialog =
+            zone && !this._isZoneInWork(zone.name) ? { name: zone.name, hash: zone.hash, area: zone.area } : undefined;
+    }
+    // Zones are started via the integration's area switches, matched by the zone hash. Hashes above
+    // 2^53 lose precision on the way to the browser, then the switch named after the zone is taken.
+    _zoneSwitch(zone) {
+        // Only switches that surely belong to this mower, a wrong match would start another mower
+        const configured = this.config.zone_switches?.filter(Boolean) ?? [];
+        const ids = configured.length
+            ? configured
+            : siblingEntities(this.hass, this.config.entity, 'switch').map(([id]) => id);
+        const candidates = ids
+            .map(id => ({ id, state: this.hass.states[id] }))
+            .filter(c => c.state && c.state.attributes?.hash !== undefined);
+        const byHash = candidates.find(c => zone.hash !== null && Number(c.state.attributes.hash) === zone.hash);
+        if (byHash)
+            return byHash.id;
+        const name = zone.name.trim().toLowerCase();
+        const byName = candidates.find(c => {
+            const friendly = String(c.state.attributes.friendly_name ?? '')
+                .trim()
+                .toLowerCase();
+            return !!name && (friendly === name || friendly.endsWith(` ${name}`));
+        });
+        if (byName)
+            return byName.id;
+        // One zone on the map and one configured switch: no ambiguity
+        return configured.length === 1 && this._model?.zones.length === 1 ? configured[0] : undefined;
+    }
+    _renderZoneDialog() {
+        const dialog = this._zoneDialog;
+        if (!dialog || this._isZoneInWork(dialog.name))
+            return E;
+        const stop = (e) => e.stopPropagation();
+        return x `
+      <div class="vm-zone-dialog" @pointerdown=${stop} @pointerup=${stop} @dblclick=${stop}>
+        <span class="vm-zone-name"
+          >${displayZoneName(dialog.name, localize('map.area', { hass: this.hass }))}${dialog.area > 0 ? ` · ${Math.round(dialog.area)} m²` : ''}</span
+        >
+        <button class="vm-zone-start" @click=${this._startZone}>
+          ${localize('map.mow_zone', { hass: this.hass })}
+        </button>
+        <button
+          class="vm-zone-cancel"
+          @click=${(e) => {
+            e.stopPropagation();
+            this._zoneDialog = undefined;
+        }}
+        >
+          ${localize('map.cancel', { hass: this.hass })}
+        </button>
+      </div>
+    `;
+    }
+    _renderError(icon, message) {
+        return x `
+      <div class="map-container">
+        <div class="map-error">
+          <ha-icon icon=${icon}></ha-icon>
+          <span>${message}</span>
+        </div>
+      </div>
+    `;
+    }
+    render() {
+        if (!this.hass || !this.config?.entity)
+            return E;
+        if (this._status === 'error') {
+            return this._renderError('mdi:map-marker-alert-outline', localize('map.vector_load_error', { hass: this.hass }));
+        }
+        if (this._status === 'empty') {
+            return this._renderError('mdi:map-outline', localize('map.vector_empty', { hass: this.hass }));
+        }
+        const model = this._status === 'ready' ? this._model : undefined;
+        return x `
+      <div
+        class="map-container pannable vector ${model ? '' : 'is-loading'}"
+        style="touch-action: none;"
+        @wheel=${this._view.onWheel}
+        @pointerdown=${this._onPointerDown}
+        @pointermove=${this._view.onPointerMove}
+        @pointerup=${this._onPointerUp}
+        @pointercancel=${this._onPointerUp}
+        @dblclick=${this._onReset}
+      >
+        ${model ? E : x `<div class="loading-indicator"><div class="loader"></div></div>`}
+        ${model
+            ? x `<div class="map-image-transform-layer" style=${this._view.transformStyle}>
+                  ${model.render({
+                ...this._size,
+                ...this._mowerView,
+                mowerActive: !!this._mowerView?.mowerActive,
+                mowerDocked: !!this._mowerView?.mowerDocked,
+                showLabels: this.config.map_show_labels !== false,
+                showPath: this.config.map_show_path !== false,
+                showRtk: this.config.map_show_rtk !== false,
+                areaWord: localize('map.area', { hass: this.hass }),
+                pathWidth: Number(this.config.map_path_width) > 0 ? Number(this.config.map_path_width) : undefined,
+                insets: VECTOR_MAP_INSETS,
+            })}
+                </div>
+                ${renderZoomControls(this._view, this._onReset, x `<button
+                    class="map-control-button ${this._follow ? 'active' : ''}"
+                    aria-label=${localize('map.follow', { hass: this.hass })}
+                    @pointerdown=${(e) => e.stopPropagation()}
+                    @dblclick=${(e) => e.stopPropagation()}
+                    @click=${this._toggleFollow}
+                  >
+                    <ha-icon icon="mdi:crosshairs-gps"></ha-icon>
+                  </button>`)}
+                ${this._renderZoneDialog()}`
+            : E}
+      </div>
+    `;
+    }
+};
+__decorate([
+    n({ attribute: false })
+], VectorMapView.prototype, "hass", void 0);
+__decorate([
+    n({ attribute: false })
+], VectorMapView.prototype, "config", void 0);
+__decorate([
+    n({ type: Boolean })
+], VectorMapView.prototype, "charging", void 0);
+__decorate([
+    r()
+], VectorMapView.prototype, "_layers", void 0);
+__decorate([
+    r()
+], VectorMapView.prototype, "_status", void 0);
+__decorate([
+    r()
+], VectorMapView.prototype, "_size", void 0);
+__decorate([
+    r()
+], VectorMapView.prototype, "_follow", void 0);
+__decorate([
+    r()
+], VectorMapView.prototype, "_zoneDialog", void 0);
+VectorMapView = __decorate([
+    t('clm-vector-map')
+], VectorMapView);
+
 var CompactLawnMowerCard_1;
 // MapLibre only adds the zoom buttons as a ctrl-group; attribution and scale use their own classes
 const HA_MAP_ZOOM_CONTROL_SELECTOR = '.maplibregl-ctrl-group, .leaflet-control-zoom';
@@ -6428,9 +8387,11 @@ let CompactLawnMowerCard = CompactLawnMowerCard_1 = class CompactLawnMowerCard e
         this._isMapImageLoading = false;
         this._mapImageError = false;
         this._mapImageBgColor = null;
-        this._imgScale = 1;
-        this._imgTranslateX = 0;
-        this._imgTranslateY = 0;
+        this._imgPanZoom = new PanZoomController(this, {
+            layer: () => this.shadowRoot?.querySelector('.map-image-transform-layer'),
+            container: () => this.shadowRoot?.querySelector('.map-container'),
+            storageKey: () => this._imgTransformKey,
+        });
         this._areActionsExpanded = false;
         this._pendingActionName = null;
         this._actionFeedback = null;
@@ -6443,19 +8404,6 @@ let CompactLawnMowerCard = CompactLawnMowerCard_1 = class CompactLawnMowerCard e
         this._cameraSnapshotTime = Date.now();
         this._isCardVisible = false;
         this._hadValidMower = false;
-        this._imgIsDragging = false;
-        this._imgIsPinching = false;
-        this._imgDragStartX = 0;
-        this._imgDragStartY = 0;
-        this._imgDragStartTranslateX = 0;
-        this._imgDragStartTranslateY = 0;
-        this._imgPinchStartDistance = 0;
-        this._imgPinchStartScale = 1;
-        this._imgPinchMidX = 0;
-        this._imgPinchMidY = 0;
-        this._imgPinchStartTranslateX = 0;
-        this._imgPinchStartTranslateY = 0;
-        this._imgActivePointers = new Map();
         this._handleDocumentVisibility = () => this._syncCameraSnapshots();
     }
     connectedCallback() {
@@ -6467,11 +8415,11 @@ let CompactLawnMowerCard = CompactLawnMowerCard_1 = class CompactLawnMowerCard e
         this._visibilityObserver.observe(this);
         document.addEventListener('visibilitychange', this._handleDocumentVisibility);
         this._viewMode = this.config?.default_view ?? 'mower';
-        this._restoreImgTransform();
+        this._imgPanZoom.restore();
         this._restoreMapBackground();
         const useImage = this.config.map_source === 'image' ||
             (!this.config.map_source && !this.config.map_entity && !!this.config.map_image_entity);
-        const useHaMap = !useImage && (!this.config.google_maps_api_key || this.config.use_google_maps === false);
+        const useHaMap = !this._isVectorMap && !useImage && (!this.config.google_maps_api_key || this.config.use_google_maps === false);
         if (this._viewMode === 'map' && useImage) {
             this._isMapImageLoading = true;
         }
@@ -6521,9 +8469,6 @@ let CompactLawnMowerCard = CompactLawnMowerCard_1 = class CompactLawnMowerCard e
         this._visibilityObserver = undefined;
         this._isCardVisible = false;
         document.removeEventListener('visibilitychange', this._handleDocumentVisibility);
-        this._imgActivePointers.clear();
-        this._imgIsDragging = false;
-        this._imgIsPinching = false;
     }
     _clearAllTimers() {
         if (this._mapUpdateInterval) {
@@ -6753,18 +8698,16 @@ let CompactLawnMowerCard = CompactLawnMowerCard_1 = class CompactLawnMowerCard e
                     this._setViewMode(this.config.default_view || 'mower');
                 }
                 if (this._viewMode === 'map' &&
+                    !this._isVectorMap &&
                     !this.config.map_entity &&
                     !this.config.map_image_entity &&
-                    (oldConfig.map_entity || oldConfig.map_image_entity)) {
+                    (oldConfig.map_entity || oldConfig.map_image_entity || oldConfig.map_source === 'mammotion')) {
                     this._setViewMode(this.config.default_view || 'mower');
                 }
                 if (this.config.map_image_entity !== oldConfig.map_image_entity) {
                     this._isMapImageLoading = true;
                     this._mapImageError = false;
-                    this._imgScale = 1;
-                    this._imgTranslateX = 0;
-                    this._imgTranslateY = 0;
-                    this._restoreImgTransform();
+                    this._imgPanZoom.restore();
                     this._mapBgDetectedFor = undefined;
                     this._restoreMapBackground();
                 }
@@ -6772,7 +8715,7 @@ let CompactLawnMowerCard = CompactLawnMowerCard_1 = class CompactLawnMowerCard e
                     this._mapBgDetectedFor = undefined;
                     this._restoreMapBackground();
                 }
-                if (this._viewMode === 'map' && this.config.map_source !== oldConfig.map_source) {
+                if (this._viewMode === 'map' && !this._isVectorMap && this.config.map_source !== oldConfig.map_source) {
                     const newUseImage = this.config.map_source === 'image' ||
                         (!this.config.map_source && !this.config.map_entity && !!this.config.map_image_entity) ||
                         (this.config.map_source === 'gps' && !this.config.map_entity && !!this.config.map_image_entity);
@@ -6795,7 +8738,7 @@ let CompactLawnMowerCard = CompactLawnMowerCard_1 = class CompactLawnMowerCard e
                 }
                 const useHaMapNow = !this.config.google_maps_api_key || this.config.use_google_maps === false;
                 const useHaMapBefore = !oldConfig.google_maps_api_key || oldConfig.use_google_maps === false;
-                if (this._viewMode === 'map' && useHaMapNow && !useHaMapBefore) {
+                if (this._viewMode === 'map' && !this._isVectorMap && useHaMapNow && !useHaMapBefore) {
                     this._mapCardElement = undefined;
                     this.updateComplete.then(() => this._loadMapElement());
                 }
@@ -6988,9 +8931,12 @@ let CompactLawnMowerCard = CompactLawnMowerCard_1 = class CompactLawnMowerCard e
                 }
             }
             catch (error) {
-                console.error('Error executing custom action:', error);
-                this._showError(localize('error.action_failed', { hass: this.hass }) + ': ' + customAction.name);
-                feedbackStatus = 'error';
+                // Some integrations (Mammotion) report only that the reply went missing; the command itself was sent
+                if (error?.translation_key !== 'command_unconfirmed') {
+                    console.error('Error executing custom action:', error);
+                    this._showError(localize('error.action_failed', { hass: this.hass }) + ': ' + customAction.name);
+                    feedbackStatus = 'error';
+                }
             }
             this._pendingActionName = null;
             this._actionFeedback = { name: customAction.name, status: feedbackStatus };
@@ -7469,164 +9415,12 @@ let CompactLawnMowerCard = CompactLawnMowerCard_1 = class CompactLawnMowerCard e
         const delta = direction === 'in' ? 1 : -1;
         this._mapZoom = Math.max(MIN_MAP_ZOOM, Math.min(MAX_MAP_ZOOM, this._mapZoom + delta));
     }
-    _getDistance(p1, p2) {
-        const dx = p1.clientX - p2.clientX;
-        const dy = p1.clientY - p2.clientY;
-        return Math.sqrt(dx * dx + dy * dy);
-    }
-    _applyImgTransformDirect() {
-        const layer = this.shadowRoot?.querySelector('.map-image-transform-layer');
-        if (layer) {
-            layer.style.transform = `translate(${this._imgTranslateX}px, ${this._imgTranslateY}px) scale(${this._imgScale})`;
-        }
-    }
-    _constrainPan() {
-        const container = this._imgContainer ?? this.shadowRoot?.querySelector('.map-container');
-        if (!container)
-            return;
-        const cW = container.clientWidth;
-        const cH = container.clientHeight;
-        const minX = -(cW * this._imgScale - cW * 0.2);
-        const maxX = cW * 0.8;
-        const minY = -(cH * this._imgScale - cH * 0.2);
-        const maxY = cH * 0.8;
-        this._imgTranslateX = Math.max(minX, Math.min(maxX, this._imgTranslateX));
-        this._imgTranslateY = Math.max(minY, Math.min(maxY, this._imgTranslateY));
-    }
-    _applyZoom(factor, originX, originY) {
-        const rawScale = this._imgScale * factor;
-        const newScale = Math.max(IMG_ZOOM_MIN, Math.min(IMG_ZOOM_MAX, rawScale));
-        const actualFactor = newScale / this._imgScale;
-        this._imgTranslateX = originX - actualFactor * (originX - this._imgTranslateX);
-        this._imgTranslateY = originY - actualFactor * (originY - this._imgTranslateY);
-        this._imgScale = newScale;
-        this._constrainPan();
-    }
-    _handleImgWheel(e) {
-        if (!e.ctrlKey)
-            return;
-        e.preventDefault();
-        e.stopPropagation();
-        this._imgContainer = e.currentTarget;
-        const rect = this._imgContainer.getBoundingClientRect();
-        const factor = 1 + (e.deltaY < 0 ? 1 : -1) * IMG_ZOOM_STEP_WHEEL;
-        this._applyZoom(factor, e.clientX - rect.left, e.clientY - rect.top);
-        this._applyImgTransformDirect();
-        this._saveImgTransform();
-    }
-    _handleImgPointerDown(e) {
-        const container = e.currentTarget;
-        this._imgContainer = container;
-        container.setPointerCapture(e.pointerId);
-        this._imgActivePointers.set(e.pointerId, e);
-        if (this._imgActivePointers.size === 1) {
-            this._imgIsDragging = true;
-            this._imgIsPinching = false;
-            this._imgDragStartX = e.clientX;
-            this._imgDragStartY = e.clientY;
-            this._imgDragStartTranslateX = this._imgTranslateX;
-            this._imgDragStartTranslateY = this._imgTranslateY;
-        }
-        else if (this._imgActivePointers.size === 2) {
-            this._imgIsDragging = false;
-            this._imgIsPinching = true;
-            const [p1, p2] = [...this._imgActivePointers.values()];
-            this._imgPinchStartDistance = this._getDistance(p1, p2);
-            this._imgPinchStartScale = this._imgScale;
-            const rect = container.getBoundingClientRect();
-            this._imgPinchMidX = (p1.clientX + p2.clientX) / 2 - rect.left;
-            this._imgPinchMidY = (p1.clientY + p2.clientY) / 2 - rect.top;
-            this._imgPinchStartTranslateX = this._imgTranslateX;
-            this._imgPinchStartTranslateY = this._imgTranslateY;
-        }
-    }
-    _handleImgPointerMove(e) {
-        if (!this._imgActivePointers.has(e.pointerId))
-            return;
-        this._imgActivePointers.set(e.pointerId, e);
-        if (this._imgIsPinching && this._imgActivePointers.size === 2) {
-            const [p1, p2] = [...this._imgActivePointers.values()];
-            const dist = this._getDistance(p1, p2);
-            const rawScale = this._imgPinchStartScale * (dist / this._imgPinchStartDistance);
-            const newScale = Math.max(IMG_ZOOM_MIN, Math.min(IMG_ZOOM_MAX, rawScale));
-            const scaleDelta = newScale / this._imgPinchStartScale;
-            this._imgTranslateX = this._imgPinchMidX - scaleDelta * (this._imgPinchMidX - this._imgPinchStartTranslateX);
-            this._imgTranslateY = this._imgPinchMidY - scaleDelta * (this._imgPinchMidY - this._imgPinchStartTranslateY);
-            this._imgScale = newScale;
-            this._constrainPan();
-            this._applyImgTransformDirect();
-            return;
-        }
-        if (this._imgIsDragging) {
-            const dx = e.clientX - this._imgDragStartX;
-            const dy = e.clientY - this._imgDragStartY;
-            this._imgTranslateX = this._imgDragStartTranslateX + dx;
-            this._imgTranslateY = this._imgDragStartTranslateY + dy;
-            this._constrainPan();
-            this._applyImgTransformDirect();
-        }
-    }
-    _handleImgPointerUp(e) {
-        this._imgActivePointers.delete(e.pointerId);
-        if (this._imgActivePointers.size === 0) {
-            this._imgIsDragging = false;
-            this._imgIsPinching = false;
-            this._saveImgTransform();
-        }
-        else if (this._imgActivePointers.size === 1) {
-            this._imgIsPinching = false;
-        }
-    }
-    _handleImgZoomButton(e, direction) {
-        e.stopPropagation();
-        const container = this.shadowRoot?.querySelector('.map-container');
-        if (!container)
-            return;
-        this._imgContainer = container;
-        this._applyZoom(direction === 'in' ? 1 + IMG_ZOOM_STEP_BUTTON : 1 - IMG_ZOOM_STEP_BUTTON, container.clientWidth / 2, container.clientHeight / 2);
-        this._applyImgTransformDirect();
-        this._saveImgTransform();
-    }
     _handleImgReset(e) {
         e.stopPropagation();
-        this._imgScale = 1;
-        this._imgTranslateX = 0;
-        this._imgTranslateY = 0;
-        this._applyImgTransformDirect();
-        this._saveImgTransform();
+        this._imgPanZoom.reset();
     }
-    _handleImgDblClick(e) {
-        e.stopPropagation();
-        this._imgScale = 1;
-        this._imgTranslateX = 0;
-        this._imgTranslateY = 0;
-        this._applyImgTransformDirect();
-        this._saveImgTransform();
-    }
-    _saveImgTransform() {
-        if (!this.config?.map_image_entity)
-            return;
-        try {
-            localStorage.setItem(`clm_img_${this.config.map_image_entity}`, JSON.stringify({ scale: this._imgScale, x: this._imgTranslateX, y: this._imgTranslateY }));
-        }
-        catch { }
-    }
-    _restoreImgTransform() {
-        if (!this.config?.map_image_entity)
-            return;
-        try {
-            const stored = localStorage.getItem(`clm_img_${this.config.map_image_entity}`);
-            if (stored) {
-                const { scale, x, y } = JSON.parse(stored);
-                if (typeof scale === 'number')
-                    this._imgScale = Math.max(IMG_ZOOM_MIN, Math.min(IMG_ZOOM_MAX, scale));
-                if (typeof x === 'number')
-                    this._imgTranslateX = x;
-                if (typeof y === 'number')
-                    this._imgTranslateY = y;
-            }
-        }
-        catch { }
+    get _imgTransformKey() {
+        return this.config?.map_image_entity ? `clm_img_${this.config.map_image_entity}` : undefined;
     }
     _restoreMapBackground() {
         if (!this.config?.map_image_entity) {
@@ -7689,18 +9483,15 @@ let CompactLawnMowerCard = CompactLawnMowerCard_1 = class CompactLawnMowerCard e
       <div
         class="map-container pannable ${this._isMapImageLoading ? 'is-loading' : ''}"
         style="touch-action: none;${backgroundColor ? ` --clm-map-bg: ${backgroundColor};` : ''}"
-        @wheel=${this._handleImgWheel}
-        @pointerdown=${this._handleImgPointerDown}
-        @pointermove=${this._handleImgPointerMove}
-        @pointerup=${this._handleImgPointerUp}
-        @pointercancel=${this._handleImgPointerUp}
-        @dblclick=${this._handleImgDblClick}
+        @wheel=${this._imgPanZoom.onWheel}
+        @pointerdown=${this._imgPanZoom.onPointerDown}
+        @pointermove=${this._imgPanZoom.onPointerMove}
+        @pointerup=${this._imgPanZoom.onPointerUp}
+        @pointercancel=${this._imgPanZoom.onPointerUp}
+        @dblclick=${this._handleImgReset}
       >
         ${this._isMapImageLoading ? x `<div class="loading-indicator"><div class="loader"></div></div>` : ''}
-        <div
-          class="map-image-transform-layer"
-          style="transform: translate(${this._imgTranslateX}px, ${this._imgTranslateY}px) scale(${this._imgScale}); transform-origin: 0 0;"
-        >
+        <div class="map-image-transform-layer" style=${this._imgPanZoom.transformStyle}>
           <img
             class="map-image map-image-entity"
             src="${cacheBustedUrl}"
@@ -7718,40 +9509,21 @@ let CompactLawnMowerCard = CompactLawnMowerCard_1 = class CompactLawnMowerCard e
             style="opacity: ${this._isMapImageLoading ? 0 : 1};"
           />
         </div>
-        ${!this._isMapImageLoading
-            ? x `<div class="map-controls-wrapper">
-                <div class="map-controls">
-                  <button
-                    class="map-control-button"
-                    @pointerdown=${(e) => e.stopPropagation()}
-                    @dblclick=${(e) => e.stopPropagation()}
-                    @click=${(e) => this._handleImgZoomButton(e, 'in')}
-                  >
-                    <ha-icon icon="mdi:plus"></ha-icon>
-                  </button>
-                  <button
-                    class="map-control-button"
-                    @pointerdown=${(e) => e.stopPropagation()}
-                    @dblclick=${(e) => e.stopPropagation()}
-                    @click=${(e) => this._handleImgZoomButton(e, 'out')}
-                  >
-                    <ha-icon icon="mdi:minus"></ha-icon>
-                  </button>
-                  <button
-                    class="map-control-button"
-                    @pointerdown=${(e) => e.stopPropagation()}
-                    @dblclick=${(e) => e.stopPropagation()}
-                    @click=${(e) => this._handleImgReset(e)}
-                  >
-                    <ha-icon icon="mdi:fit-to-screen-outline"></ha-icon>
-                  </button>
-                </div>
-              </div>`
-            : E}
+        ${!this._isMapImageLoading ? renderZoomControls(this._imgPanZoom, this._handleImgReset) : E}
       </div>
     `;
     }
+    get _isVectorMap() {
+        return this.config?.map_source === 'mammotion';
+    }
     _renderMapView() {
+        if (this._isVectorMap) {
+            return x `<clm-vector-map
+        .hass=${this.hass}
+        .config=${this.config}
+        .charging=${this.chargingStatus}
+      ></clm-vector-map>`;
+        }
         const useImage = this.config.map_source === 'image' ||
             (!this.config.map_source && !this.config.map_entity && !!this.config.map_image_entity) ||
             (this.config.map_source === 'gps' && !this.config.map_entity && !!this.config.map_image_entity);
@@ -7895,8 +9667,10 @@ let CompactLawnMowerCard = CompactLawnMowerCard_1 = class CompactLawnMowerCard e
         </button>
       `);
         }
-        if ((this.config.map_entity || this.config.map_image_entity) && this.config.enable_map !== false) {
-            const useImage = this.config.map_source === 'image' ||
+        if ((this.config.map_entity || this.config.map_image_entity || this._isVectorMap) &&
+            this.config.enable_map !== false) {
+            const useImage = this._isVectorMap ||
+                this.config.map_source === 'image' ||
                 (!this.config.map_source && !this.config.map_entity && !!this.config.map_image_entity);
             buttons.push(x `
         <button
@@ -7924,7 +9698,7 @@ let CompactLawnMowerCard = CompactLawnMowerCard_1 = class CompactLawnMowerCard e
             this._isPopupOpen = false;
             this._updateCameraState(true);
         }
-        else if (mode === 'map') {
+        else if (mode === 'map' && !this._isVectorMap) {
             const useImage = this.config.map_source === 'image' ||
                 (!this.config.map_source && !this.config.map_entity && !!this.config.map_image_entity) ||
                 (this.config.map_source === 'gps' && !this.config.map_entity && !!this.config.map_image_entity);
