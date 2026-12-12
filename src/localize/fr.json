@@ -45,8 +45,11 @@
       "battery_entity": "Entité Batterie (Optionel)",
       "charging_entity": "Entité Chargement (Optionnel, Capteur Binaire: On/Off)",
       "progress_entity": "Entité Progression (Optional)",
-      "task_area_entity": "Surface de la tâche (Optionnel, détectée si vide)",
-      "remaining_time_entity": "Temps restant (Optionnel, détecté si vide)"
+      "progress_entity_detected": "Entité Progression (Optionnel, détectée si vide)",
+      "task_area_entity": "Surface de la tâche (Optionnel)",
+      "task_area_entity_detected": "Surface de la tâche (Optionnel, détectée si vide)",
+      "remaining_time_entity": "Temps restant (Optionnel)",
+      "remaining_time_entity_detected": "Temps restant (Optionnel, détecté si vide)"
     },
     "options": {
       "default_view": "Vue par défaut",

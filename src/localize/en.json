@@ -45,8 +45,11 @@
       "battery_entity": "Battery Entity (Optional)",
       "charging_entity": "Charging Entity (Optional, Binary Sensor: On/Off)",
       "progress_entity": "Progress Entity (Optional)",
-      "task_area_entity": "Job Area (Optional, detected if empty)",
-      "remaining_time_entity": "Remaining Time (Optional, detected if empty)"
+      "progress_entity_detected": "Progress Entity (Optional, detected if empty)",
+      "task_area_entity": "Job Area (Optional)",
+      "task_area_entity_detected": "Job Area (Optional, detected if empty)",
+      "remaining_time_entity": "Remaining Time (Optional)",
+      "remaining_time_entity_detected": "Remaining Time (Optional, detected if empty)"
     },
     "options": {
       "default_view": "Default View",

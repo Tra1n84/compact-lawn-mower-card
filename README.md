@@ -208,8 +208,8 @@ custom_actions:
 | `map_keep_view`      | boolean  | No           | Mammotion map: remember zoom and position, otherwise always start fitted (Default: `true`)   |
 | `battery_entity`     | string   | No           | Optional sensor for battery level                                                            |
 | `progress_entity`    | string   | No           | Optional sensor for mowing progress; found on a Mammotion mower's device when empty          |
-| `task_area_entity`   | string   | No           | Sensor with the total area of the running job (m²); the progress badge shows the mown part of it; found on a Mammotion mower's device when empty |
-| `remaining_time_entity` | string | No          | Sensor with the remaining job time, shown in the progress badge; found on a Mammotion mower's device when empty |
+| `task_area_entity`   | string   | No           | Sensor with the area of the running job (m²): either the total area, of which the badge shows the mown part from the progress, or the mown area with the total in a `total_area` attribute (TerraMow); found on a Mammotion mower's device when empty |
+| `remaining_time_entity` | string | No          | Sensor with the remaining job time in its unit of measurement (minutes if none), shown in the progress badge; found on a Mammotion mower's device when empty |
 | `charging_entity`    | string   | No           | Optional binary sensor or sensor for charging status                                         |
 | `work_zone_entity`   | string   | No           | Sensor with the name of the zone being mown, used for the zone label and the tap-to-mow lock; found on a Mammotion mower's device when empty |
 | `error_entity`       | string   | No           | Sensor with the mower's error message, shown on the Mammotion map; found on a Mammotion mower's device when empty |

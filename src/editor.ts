@@ -20,6 +20,9 @@ import type {
   MoreInfoActionConfig,
 } from './types';
 
+// The card only looks these up on a Mammotion mower's device
+const DETECTED_JOB_SENSORS = new Set(['progress_entity', 'task_area_entity', 'remaining_time_entity']);
+
 @customElement('compact-lawn-mower-card-editor')
 export class CompactLawnMowerCardEditor extends LitElement implements LovelaceCardEditor {
   @property({ attribute: false }) public hass!: HomeAssistant;
@@ -772,7 +775,8 @@ export class CompactLawnMowerCardEditor extends LitElement implements LovelaceCa
   }
 
   private _computePowerLabel(schema: { name: string }): string {
-    return this._getLocalizedLabel(`editor.power.${schema.name}`, schema.name);
+    const detected = DETECTED_JOB_SENSORS.has(schema.name) && isMammotionEntity(this.hass, this.config.entity);
+    return this._getLocalizedLabel(`editor.power.${schema.name}${detected ? '_detected' : ''}`, schema.name);
   }
 
   private _computeOptionsLabel(schema: { name: string }): string {
