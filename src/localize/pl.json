@@ -44,9 +44,7 @@
     "power": {
       "battery_entity": "Encja baterii (Opcjonalne)",
       "charging_entity": "Encja ładowania (Opcjonalne, Czujnik binarny: Wł/Wył)",
-      "progress_entity": "Encja postępu (Opcjonalne)",
-      "work_zone_entity": "Bieżąca strefa (Opcjonalne, wykrywana automatycznie)",
-      "error_entity": "Komunikat błędu (Opcjonalne, wykrywany automatycznie)"
+      "progress_entity": "Encja postępu (Opcjonalne)"
     },
     "options": {
       "default_view": "Widok domyślny",
@@ -73,6 +71,8 @@
       "map_rotation": "Obrót mapy",
       "map_path_width": "Szerokość skoszonych pasów (m)",
       "zone_switches": "Przełączniki stref do uruchamiania (Opcjonalne, wykrywane automatycznie)",
+      "work_zone_entity": "Bieżąca strefa (Opcjonalne, wykrywana automatycznie)",
+      "error_entity": "Komunikat błędu (Opcjonalne, wykrywany automatycznie)",
       "map_show_rtk": "Pokaż stację bazową RTK",
       "map_keep_view": "Zapamiętaj powiększenie i pozycję",
       "map_options_title": "Mapa",

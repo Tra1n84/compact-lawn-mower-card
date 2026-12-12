@@ -44,9 +44,7 @@
     "power": {
       "battery_entity": "Batterienhet (Valfritt)",
       "charging_entity": "Laddningsenhet (Valfritt, Binär sensor: På/Av)",
-      "progress_entity": "Framstegsenhet (Valfritt)",
-      "work_zone_entity": "Aktuell zon (Valfritt, identifieras automatiskt)",
-      "error_entity": "Felmeddelande (Valfritt, identifieras automatiskt)"
+      "progress_entity": "Framstegsenhet (Valfritt)"
     },
     "options": {
       "default_view": "Standardvy",
@@ -73,6 +71,8 @@
       "map_rotation": "Kartrotation",
       "map_path_width": "Bredd på klippta stråk (m)",
       "zone_switches": "Zonbrytare för start (Valfritt, identifieras automatiskt)",
+      "work_zone_entity": "Aktuell zon (Valfritt, identifieras automatiskt)",
+      "error_entity": "Felmeddelande (Valfritt, identifieras automatiskt)",
       "map_show_rtk": "Visa RTK-basstation",
       "map_keep_view": "Kom ihåg zoom och position",
       "map_options_title": "Karta",

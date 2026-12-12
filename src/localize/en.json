@@ -44,9 +44,7 @@
     "power": {
       "battery_entity": "Battery Entity (Optional)",
       "charging_entity": "Charging Entity (Optional, Binary Sensor: On/Off)",
-      "progress_entity": "Progress Entity (Optional)",
-      "work_zone_entity": "Current Zone (Optional, detected if empty)",
-      "error_entity": "Error Message (Optional, detected if empty)"
+      "progress_entity": "Progress Entity (Optional)"
     },
     "options": {
       "default_view": "Default View",
@@ -73,6 +71,8 @@
       "map_rotation": "Map Rotation",
       "map_path_width": "Width of the mown lanes (m)",
       "zone_switches": "Area Switches for Starting (Optional, detected if empty)",
+      "work_zone_entity": "Current Zone (Optional, detected if empty)",
+      "error_entity": "Error Message (Optional, detected if empty)",
       "map_show_rtk": "Show RTK Base Station",
       "map_keep_view": "Remember Zoom & Position",
       "map_options_title": "Map",

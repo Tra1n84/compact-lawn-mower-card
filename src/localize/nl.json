@@ -44,9 +44,7 @@
     "power": {
       "battery_entity": "Batterij-entiteit (Optioneel)",
       "charging_entity": "Oplaad-entiteit (Optioneel, Binaire sensor: Aan/Uit)",
-      "progress_entity": "Voortgang-entiteit (Optioneel)",
-      "work_zone_entity": "Huidige zone (Optioneel, automatisch indien leeg)",
-      "error_entity": "Foutmelding (Optioneel, automatisch indien leeg)"
+      "progress_entity": "Voortgang-entiteit (Optioneel)"
     },
     "options": {
       "default_view": "Standaardweergave",
@@ -73,6 +71,8 @@
       "map_rotation": "Kaartrotatie",
       "map_path_width": "Breedte van de gemaaide banen (m)",
       "zone_switches": "Zoneschakelaars om te starten (Optioneel, automatisch indien leeg)",
+      "work_zone_entity": "Huidige zone (Optioneel, automatisch indien leeg)",
+      "error_entity": "Foutmelding (Optioneel, automatisch indien leeg)",
       "map_show_rtk": "RTK-basisstation tonen",
       "map_keep_view": "Zoom en positie onthouden",
       "map_options_title": "Kaart",

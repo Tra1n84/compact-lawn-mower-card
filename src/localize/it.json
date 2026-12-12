@@ -44,9 +44,7 @@
     "power": {
       "battery_entity": "Entità batteria (Opzionale)",
       "charging_entity": "Entità ricarica (Opzionale, Sensore binario: On/Off)",
-      "progress_entity": "Entità progresso (Opzionale)",
-      "work_zone_entity": "Zona attuale (Opzionale, rilevata se vuoto)",
-      "error_entity": "Messaggio di errore (Opzionale, rilevato se vuoto)"
+      "progress_entity": "Entità progresso (Opzionale)"
     },
     "options": {
       "default_view": "Vista predefinita",
@@ -73,6 +71,8 @@
       "map_rotation": "Rotazione mappa",
       "map_path_width": "Larghezza delle strisce tagliate (m)",
       "zone_switches": "Interruttori di zona per l'avvio (Opzionale, rilevati se vuoto)",
+      "work_zone_entity": "Zona attuale (Opzionale, rilevata se vuoto)",
+      "error_entity": "Messaggio di errore (Opzionale, rilevato se vuoto)",
       "map_show_rtk": "Mostra stazione base RTK",
       "map_keep_view": "Ricorda zoom e posizione",
       "map_options_title": "Mappa",

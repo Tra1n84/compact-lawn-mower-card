@@ -342,9 +342,7 @@ var editor$7 = {
 	power: {
 		battery_entity: "Battery Entity (Optional)",
 		charging_entity: "Charging Entity (Optional, Binary Sensor: On/Off)",
-		progress_entity: "Progress Entity (Optional)",
-		work_zone_entity: "Current Zone (Optional, detected if empty)",
-		error_entity: "Error Message (Optional, detected if empty)"
+		progress_entity: "Progress Entity (Optional)"
 	},
 	options: {
 		default_view: "Default View",
@@ -371,6 +369,8 @@ var editor$7 = {
 		map_rotation: "Map Rotation",
 		map_path_width: "Width of the mown lanes (m)",
 		zone_switches: "Area Switches for Starting (Optional, detected if empty)",
+		work_zone_entity: "Current Zone (Optional, detected if empty)",
+		error_entity: "Error Message (Optional, detected if empty)",
 		map_show_rtk: "Show RTK Base Station",
 		map_keep_view: "Remember Zoom & Position",
 		map_options_title: "Map",
@@ -550,9 +550,7 @@ var editor$6 = {
 	power: {
 		battery_entity: "Batterieentität (Optional)",
 		charging_entity: "Ladestatus Entität (Optional, Binärsensor: An/Aus)",
-		progress_entity: "Fortschritt Entität (Optional)",
-		work_zone_entity: "Aktueller Bereich (Optional, sonst automatisch)",
-		error_entity: "Fehlermeldung (Optional, sonst automatisch)"
+		progress_entity: "Fortschritt Entität (Optional)"
 	},
 	options: {
 		default_view: "Standardansicht",
@@ -579,6 +577,8 @@ var editor$6 = {
 		map_rotation: "Kartendrehung",
 		map_path_width: "Breite der Mähspur (m)",
 		zone_switches: "Bereichs-Schalter zum Starten (Optional, sonst automatisch)",
+		work_zone_entity: "Aktueller Bereich (Optional, sonst automatisch)",
+		error_entity: "Fehlermeldung (Optional, sonst automatisch)",
 		map_show_rtk: "RTK-Basisstation anzeigen",
 		map_keep_view: "Zoom & Position merken",
 		map_options_title: "Karte",
@@ -758,9 +758,7 @@ var editor$5 = {
 	power: {
 		battery_entity: "Entité Batterie (Optionel)",
 		charging_entity: "Entité Chargement (Optionnel, Capteur Binaire: On/Off)",
-		progress_entity: "Entité Progression (Optional)",
-		work_zone_entity: "Zone actuelle (Optionnel, détectée si vide)",
-		error_entity: "Message d'erreur (Optionnel, détecté si vide)"
+		progress_entity: "Entité Progression (Optional)"
 	},
 	options: {
 		default_view: "Vue par défaut",
@@ -787,6 +785,8 @@ var editor$5 = {
 		map_rotation: "Rotation de la carte",
 		map_path_width: "Largeur des bandes tondues (m)",
 		zone_switches: "Interrupteurs de zone pour démarrer (Optionnel, détectés si vide)",
+		work_zone_entity: "Zone actuelle (Optionnel, détectée si vide)",
+		error_entity: "Message d'erreur (Optionnel, détecté si vide)",
 		map_show_rtk: "Afficher la station de base RTK",
 		map_keep_view: "Mémoriser le zoom et la position",
 		map_options_title: "Carte",
@@ -966,9 +966,7 @@ var editor$4 = {
 	power: {
 		battery_entity: "Entidad de batería (Opcional)",
 		charging_entity: "Entidad de carga (Opcional, Sensor binario: On/Off)",
-		progress_entity: "Entidad de progreso (Opcional)",
-		work_zone_entity: "Zona actual (Opcional, se detecta si está vacío)",
-		error_entity: "Mensaje de error (Opcional, se detecta si está vacío)"
+		progress_entity: "Entidad de progreso (Opcional)"
 	},
 	options: {
 		default_view: "Vista predeterminada",
@@ -995,6 +993,8 @@ var editor$4 = {
 		map_rotation: "Rotación del mapa",
 		map_path_width: "Ancho de las franjas cortadas (m)",
 		zone_switches: "Interruptores de zona para iniciar (Opcional, se detectan si está vacío)",
+		work_zone_entity: "Zona actual (Opcional, se detecta si está vacío)",
+		error_entity: "Mensaje de error (Opcional, se detecta si está vacío)",
 		map_show_rtk: "Mostrar estación base RTK",
 		map_keep_view: "Recordar zoom y posición",
 		map_options_title: "Mapa",
@@ -1174,9 +1174,7 @@ var editor$3 = {
 	power: {
 		battery_entity: "Entità batteria (Opzionale)",
 		charging_entity: "Entità ricarica (Opzionale, Sensore binario: On/Off)",
-		progress_entity: "Entità progresso (Opzionale)",
-		work_zone_entity: "Zona attuale (Opzionale, rilevata se vuoto)",
-		error_entity: "Messaggio di errore (Opzionale, rilevato se vuoto)"
+		progress_entity: "Entità progresso (Opzionale)"
 	},
 	options: {
 		default_view: "Vista predefinita",
@@ -1203,6 +1201,8 @@ var editor$3 = {
 		map_rotation: "Rotazione mappa",
 		map_path_width: "Larghezza delle strisce tagliate (m)",
 		zone_switches: "Interruttori di zona per l'avvio (Opzionale, rilevati se vuoto)",
+		work_zone_entity: "Zona attuale (Opzionale, rilevata se vuoto)",
+		error_entity: "Messaggio di errore (Opzionale, rilevato se vuoto)",
 		map_show_rtk: "Mostra stazione base RTK",
 		map_keep_view: "Ricorda zoom e posizione",
 		map_options_title: "Mappa",
@@ -1382,9 +1382,7 @@ var editor$2 = {
 	power: {
 		battery_entity: "Batterij-entiteit (Optioneel)",
 		charging_entity: "Oplaad-entiteit (Optioneel, Binaire sensor: Aan/Uit)",
-		progress_entity: "Voortgang-entiteit (Optioneel)",
-		work_zone_entity: "Huidige zone (Optioneel, automatisch indien leeg)",
-		error_entity: "Foutmelding (Optioneel, automatisch indien leeg)"
+		progress_entity: "Voortgang-entiteit (Optioneel)"
 	},
 	options: {
 		default_view: "Standaardweergave",
@@ -1411,6 +1409,8 @@ var editor$2 = {
 		map_rotation: "Kaartrotatie",
 		map_path_width: "Breedte van de gemaaide banen (m)",
 		zone_switches: "Zoneschakelaars om te starten (Optioneel, automatisch indien leeg)",
+		work_zone_entity: "Huidige zone (Optioneel, automatisch indien leeg)",
+		error_entity: "Foutmelding (Optioneel, automatisch indien leeg)",
 		map_show_rtk: "RTK-basisstation tonen",
 		map_keep_view: "Zoom en positie onthouden",
 		map_options_title: "Kaart",
@@ -1590,9 +1590,7 @@ var editor$1 = {
 	power: {
 		battery_entity: "Encja baterii (Opcjonalne)",
 		charging_entity: "Encja ładowania (Opcjonalne, Czujnik binarny: Wł/Wył)",
-		progress_entity: "Encja postępu (Opcjonalne)",
-		work_zone_entity: "Bieżąca strefa (Opcjonalne, wykrywana automatycznie)",
-		error_entity: "Komunikat błędu (Opcjonalne, wykrywany automatycznie)"
+		progress_entity: "Encja postępu (Opcjonalne)"
 	},
 	options: {
 		default_view: "Widok domyślny",
@@ -1619,6 +1617,8 @@ var editor$1 = {
 		map_rotation: "Obrót mapy",
 		map_path_width: "Szerokość skoszonych pasów (m)",
 		zone_switches: "Przełączniki stref do uruchamiania (Opcjonalne, wykrywane automatycznie)",
+		work_zone_entity: "Bieżąca strefa (Opcjonalne, wykrywana automatycznie)",
+		error_entity: "Komunikat błędu (Opcjonalne, wykrywany automatycznie)",
 		map_show_rtk: "Pokaż stację bazową RTK",
 		map_keep_view: "Zapamiętaj powiększenie i pozycję",
 		map_options_title: "Mapa",
@@ -1798,9 +1798,7 @@ var editor = {
 	power: {
 		battery_entity: "Batterienhet (Valfritt)",
 		charging_entity: "Laddningsenhet (Valfritt, Binär sensor: På/Av)",
-		progress_entity: "Framstegsenhet (Valfritt)",
-		work_zone_entity: "Aktuell zon (Valfritt, identifieras automatiskt)",
-		error_entity: "Felmeddelande (Valfritt, identifieras automatiskt)"
+		progress_entity: "Framstegsenhet (Valfritt)"
 	},
 	options: {
 		default_view: "Standardvy",
@@ -1827,6 +1825,8 @@ var editor = {
 		map_rotation: "Kartrotation",
 		map_path_width: "Bredd på klippta stråk (m)",
 		zone_switches: "Zonbrytare för start (Valfritt, identifieras automatiskt)",
+		work_zone_entity: "Aktuell zon (Valfritt, identifieras automatiskt)",
+		error_entity: "Felmeddelande (Valfritt, identifieras automatiskt)",
 		map_show_rtk: "Visa RTK-basstation",
 		map_keep_view: "Kom ihåg zoom och position",
 		map_options_title: "Karta",
@@ -5831,8 +5831,6 @@ let CompactLawnMowerCardEditor = class CompactLawnMowerCardEditor extends i {
             { name: 'progress_entity', selector: { entity: { domain: 'sensor' } }, required: false },
             { name: 'battery_entity', selector: { entity: { domain: 'sensor', device_class: 'battery' } }, required: false },
             { name: 'charging_entity', selector: { entity: { domain: ['binary_sensor', 'sensor'] } }, required: false },
-            { name: 'work_zone_entity', selector: { entity: { domain: 'sensor' } }, required: false },
-            { name: 'error_entity', selector: { entity: { domain: 'sensor' } }, required: false },
         ];
         this._colorOptionsSchema = [
             { name: 'sky_color_top', selector: { color_rgb: {} } },
@@ -6974,6 +6972,14 @@ let CompactLawnMowerCardEditor = class CompactLawnMowerCardEditor extends i {
                 name: 'zone_switches',
                 selector: { entity: { domain: 'switch', multiple: true } },
                 disabled: !vectorActive,
+            }, {
+                name: 'work_zone_entity',
+                selector: { entity: { domain: 'sensor' } },
+                disabled: !vectorActive,
+            }, {
+                name: 'error_entity',
+                selector: { entity: { domain: 'sensor' } },
+                disabled: !vectorActive,
             });
         }
         return schema;
@@ -7039,8 +7045,6 @@ let CompactLawnMowerCardEditor = class CompactLawnMowerCardEditor extends i {
             progress_entity: this.config.progress_entity || '',
             battery_entity: this.config.battery_entity || '',
             charging_entity: this.config.charging_entity || '',
-            work_zone_entity: this.config.work_zone_entity || '',
-            error_entity: this.config.error_entity || '',
         };
     }
     get _optionsData() {
@@ -7061,6 +7065,8 @@ let CompactLawnMowerCardEditor = class CompactLawnMowerCardEditor extends i {
             map_rotation: this.config.map_rotation ?? 0,
             map_show_rtk: this.config.map_show_rtk !== false,
             zone_switches: this.config.zone_switches ?? [],
+            work_zone_entity: this.config.work_zone_entity || '',
+            error_entity: this.config.error_entity || '',
             map_keep_view: this.config.map_keep_view !== false,
             google_maps_api_key: this.config.google_maps_api_key || '',
             map_type: this.config.map_type || 'hybrid',

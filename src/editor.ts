@@ -1181,8 +1181,6 @@ export class CompactLawnMowerCardEditor extends LitElement implements LovelaceCa
     { name: 'progress_entity', selector: { entity: { domain: 'sensor' } }, required: false },
     { name: 'battery_entity', selector: { entity: { domain: 'sensor', device_class: 'battery' } }, required: false },
     { name: 'charging_entity', selector: { entity: { domain: ['binary_sensor', 'sensor'] } }, required: false },
-    { name: 'work_zone_entity', selector: { entity: { domain: 'sensor' } }, required: false },
-    { name: 'error_entity', selector: { entity: { domain: 'sensor' } }, required: false },
   ];
 
   private get _viewOptionsSchema() {
@@ -1353,6 +1351,16 @@ export class CompactLawnMowerCardEditor extends LitElement implements LovelaceCa
           name: 'zone_switches',
           selector: { entity: { domain: 'switch', multiple: true } },
           disabled: !vectorActive,
+        },
+        {
+          name: 'work_zone_entity',
+          selector: { entity: { domain: 'sensor' } },
+          disabled: !vectorActive,
+        },
+        {
+          name: 'error_entity',
+          selector: { entity: { domain: 'sensor' } },
+          disabled: !vectorActive,
         }
       );
     }
@@ -1437,8 +1445,6 @@ export class CompactLawnMowerCardEditor extends LitElement implements LovelaceCa
       progress_entity: this.config.progress_entity || '',
       battery_entity: this.config.battery_entity || '',
       charging_entity: this.config.charging_entity || '',
-      work_zone_entity: this.config.work_zone_entity || '',
-      error_entity: this.config.error_entity || '',
     };
   }
 
@@ -1461,6 +1467,8 @@ export class CompactLawnMowerCardEditor extends LitElement implements LovelaceCa
       map_rotation: this.config.map_rotation ?? 0,
       map_show_rtk: this.config.map_show_rtk !== false,
       zone_switches: this.config.zone_switches ?? [],
+      work_zone_entity: this.config.work_zone_entity || '',
+      error_entity: this.config.error_entity || '',
       map_keep_view: this.config.map_keep_view !== false,
       google_maps_api_key: this.config.google_maps_api_key || '',
       map_type: this.config.map_type || 'hybrid',
