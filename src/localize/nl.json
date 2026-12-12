@@ -44,7 +44,9 @@
     "power": {
       "battery_entity": "Batterij-entiteit (Optioneel)",
       "charging_entity": "Oplaad-entiteit (Optioneel, Binaire sensor: Aan/Uit)",
-      "progress_entity": "Voortgang-entiteit (Optioneel)"
+      "progress_entity": "Voortgang-entiteit (Optioneel)",
+      "work_zone_entity": "Huidige zone (Optioneel, automatisch indien leeg)",
+      "error_entity": "Foutmelding (Optioneel, automatisch indien leeg)"
     },
     "options": {
       "default_view": "Standaardweergave",
@@ -54,7 +56,8 @@
       "map_source": "Kaartbron",
       "map_source_label": {
         "gps": "GPS / Kaart (Device Tracker)",
-        "image": "Kaartafbeelding (Afbeelding- of Camera-entiteit)"
+        "image": "Kaartafbeelding (Afbeelding- of Camera-entiteit)",
+        "mammotion": "Mammotion-kaart (Zones, obstakels en gemaaide banen)"
       },
       "map_type": "Kaarttype",
       "map_type_label": {
@@ -65,6 +68,13 @@
       "default_map_zoom": "Standaard zoomniveau van de kaart",
       "map_image_bg_auto": "Kaartachtergrond automatisch detecteren",
       "map_image_bg_color": "Achtergrondkleur van de kaart",
+      "map_show_labels": "Zonenamen tonen",
+      "map_show_path": "Gemaaide banen tonen",
+      "map_rotation": "Kaartrotatie",
+      "map_path_width": "Breedte van de gemaaide banen (m)",
+      "zone_switches": "Zoneschakelaars om te starten (Optioneel, automatisch indien leeg)",
+      "map_show_rtk": "RTK-basisstation tonen",
+      "map_keep_view": "Zoom en positie onthouden",
       "map_options_title": "Kaart",
       "color_options_title": "Kleur",
       "model_options_title": "Model",
@@ -166,7 +176,15 @@
     "no_gps_coordinates": "Geen GPS-gegevens",
     "image_not_available": "Kaartafbeelding niet beschikbaar",
     "image_unavailable": "Kaartafbeelding niet beschikbaar",
-    "image_load_error": "Laden van kaartafbeelding mislukt"
+    "image_load_error": "Laden van kaartafbeelding mislukt",
+    "vector_load_error": "Maaierkaart kon niet worden geladen",
+    "area": "Zone",
+    "vector_empty": "Geen kaartgegevens – synchroniseer de kaart in de Mammotion-app",
+    "follow": "Maaier volgen",
+    "mow_zone": "Maaien",
+    "cancel": "Annuleren",
+    "zone_not_found": "Zoneschakelaar niet gevonden",
+    "not_moving": "Staat al {n} min stil"
   },
   "view": {
     "mower": "Grasmaaier",

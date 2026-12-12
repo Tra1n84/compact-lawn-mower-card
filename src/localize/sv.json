@@ -44,7 +44,9 @@
     "power": {
       "battery_entity": "Batterienhet (Valfritt)",
       "charging_entity": "Laddningsenhet (Valfritt, Binär sensor: På/Av)",
-      "progress_entity": "Framstegsenhet (Valfritt)"
+      "progress_entity": "Framstegsenhet (Valfritt)",
+      "work_zone_entity": "Aktuell zon (Valfritt, identifieras automatiskt)",
+      "error_entity": "Felmeddelande (Valfritt, identifieras automatiskt)"
     },
     "options": {
       "default_view": "Standardvy",
@@ -54,7 +56,8 @@
       "map_source": "Kartkälla",
       "map_source_label": {
         "gps": "GPS / Karta (Device Tracker)",
-        "image": "Kartbild (Bild- eller Kameraenhet)"
+        "image": "Kartbild (Bild- eller Kameraenhet)",
+        "mammotion": "Mammotion-karta (Zoner, hinder och klippta stråk)"
       },
       "map_type": "Karttyp",
       "map_type_label": {
@@ -65,6 +68,13 @@
       "default_map_zoom": "Standard zoomnivå för kartan",
       "map_image_bg_auto": "Identifiera kartbakgrund automatiskt",
       "map_image_bg_color": "Kartans bakgrundsfärg",
+      "map_show_labels": "Visa zonnamn",
+      "map_show_path": "Visa klippta stråk",
+      "map_rotation": "Kartrotation",
+      "map_path_width": "Bredd på klippta stråk (m)",
+      "zone_switches": "Zonbrytare för start (Valfritt, identifieras automatiskt)",
+      "map_show_rtk": "Visa RTK-basstation",
+      "map_keep_view": "Kom ihåg zoom och position",
       "map_options_title": "Karta",
       "color_options_title": "Färg",
       "model_options_title": "Modell",
@@ -166,7 +176,15 @@
     "no_gps_coordinates": "Ingen GPS-data",
     "image_not_available": "Kartbild ej tillgänglig",
     "image_unavailable": "Kartbild ej tillgänglig",
-    "image_load_error": "Det gick inte att ladda kartbilden"
+    "image_load_error": "Det gick inte att ladda kartbilden",
+    "vector_load_error": "Det gick inte att ladda klipparens karta",
+    "area": "Zon",
+    "vector_empty": "Inga kartdata – synkronisera kartan i Mammotion-appen",
+    "follow": "Följ klipparen",
+    "mow_zone": "Klipp",
+    "cancel": "Avbryt",
+    "zone_not_found": "Zonbrytaren hittades inte",
+    "not_moving": "Står still sedan {n} min"
   },
   "view": {
     "mower": "Gräsklippare",
