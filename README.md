@@ -41,7 +41,7 @@ Ideas for future development - no guarantee, but candidates for upcoming feature
 * ~~Improved animations for the mower view~~ ✅ (implemented in v0.9.0)
 * **Additional Mower Models / Graphics** - technically prepared with a modular file structure for models including an model selection within the UI editor
 * **Support for more languages** if contributed by the community
-* **A more advanced map view** with mowing paths, mower maps, no-go zones etc. (Need to validated with individual lawn mower integrations) - available for Mammotion, see [Mammotion Vector Map](#mammotion-vector-map)
+* **A more advanced map view** with mowing paths, mower maps, no-go zones etc. - ✅ available for Mammotion since v1.7.0 (experimental), see [Mammotion Vector Map](#mammotion-vector-map); other integrations need to be validated individually
 * ~~More customization options like default map zoom levels and more~~ ✅ (implemented in v1.0.0)
 * **...and more Ideas to come!**
 

@@ -31,7 +31,7 @@
     "camera_view": "Vista telecamera sulla scheda",
     "camera_view_label": {
       "auto": "Immagine fissa ogni 10 secondi",
-      "live": "Streaming dal vivo"
+      "live": "Streaming in diretta"
     },
     "section": {
       "main": "Tagliaerba e telecamera",
